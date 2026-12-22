@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>جهاز فحص السيارة الذاتي</title>
-<meta name="claude:search" content="Interactive Arabic prototype of a self-service OBD2 car diagnostic kiosk for petrol stations. The visitor walks through a simulated payment, takes the reader from the machine, plugs it into a drawn car dashboard, watches the chassis number and fault codes being read, sees a report and returns the reader. White kiosk and car interior on a petrol-teal ground.">
+<meta name="claude:search" content="Interactive Arabic prototype of a self-service OBD2 car diagnostic kiosk for petrol stations. The visitor walks through a simulated payment, scans a QR code to follow the steps on a phone, takes the reader from one of two drawers, plugs it into a drawn car dashboard, watches the chassis number and fault codes being read, sees a report and returns the reader. White kiosk and car interior on a petrol-teal ground.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0a6168,#063b40);--deep:light-dark(#074a50,#042a2e);--on:#fff;--soft:#c9e9ea;--pan:light-dark(#fff,#0d2427);--ink:light-dark(#0b2528,#eaf6f6);--mut:light-dark(#48656a,#a3c0c3);--line:light-dark(#d5e2e3,#28474b);--hot:#ff6a3d;--case:light-dark(#eef3f3,#1b383c)}
@@ -19,7 +19,7 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{
 button,select{font:inherit;min-height:46px;border-radius:12px;border:0;cursor:pointer}
 button:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 fieldset button{background:var(--deep);color:#fff;padding:0 16px}fieldset [aria-pressed=true]{background:#fff;color:#0b2528;font-weight:600}
-.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:stretch}
+.stage{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,8fr) minmax(0,12fr);gap:20px;align-items:stretch}
 .kiosk{background:var(--case);border-radius:30px;padding:16px;color:var(--ink);box-shadow:0 14px 0 var(--deep);display:flex;flex-direction:column}
 .screen{background:var(--pan);border-radius:18px;padding:20px;flex:1;min-height:440px;display:flex;flex-direction:column;gap:14px}
 .screen .go{margin-top:auto;display:grid;gap:8px}
@@ -30,9 +30,10 @@ fieldset button{background:var(--deep);color:#fff;padding:0 16px}fieldset [aria-
 .vin{direction:ltr;unicode-bidi:isolate;font-weight:600;font-variant-numeric:tabular-nums}
 .f{border-bottom:1px solid var(--line);padding:10px 0}.f b{font-size:18px}.tag{display:inline-block;border-radius:7px;padding:1px 9px;font-size:14px;font-weight:600}
 .r{background:#c62828;color:#fff}.y{background:#ffd34d;color:#2b2000}.g{background:#1d7a46;color:#fff}
-.slot{margin-top:14px;height:86px;border-radius:14px;background:#0b1c1f;position:relative;overflow:hidden;width:100%;padding:0;color:#b9d3d5;font-size:14px}
-.slot span{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);max-width:46%;text-align:start}
-.slot svg{position:absolute;inset-inline-end:26px;top:12px;height:62px;transition:transform .8s;transform:translateY(-90px)}.slot.has svg{transform:none}.slot.on{box-shadow:0 0 0 4px var(--hot)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.phone{background:#0b1c1f;border-radius:38px;padding:12px;color:var(--ink);box-shadow:0 14px 0 var(--deep);display:flex;flex-direction:column}.phone .screen{border-radius:28px;padding:22px 18px}.qr{width:min(170px,60%);margin:auto;border-radius:10px;overflow:hidden}.qr svg{display:block;width:100%}
+.slot{height:128px;border-radius:14px;background:#0b1c1f;position:relative;overflow:hidden;width:100%;padding:0;color:#b9d3d5;font-size:14px}
+.slot span{position:absolute;inset-inline-start:16px;bottom:8px;inset-inline-end:12px;text-align:start}
+.slot svg{position:absolute;inset-inline-start:calc(50% - 40px);top:12px;height:56px;transition:transform .8s;transform:translateY(-90px)}.slot.has svg{transform:none}.slot.on{box-shadow:0 0 0 4px var(--hot)}
 .car{border-radius:30px;overflow:hidden;background:#16292c;box-shadow:0 14px 0 var(--deep)}
 .car svg{display:block;width:100%;height:100%;min-height:300px}
 .car [role=button]{cursor:pointer;outline-offset:4px}.ring{fill:none;stroke:var(--hot);stroke-width:5;opacity:0}.hint .ring{opacity:1;animation:p 1.1s infinite alternate}
@@ -42,20 +43,22 @@ fieldset button{background:var(--deep);color:#fff;padding:0 16px}fieldset [aria-
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
 dl{margin:0}dl div{padding:12px 0;border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:var(--mut)}
 label{display:grid;gap:4px;font-size:15px}select{background:var(--pan);color:var(--ink);border:1px solid var(--mut);padding:0 12px;font-size:16px}
-@media(max-width:680px){.stage,.two{grid-template-columns:minmax(0,1fr)}.screen{min-height:400px}.stage{gap:28px}}
+@media(max-width:1000px){.stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.car{grid-column:1/-1}}
+@media(max-width:680px){.stage,.two{grid-template-columns:minmax(0,1fr)}.stage.k .phone,.stage.p .kiosk{display:none}.screen{min-height:400px}.stage{gap:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main><section class="band"><div class="in">
-<div class="top"><div><h1>افحص سيارتك بنفسك</h1><p>جرّب الرحلة كاملة: ادفع، خذ القطعة، ركّبها، واقرأ أعطال السيارة.</p></div>
+<div class="top"><div><h1>افحص سيارتك بنفسك</h1><p>ادفع عند الجهاز، خذ القارئ من الدرج، وتابع الخطوات والتقرير على جوالك.</p></div>
 <fieldset id="cases"><legend>اختر سيارة للتجربة</legend></fieldset></div>
-<div class="stage">
+<div class="stage" id="stage">
 <div class="kiosk"><div class="screen" id="screen" aria-live="polite"></div>
-<button class="slot" id="slot"><span id="slotText"></span>
-<svg viewBox="0 0 90 62" aria-hidden="true"><path d="M8 4h74l-8 40H16z" fill="#ff6a3d"/><path d="M8 4h74l-2 9H10z" fill="#ff9a7a"/><path d="M22 44h46l-3 14H25z" fill="#dfe8e9"/><path d="M30 48v7m8-7v7m8-7v7m8-7v7" stroke="#6b7c7e" stroke-width="3"/></svg></button></div>
+<div class="slots"><button class="slot" id="slot"><span id="slotText"></span>
+<svg viewBox="0 0 90 62" aria-hidden="true"><path d="M8 4h74l-8 40H16z" fill="#ff6a3d"/><path d="M8 4h74l-2 9H10z" fill="#ff9a7a"/><path d="M22 44h46l-3 14H25z" fill="#dfe8e9"/><path d="M30 48v7m8-7v7m8-7v7m8-7v7" stroke="#6b7c7e" stroke-width="3"/></svg></button><div class="slot has"><span>درج 2: جاهز</span><svg viewBox="0 0 90 62" aria-hidden="true"><path d="M8 4h74l-8 40H16z" fill="#ff6a3d"/><path d="M8 4h74l-2 9H10z" fill="#ff9a7a"/><path d="M22 44h46l-3 14H25z" fill="#dfe8e9"/><path d="M30 48v7m8-7v7m8-7v7m8-7v7" stroke="#6b7c7e" stroke-width="3"/></svg></div></div></div>
+<div class="phone"><div class="screen" id="phone" aria-live="polite" aria-label="جوال العميل"></div></div>
 <div class="car"><svg id="car" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" role="group" aria-label="مقصورة السائق">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8fd0d6"/><stop offset="1" stop-color="#f6d9b8"/></linearGradient><linearGradient id="d" x2="0" y2="1"><stop stop-color="#38565b"/><stop offset="1" stop-color="#20383c"/></linearGradient></defs>
-<path fill="url(#sky)" d="M0 0h600v170H0z"/><path fill="#fff" d="M330 46h270v26H330z"/><path fill="#ff6a3d" d="M330 72h270v9H330z"/><path fill="#dbe7e8" d="M400 81h16v89h-16zM540 81h16v89h-16z"/><rect x="455" y="106" width="42" height="64" rx="5" fill="#0a6168"/><rect x="462" y="114" width="28" height="18" fill="#dff"/>
-<path fill="#16292c" d="M0 0h38L8 170H0z"/>
+<path fill="url(#sky)" d="M0-400h600v570H0z"/><path fill="#fff" d="M330 46h270v26H330z"/><path fill="#ff6a3d" d="M330 72h270v9H330z"/><path fill="#dbe7e8" d="M400 81h16v89h-16zM540 81h16v89h-16z"/><rect x="455" y="106" width="42" height="64" rx="5" fill="#0a6168"/><rect x="462" y="114" width="28" height="18" fill="#dff"/>
+<path fill="#16292c" d="M0-400h108L8 170H0z"/>
 <path fill="url(#d)" d="M0 158Q300 112 600 158V390Q300 420 0 390z"/><path fill="#4d6f74" d="M0 158Q300 112 600 158v9Q300 121 0 167z"/>
 <path fill="#0b1719" d="M120 215q0-55 130-55t130 55v57H120z"/>
 <text id="dash" x="250" y="232" text-anchor="middle" fill="#fff" font-size="17" font-family="Readex Pro,Tahoma"></text>
@@ -72,12 +75,14 @@ label{display:grid;gap:4px;font-size:15px}select{background:var(--pan);color:var
 <section class="band low"><div class="in two">
 <div><h2>ما يحتاجه الجهاز الحقيقي</h2><dl>
 <div><dt>قارئ OBD2 لاسلكي</dt><dd>يأخذ الطاقة من منفذ السيارة ويرسل القراءة إلى الجهاز.</dd></div>
-<div><dt>موزّع يعرف كل قطعة</dt><dd>رقم على كل قارئ، وحساس يؤكد خروجه ورجوعه.</dd></div>
+<div><dt>درجين بأقفال كهربائية</dt><dd>في كل درج قارئ واحد، مع شريحة تعريف وحساس يؤكد خروجه ورجوعه.</dd></div>
 <div><dt>جهاز دفع يدعم Apple Pay</dt><dd>من مزوّد دفع مرخّص، مع حجز مبلغ التأمين.</dd></div>
-<div><dt>قاعدة أرقام الشاصي وشرح الأعطال</dt><dd>تحوّل الرقم إلى نوع السيارة وسنتها، والكود إلى كلام مفهوم.</dd></div></dl></div>
+<div><dt>قاعدة أرقام الشاصي وشرح الأعطال</dt><dd>تحوّل الرقم إلى نوع السيارة وسنتها، والكود إلى كلام مفهوم.</dd></div>
+<div><dt>شاشة لمس خارجية</dt><dd>21.5 بوصة بسطوع يناسب الشمس، وقريبة من موقف السيارة.</dd></div></dl></div>
 <div><h2>حالات لازم الجهاز يتعامل معها</h2><dl>
 <div><dt>السيارة ما ترسل رقم الشاصي</dt><dd>يختار العميل النوع والسنة ويكمل الفحص. جرّبها من «سيارة أقدم».</dd></div>
 <div><dt>القارئ ما اتصل</dt><dd>إعادة محاولة، ثم إرجاع المبلغ إذا كانت السيارة غير مدعومة.</dd></div>
+<div><dt>القارئين برّا مع عملاء</dt><dd>الجهاز يوقف الدفع ويطلب من العميل الانتظار لين يرجع قارئ.</dd></div>
 <div><dt>العميل ما رجّع القطعة</dt><dd>تنبيه، ثم خصم التأمين بعد مهلة يوافق عليها قبل الدفع.</dd></div>
 <div><dt>عطل لا يظهر في القراءة</dt><dd>التقرير يوضح أن الفرامل والإطارات والتعليق خارج الفحص.</dd></div></dl></div>
 </div></section></main>
@@ -88,7 +93,7 @@ const C={
  fault:{n:'فيها أعطال',car:'تويوتا كامري 2018',vin:'4T1B11HK•JU••••••',f:[['r','أصلح الآن','P0301','احتراق غير منتظم في السلندر 1','المحتمل: بوجي أو كويل أو بخاخ. إذا كانت اللمبة ترمش، لا تكمل القيادة.'],['y','انتبه','P0562','جهد الكهرباء منخفض','المحتمل: بطارية ضعيفة أو دينمو. افحصهما قبل تغيير أي قطعة.']]},
  ok:{n:'بدون أعطال',car:'هيونداي إلنترا 2019',vin:'KMHD84LF•KU••••••',f:[]},
  old:{n:'سيارة أقدم',car:'',vin:'',f:[['y','انتبه','P0171','خليط الوقود فقير','المحتمل: تهريب هواء أو حساس هواء متسخ. يحتاج فني يؤكد السبب.']]}};
-const order=['home','drop','off','plug','on','scan','report','unplug','back','done'];
+const order=['home','qr','drop','off','plug','on','scan','report','unplug','back','done'];
 const fresh=c=>({c,step:'home',eng:'run',at:'box',ph:0,car:''});
 let s=fresh('fault'),timers=[];
 const later=(f,t)=>timers.push(setTimeout(f,t)),stop=()=>{timers.forEach(clearTimeout);timers=[]};
@@ -100,7 +105,8 @@ function scan(){stop();
  if(s.ph>=4)return set({step:'report'});
  later(()=>{set({ph:s.ph+1});scan()},1300)}
 const act={
- pay(){set({step:'drop'});later(()=>set({at:'tray'}),900)},
+ pay(){set({step:'qr'})},
+ scanned(){set({step:'drop'});later(()=>set({at:'tray'}),900)},
  take(){if(s.at==='tray'&&s.step==='drop')set({at:'hand',step:'off'})},
  ign(){if(s.step==='off')set({eng:'off',step:'plug'});else if(s.step==='on'){set({eng:'ign',step:'scan',ph:0});scan()}},
  port(){if(s.step==='plug')set({at:'port',step:'on'});else if(s.step==='unplug')set({at:'hand',eng:'off',step:'back'})},
@@ -110,7 +116,8 @@ const act={
  again(){stop();s=fresh(s.c);draw()}};
 const T={
  home:()=>`<h3>فحص أعطال الكمبيوتر</h3><p class="price">25 <small>ريال</small></p><div><div class="row"><span>تأمين القطعة</span><b>100 ريال محجوزة</b></div><p class="mut" style="padding-top:8px">ينفك الحجز لما ترجّع القطعة. الفحص يناسب السيارات اللي فيها منفذ OBD2.</p></div><div class="go">${go('ادفع بـ Apple Pay','pay','ap')}<p class="mut">دفع تجريبي</p></div>`,
- drop:()=>s.at==='tray'?`<h3>تم الدفع. خذ القطعة</h3><p>القطعة جاهزة في الدرج تحت الشاشة.</p><div class="go">${go('أخذت القطعة','take')}</div>`:`<h3>تم الدفع</h3><p>القطعة نازلة لك الآن…</p>`,
+ qr:()=>`<h3>تم الدفع. امسح الرمز بجوالك</h3><p>بتظهر لك الخطوات والتقرير على جوالك، بدون تطبيق.</p><div class="qr" role="img" aria-label="رمز QR تجريبي"><svg viewBox="0 0 114 114" class="segno"><g transform="scale(6)"><path fill="#fff" d="M0 0h19v19h-19z"/><path class="qrline" stroke="#000" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m1 0h1m-15 1h1m5 0h1m1 0h2m2 0h1m1 0h1m-15 1h1m1 0h3m1 0h1m1 0h2m1 0h3m-14 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-15 1h1m1 0h3m1 0h1m3 0h3m-13 1h1m5 0h1m2 0h1m1 0h2m-13 1h7m2 0h2m-2 1h1m1 0h4m-15 1h1m3 0h1m2 0h2m2 0h1m2 0h1m-13 1h2m1 0h1m2 0h4m1 0h2m-15 1h1m3 0h2m1 0h2m1 0h2m1 0h2m-14 1h2m3 0h3m1 0h3m1 0h1m-15 1h1m1 0h1m2 0h1m1 0h2m4 0h1m-12 1h2m4 0h1m1 0h2m2 0h1m-15 1h2m1 0h3m1 0h2m2 0h1m1 0h1"/></g></svg></div><div class="go">${go('مسحت الرمز','scanned')}<p class="mut">رمز تجريبي</p></div>`,
+ drop:()=>s.at==='tray'?`<h3>خذ القارئ من درج 1</h3><p>الدرج مفتوح تحت الشاشة. بعدها كمّل من جوالك.</p><div class="go">${go('أخذت القطعة','take')}</div>`:`<h3>جوالك متصل</h3><p>درج 1 يفتح الآن…</p>`,
  off:()=>`<h3>بنّد السيارة</h3><p>تأكد أن السيارة على P، ثم اضغط زر التشغيل عشان تطفي المكينة.</p><div class="go">${go('طفّيت السيارة','ign2')}</div>`,
  plug:()=>`<h3>ركّب القطعة في المنفذ</h3><p>المنفذ غالباً تحت المقود، فوق الدواسات. ادفع القطعة برفق لين تثبت؛ لها اتجاه واحد.</p><div class="go">${go('ركّبت القطعة','port2')}</div>`,
  on:()=>`<h3>شغّل الكهرباء فقط</h3><p>اضغط زر التشغيل <b>بدون ما تدوس الفرامل</b>. إذا سيارتك بمفتاح، لفّه إلى ON.</p><p class="mut">كمبيوتر السيارة ما يرد وهو مطفي، لذلك هذه الخطوة ضرورية.</p><div class="go">${go('اشتغل الطبلون','ign2')}</div>`,
@@ -118,16 +125,19 @@ const T={
   return `<h3>الفحص شغّال تلقائياً</h3><p class="mut">لا تفصل القطعة.</p><div>${phases.map((p,i)=>`<div class="row"><span>${p}</span><b>${i<s.ph?(i===1&&!c.vin?'غير متوفر':'تم'):i===s.ph?'جاري…':''}</b></div>`).join('')}</div>${s.ph>1&&c.vin?`<p><span class="vin">${c.vin}</span><br>${c.car}</p>`:''}`},
  report:()=>{const c=C[s.c];return `<div><h3>${c.car||s.car}</h3>${c.vin?`<span class="vin mut">${c.vin}</span>`:'<span class="mut">رقم الشاصي غير متوفر</span>'}</div><div>${c.f.length?c.f.map(f=>`<div class="f"><span class="tag ${f[0]}">${f[1]}</span> <span class="vin">${f[2]}</span><br><b>${f[3]}</b><p class="mut">${f[4]}</p></div>`).join(''):`<div class="f"><span class="tag g">لا توجد أعطال مسجلة</span><p style="padding-top:8px">كمبيوتر السيارة ما سجّل أي عطل وقت الفحص.</p></div>`}</div><p class="mut">الفحص لا يشمل الفرامل والإطارات والتعليق.</p><div class="go">${go('أنهِ الفحص','end')}</div>`},
  unplug:()=>`<h3>طفّي السيارة وافصل القطعة</h3><p>اسحب القطعة من المنفذ بشكل مستقيم.</p><div class="go">${go('فصلت القطعة','port2')}</div>`,
- back:()=>`<h3>رجّع القطعة للدرج</h3><p>حط القطعة في الدرج عشان ينفك حجز التأمين.</p><div class="go">${go('رجّعت القطعة','ret')}</div>`,
- done:()=>`<h3>وصلت القطعة، شكراً لك</h3><div><div class="row"><span>قيمة الفحص</span><b>25 ريال</b></div><div class="row"><span>حجز التأمين</span><b>انفك</b></div></div><p class="mut">في الجهاز الحقيقي يوصلك التقرير على جوالك.</p><div class="go">${go('ابدأ من جديد','again')}</div>`};
+ back:()=>`<h3>رجّع القارئ لدرج 1</h3><p>حط القارئ في الدرج المفتوح عشان ينفك حجز التأمين.</p><div class="go">${go('رجّعت القطعة','ret')}</div>`,
+ done:()=>`<h3>وصلت القطعة، شكراً لك</h3><div><div class="row"><span>قيمة الفحص</span><b>25 ريال</b></div><div class="row"><span>حجز التأمين</span><b>انفك</b></div></div><p class="mut">التقرير يبقى على جوالك من نفس الرابط.</p><div class="go">${go('ابدأ من جديد','again')}</div>`};
 function draw(){
  const i=order.indexOf(s.step);
- $('screen').innerHTML=`<div class="bar" role="progressbar" aria-label="تقدم الفحص" aria-valuemin="0" aria-valuemax="9" aria-valuenow="${i}"><i style="width:${(i+1)*10}%"></i></div>`+T[s.step]();
- $('screen').querySelectorAll('button').forEach(b=>b.onclick=act[b.id.replace('2','')]);
+ const onP=['off','plug','on','scan','report','unplug'].includes(s.step),main=$(onP?'phone':'screen'),other=$(onP?'screen':'phone');
+ $('stage').className='stage '+(onP?'p':'k');
+ other.innerHTML=onP?'<h3>الجهاز جاهز للعميل التالي</h3><p>قارئ واحد متوفر في درج 2.</p><p class="mut">العميل الأول يكمل فحصه من جواله.</p>':`<h3>جوال العميل</h3><p class="mut">${{back:'رجّع القارئ للدرج المفتوح عند الجهاز.',done:'اكتمل الفحص، والتقرير محفوظ في رابطك.',drop:'متصل. خذ القارئ من درج 1.'}[s.step]||'بعد الدفع يمسح العميل الرمز، وتبدأ الخطوات هنا.'}</p>`;
+ main.innerHTML=`<div class="bar" role="progressbar" aria-label="تقدم الفحص" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${i}"><i style="width:${(i+1)/11*100}%"></i></div>`+T[s.step]();
+ main.querySelectorAll('button').forEach(b=>b.onclick=act[b.id.replace('2','')]);
  $('cases').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===s.c));
  const want=s.step==='drop'&&s.at==='tray'||s.step==='back';
- $('slot').className='slot'+(s.at==='tray'?' has':'')+(want?' on':'');
- $('slotText').textContent=s.step==='back'?'رجّع القطعة هنا':want?'خذ القطعة من هنا':s.step==='done'?'تم الاستلام':'درج القطعة';
+ $('slot').className='slot'+(s.at==='tray'||s.step==='home'||s.step==='qr'?' has':'')+(want?' on':'');
+ $('slotText').textContent=s.step==='back'?'درج 1: رجّعه هنا':want?'درج 1: خذه':s.step==='done'?'درج 1: تم الاستلام':s.step==='home'||s.step==='qr'?'درج 1: جاهز':'درج 1: مع العميل';
  $('ign').setAttribute('class',s.step==='off'||s.step==='on'?'hint':'');
  $('port').setAttribute('class',s.step==='plug'||s.step==='unplug'?'hint':'');
  $('led').setAttribute('fill',{run:'#4be08a',off:'#53676a',ign:'#ffb300'}[s.eng]);
@@ -140,6 +150,7 @@ $('cases').insertAdjacentHTML('beforeend',Object.entries(C).map(([k,c])=>`<butto
 $('cases').querySelectorAll('button').forEach(b=>b.onclick=()=>{stop();s=fresh(b.dataset.c);draw()});
 $('slot').onclick=()=>s.step==='back'?act.ret():act.take();
 for(const k of['ign','port']){$(k).onclick=act[k];$(k).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act[k]()}}}
+const wide=matchMedia('(min-width:1001px)'),fit=()=>$('car').setAttribute('viewBox',wide.matches?'30 -180 490 740':'0 0 600 560');wide.addEventListener('change',fit);fit();
 const start=d=>{if(d&&d.step)s=d;draw();if(s.step==='scan')scan();if(s.step==='drop'&&s.at==='box')later(()=>set({at:'tray'}),900)};
 const h=window.claude?.hot;h?.snapshot?.(()=>s);h?.ready?h.ready(start):start(h?.data);
 }
