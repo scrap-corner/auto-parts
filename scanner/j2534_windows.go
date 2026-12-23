@@ -10,6 +10,9 @@ import (
 
 // SAE J2534-1 (04.04) constants. "unsigned long" is 32-bit on Windows in every build.
 const (
+	protoVPW      = 1
+	protoISO9141  = 3
+	protoISO14230 = 4
 	protoCAN      = 5
 	protoISO15765 = 6
 	flag29bit     = 0x100
@@ -18,6 +21,8 @@ const (
 	filterPass    = 1
 	filterFlow    = 3
 	ioctlVbatt    = 3
+	ioctlFiveBaud = 4
+	ioctlFastInit = 5
 	ioctlClearRx  = 8
 	errTimeout    = 0x09
 	errEmpty      = 0x10
@@ -82,6 +87,7 @@ type j2534 struct {
 	dll     *syscall.DLL
 	fn      map[string]*syscall.Proc
 	dev, ch uint32
+	proto   uint32
 	baud    uint32
 	wide    bool // 29-bit addressing
 }
@@ -163,10 +169,24 @@ func (j *j2534) findCar() error {
 	}{{500000, false}, {500000, true}, {250000, false}, {250000, true}} {
 		j.wide, j.baud = c.wide, c.baud
 		if last = j.connect(); last == nil {
+			for _, q := range [][]byte{{1, 0}, {0x3E, 0}} { // engine data, then any computer at all
+				rs, err := j.Request(q)
+				if err == nil && len(positive(rs, q[0])) > 0 {
+					return nil
+				}
+			}
+		}
+		j.disconnect()
+	}
+	j.wide = false
+	for _, p := range []uint32{protoISO14230, protoISO9141, protoVPW} {
+		if err := j.connectLegacy(p); err == nil {
 			rs, err := j.Request([]byte{1, 0})
 			if err == nil && len(positive(rs, 1, 0)) > 0 {
 				return nil
 			}
+		} else {
+			trace("protocol %d: %v", p, err)
 		}
 		j.disconnect()
 	}
@@ -190,9 +210,92 @@ func (j *j2534) channel(proto uint32) error {
 	j.disconnect()
 	if r := j.call("PassThruConnect", uintptr(j.dev), uintptr(proto), uintptr(j.tx()&^flagPad), uintptr(j.baud), uintptr(unsafe.Pointer(&j.ch))); r != 0 {
 		j.ch = 0
+		trace("connect protocol %d at %d: error %#x", proto, j.baud, r)
 		return j.fail("ما قدرنا نفتح الاتصال بالسيارة", "Could not open the connection to the car", r)
 	}
+	j.proto = proto
+	trace("connected protocol %d at %d, 29-bit %v", proto, j.baud, j.wide)
 	return nil
+}
+
+// connectLegacy opens a channel for cars older than CAN and wakes the engine computer.
+func (j *j2534) connectLegacy(proto uint32) error {
+	j.baud = 10400
+	if err := j.channel(proto); err != nil {
+		return err
+	}
+	mask, pat := newMsg(0, 0), newMsg(0, 0)
+	mask.Protocol, pat.Protocol = proto, proto
+	var fid uint32
+	if r := j.call("PassThruStartMsgFilter", uintptr(j.ch), filterPass, uintptr(unsafe.Pointer(mask)), uintptr(unsafe.Pointer(pat)), 0, uintptr(unsafe.Pointer(&fid))); r != 0 {
+		return j.fail("ما قدرنا نجهّز الاتصال", "Could not prepare the connection", r)
+	}
+	var r uint32
+	switch proto {
+	case protoISO14230:
+		in, out := newMsg(0, 0xC1, 0x33, 0xF1, 0x81), &ptMsg{}
+		in.Protocol, out.Protocol = proto, proto
+		r = j.call("PassThruIoctl", uintptr(j.ch), ioctlFastInit, uintptr(unsafe.Pointer(in)), uintptr(unsafe.Pointer(out)))
+	case protoISO9141:
+		type byteArray struct {
+			n uint32
+			p *byte
+		}
+		target, keys := []byte{0x33}, make([]byte, 8)
+		in, out := &byteArray{1, &target[0]}, &byteArray{2, &keys[0]}
+		r = j.call("PassThruIoctl", uintptr(j.ch), ioctlFiveBaud, uintptr(unsafe.Pointer(in)), uintptr(unsafe.Pointer(out)))
+	}
+	if r != 0 {
+		return j.fail("ما قدرنا نجهّز الاتصال", "Could not prepare the connection", r)
+	}
+	return nil
+}
+
+// requestLegacy asks a pre-CAN car. Messages carry a three-byte header.
+func (j *j2534) requestLegacy(p []byte) ([]Reply, error) {
+	head := []byte{0x68, 0x6A, 0xF1}
+	if j.proto == protoISO14230 {
+		head = []byte{0xC0 | byte(len(p)), 0x33, 0xF1}
+	}
+	m, n := newMsg(0, append(head, p...)...), uint32(1)
+	m.Protocol = j.proto
+	j.call("PassThruIoctl", uintptr(j.ch), ioctlClearRx, 0, 0)
+	if r := j.call("PassThruWriteMsgs", uintptr(j.ch), uintptr(unsafe.Pointer(m)), uintptr(unsafe.Pointer(&n)), 1000); r != 0 {
+		return nil, j.fail("انقطع الإرسال للسيارة", "Sending to the car failed", r)
+	}
+	var got []Reply
+	for end := time.Now().Add(time.Second); time.Now().Before(end); {
+		in, n := &ptMsg{Protocol: j.proto}, uint32(1)
+		r := j.call("PassThruReadMsgs", uintptr(j.ch), uintptr(unsafe.Pointer(in)), uintptr(unsafe.Pointer(&n)), 50)
+		if r != 0 && r != errEmpty && r != errTimeout {
+			return nil, j.fail("انقطع الاتصال بالسيارة", "The connection to the car was lost", r)
+		}
+		if n == 0 || r != 0 {
+			time.Sleep(5 * time.Millisecond)
+			continue
+		}
+		size, h := in.Size, uint32(3)
+		if j.proto == protoVPW && in.Extra > 0 && in.Extra < size { // checksum follows the data
+			size = in.Extra
+		}
+		if j.proto == protoISO14230 && in.Data[0]&0x3F == 0 { // length sits in its own byte
+			h = 4
+		}
+		if in.RxStatus&3 != 0 || size <= h || size > 4128 {
+			continue
+		}
+		d := append([]byte(nil), in.Data[h:size]...)
+		if len(d) >= 3 && d[0] == 0x7F && d[1] == p[0] && d[2] == 0x78 {
+			end = time.Now().Add(6 * time.Second)
+			continue
+		}
+		if d[0] != p[0]+0x40 && !(d[0] == 0x7F && len(d) > 1 && d[1] == p[0]) {
+			continue
+		}
+		got = append(got, Reply{uint32(in.Data[2]), d})
+		end = time.Now().Add(300 * time.Millisecond)
+	}
+	return legacy(p[0], got), nil
 }
 
 // connect opens a channel that talks to all emissions computers.
@@ -227,7 +330,18 @@ func (j *j2534) disconnect() {
 	}
 }
 
-func (j *j2534) Request(p []byte) ([]Reply, error) {
+func (j *j2534) Request(p []byte) (rs []Reply, err error) {
+	defer func() {
+		for _, r := range rs {
+			trace("%X > % X < % X", r.ECU, p, r.Data)
+		}
+		if len(rs) == 0 {
+			trace("all > % X < nothing %v", p, err)
+		}
+	}()
+	if !j.CAN() {
+		return j.requestLegacy(p)
+	}
 	to := uint32(0x7DF)
 	if j.wide {
 		to = 0x18DB33F1
@@ -283,26 +397,29 @@ func (j *j2534) exchange(m *ptMsg, head uint32, svc byte, single bool) ([]Reply,
 
 func (j *j2534) Wide() bool { return j.wide }
 
-// Raw opens a plain CAN channel that hears only diagnostic addresses, then leaves an
-// empty ISO 15765 channel ready for Ask.
-func (j *j2534) Raw(use func(rawCAN) error) error {
+func (j *j2534) CAN() bool { return j.proto == protoCAN || j.proto == protoISO15765 }
+
+// Raw opens a plain CAN channel that hears only addresses diagnostics can use.
+func (j *j2534) Raw(wide bool, use func(rawCAN) error) error {
+	j.wide = wide
 	if err := j.channel(protoCAN); err != nil {
 		return err
 	}
 	fl := j.tx() &^ flagPad
-	mask, pat := newMsg(fl, 0, 0, 7, 0), newMsg(fl, 0, 0, 7, 0)
+	// Mask and pattern: 0x400-0x7FF, then 0x200-0x2FF where GM keeps some computers.
+	pairs := [][2][]byte{{{0, 0, 4, 0}, {0, 0, 4, 0}}, {{0, 0, 7, 0}, {0, 0, 2, 0}}}
 	if j.wide {
-		mask, pat = newMsg(fl, 0x1F, 0xFF, 0xFF, 0), newMsg(fl, 0x18, 0xDA, 0xF1, 0)
+		pairs = [][2][]byte{{{0x1F, 0xFF, 0xFF, 0}, {0x18, 0xDA, 0xF1, 0}}}
 	}
-	mask.Protocol, pat.Protocol = protoCAN, protoCAN
-	var fid uint32
-	if r := j.call("PassThruStartMsgFilter", uintptr(j.ch), filterPass, uintptr(unsafe.Pointer(mask)), uintptr(unsafe.Pointer(pat)), 0, uintptr(unsafe.Pointer(&fid))); r != 0 {
-		return j.fail("ما قدرنا نجهّز الاتصال", "Could not prepare the connection", r)
+	for _, p := range pairs {
+		mask, pat := newMsg(fl, p[0]...), newMsg(fl, p[1]...)
+		mask.Protocol, pat.Protocol = protoCAN, protoCAN
+		var fid uint32
+		if r := j.call("PassThruStartMsgFilter", uintptr(j.ch), filterPass, uintptr(unsafe.Pointer(mask)), uintptr(unsafe.Pointer(pat)), 0, uintptr(unsafe.Pointer(&fid))); r != 0 {
+			return j.fail("ما قدرنا نجهّز الاتصال", "Could not prepare the connection", r)
+		}
 	}
-	if err := use(rawChannel{j}); err != nil {
-		return err
-	}
-	return j.channel(protoISO15765)
+	return use(rawChannel{j})
 }
 
 type rawChannel struct{ j *j2534 }
@@ -340,10 +457,16 @@ func (c rawChannel) Recv(d time.Duration) ([]canFrame, error) {
 
 // Ask sends one request to one computer. A nil answer means it stayed silent.
 func (j *j2534) Ask(a Addr, p []byte) ([]byte, error) {
+	if j.proto != protoISO15765 || j.wide != a.Wide {
+		j.wide = a.Wide
+		if err := j.channel(protoISO15765); err != nil {
+			return nil, err
+		}
+	}
 	fl, tx, rx, mask := j.tx(), id(a.Tx), id(a.Rx), []byte{255, 255, 255, 255}
 	if a.Ext >= 0 {
 		fl |= flagExt
-		tx, rx, mask = append(tx, byte(a.Ext)), append(rx, byte(a.Ext)), append(mask, 255)
+		tx, rx, mask = append(tx, byte(a.Ext)), append(rx, byte(a.RxExt)), append(mask, 255)
 	}
 	mm, mp, mf := newMsg(fl, mask...), newMsg(fl, rx...), newMsg(fl, tx...)
 	var fid uint32

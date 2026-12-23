@@ -11,12 +11,14 @@
 التقارير تنحفظ في مجلد `XProg-Reports` داخل مجلد المستخدم، وفيها رقم الشاصي.
 
 ## الحدود
-- سيارات CAN فقط. الاتصالات الأقدم (K-line وJ1850) غير مدعومة.
+- السيارات القديمة (K-line وJ1850 VPW) فحص مكينة فقط. فورد القديمة (J1850 PWM) غير مدعومة.
 - «فحص كامل» يدوّر على كل الكمبيوترات اللي ترد على منفذ OBD ويقرأ أعطالها. للقراءة فقط.
 - المسح لأعطال المكينة فقط، وبدون برمجة.
-- السيارات اللي فيها بوابة حماية أو تستخدم DoIP ما ترد كلها.
+- دودج وجيب وكرايسلر 2018 وأحدث تمنع المسح بدون جهاز مصرح. مرسيدس الجديدة ومثلها ممكن ما ترد إلا على فحص المكينة.
+- السيارات الكهربائية خارج النطاق.
 - المسح ما يتم إلا بعد فحص، وحفظ التقرير، والتأكد أن المكينة مطفية وأنها نفس السيارة.
-- فحص المكينة نجح بجهاز RLink على تويوتا. الفحص الكامل مختبر بسيارة وهمية فقط.
+- فحص المكينة نجح بجهاز RLink على تويوتا. الفحص الكامل لم يُختبر بعد على سيارة حقيقية.
+- كل فحص ينحفظ معه سجل الاتصال، حتى لو فشل، عشان نعرف السبب.
 
 ## البناء
     go test ./...
@@ -33,7 +35,7 @@ Reads and clears engine fault codes through a J2534 device such as the Topdon RL
 4. The page opens in your browser. Press English, then Full scan.
 
 The full scan finds every computer that answers on the OBD port and reads its faults. It is
-read-only; clearing covers engine codes only. CAN cars only, no programming. The engine scan
-worked with an RLink on a real Toyota; the full scan has only been tested on a simulated car.
+read-only; clearing covers engine codes only. Older K-line and J1850 VPW cars get an engine scan only. No programming. The engine scan
+worked with an RLink on a real Toyota; the full scan has not been tried on a real car yet.
 
 Module addresses come from the opendbc project (MIT licence).

@@ -9,7 +9,9 @@ import (
 	"time"
 )
 
-func init() { probeWait, verifyWait = 8*time.Millisecond, 20*time.Millisecond }
+func init() {
+	probeWait, verifyWait, listenTime = 8*time.Millisecond, 20*time.Millisecond, 100*time.Millisecond
+}
 
 func ok(*Report) error { return nil }
 
@@ -154,7 +156,7 @@ func TestParseModule(t *testing.T) {
 func TestDiscover(t *testing.T) {
 	t.Parallel()
 	c := &simCAN{sent: map[uint32]int{}}
-	got, err := discover(c, false, true, func(int) {})
+	got, _, err := discover(c, false, "Toyota", func(int) {})
 	if err != nil || len(got) != len(simModules) {
 		t.Fatal(got, err)
 	}
@@ -186,10 +188,54 @@ func TestFullScan(t *testing.T) {
 		}
 	}
 	if len(r.Modules) != 6 || read != 5 || n != 5 || has(s.sent, 4) {
-		t.Error(len(r.Modules), read, n, r.Log)
+		t.Error(len(r.Modules), read, n)
 	}
 	s.speed = 5
 	if _, err := fullScan(s, func(string, int) {}); err != errMoving {
 		t.Error(err)
+	}
+}
+
+func TestLegacy(t *testing.T) {
+	got := legacy(3, []Reply{{0x10, []byte{0x43, 3, 1, 4, 0x20, 1, 0x71}}, {0x10, []byte{0x43, 5, 0x62, 0, 0, 0, 0}}, {0x18, []byte{0x43, 0, 0, 0, 0, 0, 0}}})
+	if len(got) != 2 || len(parseDTCs(got[0].Data[1:])) != 4 || len(parseDTCs(got[1].Data[1:])) != 0 {
+		t.Error(got)
+	}
+	var ms []Reply
+	for i, p := range []string{"\x00\x00\x00J", "TDXP", "R0G0", "DEM0", "0001"} {
+		ms = append(ms, Reply{0x10, append([]byte{0x49, 2, byte(i + 1)}, p...)})
+	}
+	if v := legacy(9, ms); len(v) != 1 || validVIN(v[0].Data[3:]) != "JTDXPR0G0DEM00001" {
+		t.Error(v)
+	}
+}
+
+func TestQuestions(t *testing.T) {
+	has := func(qs []question, q question) bool {
+		for _, x := range qs {
+			if x == q {
+				return true
+			}
+		}
+		return false
+	}
+	if !has(questions(false, "BMW", true), question{0x6F1, 0x12, 0xF1}) || !has(questions(false, "General Motors", false), question{0x24B, -1, -1}) {
+		t.Error("brand addresses missing")
+	}
+	if has(questions(false, "", false), question{0x640, -1, -1}) || !has(questions(false, "", true), question{0x640, -1, -1}) {
+		t.Error("wide search must need a quiet bus")
+	}
+	for _, b := range []string{"", "BMW", "Toyota"} {
+		if has(questions(false, b, true), question{0x7DF, -1, -1}) {
+			t.Error("broadcast address probed")
+		}
+	}
+}
+
+func TestMakers(t *testing.T) {
+	for v, want := range map[string]string{"1C4": "chrysler", "2C3": "chrysler", "WBA": "bmw", "KNA": "hyundai", "JN1": "nissan", "1G1": "gm", "WVW": "vw", "WDD": "", "6T1": "toyota"} {
+		if m := maker(v + "00000000000000"); m.EN == "" || family(m.EN) != want {
+			t.Error(v, m, family(m.EN))
+		}
 	}
 }

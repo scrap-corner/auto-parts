@@ -2,14 +2,15 @@ package main
 
 import (
 	"fmt"
-	"strings"
 	"time"
 )
 
-// Addr is one car computer's diagnostic address pair. Ext is the extra address byte, or -1.
+// Addr is one car computer's diagnostic address pair. Ext is the extra address byte of the
+// request and RxExt that of the answer, or -1. Wide means 29-bit addresses.
 type Addr struct {
-	Tx, Rx uint32
-	Ext    int
+	Tx, Rx     uint32
+	Ext, RxExt int
+	Wide       bool
 }
 
 type canFrame struct {
@@ -26,8 +27,9 @@ type rawCAN interface {
 // Bus is a Link that can also reach each computer on its own.
 type Bus interface {
 	Link
-	Wide() bool
-	Raw(func(rawCAN) error) error
+	CAN() bool
+	Wide() bool // the car answered on 29-bit addresses
+	Raw(wide bool, use func(rawCAN) error) error
 	Ask(a Addr, payload []byte) ([]byte, error)
 }
 
@@ -52,6 +54,7 @@ var (
 var (
 	probeWait  = 35 * time.Millisecond
 	verifyWait = 120 * time.Millisecond
+	listenTime = 1200 * time.Millisecond
 
 	presentLong  = []byte{2, 0x3E, 0} // UDS "are you there"
 	presentShort = []byte{1, 0x3E}    // the older KWP form
@@ -80,7 +83,7 @@ func answered(f canFrame, ext int) bool {
 }
 
 // probe sends one question and lists the addresses that answered within the window.
-func probe(c rawCAN, tx uint32, ext int, msg []byte, wait time.Duration, busy map[uint32]bool) ([]uint32, error) {
+func probe(c rawCAN, tx uint32, ext, rxExt int, msg []byte, wait time.Duration, busy map[uint32]bool) ([]uint32, error) {
 	if err := c.Send(tx, pad(ext, msg)); err != nil {
 		return nil, err
 	}
@@ -91,7 +94,7 @@ func probe(c rawCAN, tx uint32, ext int, msg []byte, wait time.Duration, busy ma
 			return nil, err
 		}
 		for _, f := range fs {
-			if f.ID != tx && !busy[f.ID] && answered(f, ext) {
+			if f.ID != tx && !busy[f.ID] && answered(f, rxExt) {
 				dup := false
 				for _, o := range out {
 					dup = dup || o == f.ID
@@ -107,42 +110,20 @@ func probe(c rawCAN, tx uint32, ext int, msg []byte, wait time.Duration, busy ma
 
 // discover finds the computers that answer on the diagnostic bus. It only ever asks
 // "are you there", and never transmits on an address another computer is using.
-func discover(c rawCAN, wide, toyota bool, progress func(int)) ([]Addr, error) {
+func discover(c rawCAN, wide bool, brand string, progress func(int)) ([]Addr, bool, error) {
 	busy := map[uint32]bool{}
-	for end := time.Now().Add(500 * time.Millisecond); time.Now().Before(end); {
+	for end := time.Now().Add(listenTime); time.Now().Before(end); {
 		fs, err := c.Recv(10 * time.Millisecond)
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		for _, f := range fs {
 			busy[f.ID] = true
 		}
 	}
-	type q struct {
-		tx  uint32
-		ext int
-	}
-	var qs []q
-	if wide {
-		for e := uint32(0); e < 256; e++ {
-			if e != 0xF1 {
-				qs = append(qs, q{0x18DA00F1 | e<<8, -1})
-			}
-		}
-	} else {
-		for id := uint32(0x700); id < 0x800; id++ {
-			if id != 0x7DF && !(toyota && id == 0x750) {
-				qs = append(qs, q{id, -1})
-			}
-		}
-		if toyota { // body computers share 0x750 and are told apart by an extra byte
-			for e := 1; e < 256; e++ {
-				qs = append(qs, q{0x750, e})
-			}
-		}
-	}
+	qs := questions(wide, brand, len(busy) == 0)
 	var found []Addr
-	done, isRx := map[q]bool{}, map[uint32]bool{}
+	done, isRx := map[question]bool{}, map[uint32]bool{}
 	for pass, msg := range [][]byte{presentLong, presentShort} {
 		for i, x := range qs {
 			if i%8 == 0 {
@@ -151,9 +132,9 @@ func discover(c rawCAN, wide, toyota bool, progress func(int)) ([]Addr, error) {
 			if done[x] || busy[x.tx] || x.ext < 0 && isRx[x.tx] {
 				continue
 			}
-			rs, err := probe(c, x.tx, x.ext, msg, probeWait, busy)
+			rs, err := probe(c, x.tx, x.ext, x.rxExt, msg, probeWait, busy)
 			if err != nil {
-				return nil, err
+				return nil, false, err
 			}
 			if len(rs) == 0 {
 				continue
@@ -164,20 +145,69 @@ func discover(c rawCAN, wide, toyota bool, progress func(int)) ([]Addr, error) {
 				if done[y] || busy[y.tx] || y.ext < 0 && isRx[y.tx] {
 					continue
 				}
-				again, err := probe(c, y.tx, y.ext, msg, verifyWait, busy)
+				again, err := probe(c, y.tx, y.ext, y.rxExt, msg, verifyWait, busy)
 				if err != nil {
-					return nil, err
+					return nil, false, err
 				}
 				if len(again) == 1 { // several answers mean a broadcast address
 					done[y], isRx[again[0]] = true, true
-					found = append(found, Addr{y.tx, again[0], y.ext})
+					found = append(found, Addr{y.tx, again[0], y.ext, y.rxExt, wide})
 					break
 				}
 			}
 		}
 	}
 	progress(100)
-	return found, nil
+	return found, len(busy) == 0, nil
+}
+
+type question struct {
+	tx         uint32
+	ext, rxExt int
+}
+
+// questions lists the addresses to try. quiet means a gateway keeps the car's own traffic
+// off the port, so a wider search cannot disturb other computers.
+func questions(wide bool, brand string, quiet bool) (qs []question) {
+	add := func(from, to uint32) {
+		for id := from; id <= to; id++ {
+			if id != 0x7DF {
+				qs = append(qs, question{id, -1, -1})
+			}
+		}
+	}
+	if wide {
+		for e := uint32(0); e < 256; e++ {
+			if e != 0xF1 {
+				qs = append(qs, question{0x18DA00F1 | e<<8, -1, -1})
+			}
+		}
+		return qs
+	}
+	switch family(brand) {
+	case "toyota": // body computers share 0x750 and are told apart by an extra byte
+		add(0x700, 0x74F)
+		add(0x751, 0x7FF)
+		for e := 1; e < 256; e++ {
+			qs = append(qs, question{0x750, e, e})
+		}
+	case "bmw": // every computer shares 0x6F1; the extra byte is its address
+		add(0x7E0, 0x7E7)
+		for e := 1; e < 256; e++ {
+			if e != 0xF1 && e != 0xDF && e != 0xEF {
+				qs = append(qs, question{0x6F1, e, 0xF1})
+			}
+		}
+	case "gm":
+		add(0x700, 0x7FF)
+		add(0x241, 0x25F)
+	default:
+		add(0x700, 0x7FF)
+		if quiet {
+			add(0x600, 0x6FF)
+		}
+	}
+	return qs
 }
 
 // Fault type byte from ISO 15031-6 / SAE J2012-DA.
@@ -263,9 +293,9 @@ func parseModule(d []byte, critical bool) (codes []Code, ok bool) {
 }
 
 // Read-only ways to ask for a fault list, newest first.
-var faultQueries = [][]byte{{0x19, 2, 0x0D}, {0x18, 0, 0xFF, 0}, {0x13, 0x80}}
+var faultQueries = [][]byte{{0x19, 2, 0x0D}, {0x19, 2, 0xFF}, {0x18, 0, 0xFF, 0}, {0x18, 2, 0xFF, 0}, {0x13, 0x80}}
 
-func readModule(b Bus, a Addr, brand string, log func(string, ...any)) (Module, error) {
+func readModule(b Bus, a Addr, brand string) (Module, error) {
 	name, critical := moduleName(brand, a)
 	m := Module{ID: fmt.Sprintf("%X", a.Tx), Name: name, Codes: []Code{}}
 	if a.Ext >= 0 {
@@ -275,12 +305,19 @@ func readModule(b Bus, a Addr, brand string, log func(string, ...any)) (Module, 
 	if a.Tx >= 0x7E0 && a.Tx <= 0x7E7 {
 		qs = append(append([][]byte{}, qs...), []byte{3})
 	}
+	missing := map[byte]bool{} // services this computer does not have
 	for _, q := range qs {
+		if missing[q[0]] {
+			continue
+		}
 		d, err := b.Ask(a, q)
 		if err != nil {
 			return m, err
 		}
-		log("%s > % X < % X", m.ID, q, d)
+		trace("%s > % X < % X", m.ID, q, d)
+		if d == nil || len(d) >= 3 && d[0] == 0x7F && d[2] == 0x11 {
+			missing[q[0]] = true
+		}
 		if codes, ok := parseModule(d, critical); ok {
 			m.Codes, m.Read = codes, true
 			break
@@ -296,6 +333,18 @@ func fullScan(l Link, progress func(string, int)) (*FullReport, error) {
 	}
 	progress("engine", 0)
 	eng, err := scan(l)
+	if err == errNoCar && b.CAN() { // the car is there but has no standard engine data
+		eng, err = &Report{Time: time.Now().Format("2006-01-02 15:04"), Adapter: l.Name(), Codes: []Code{}, Unread: []string{}, NoEngine: true}, nil
+		if eng.VIN, err = readVIN(l); err == nil {
+			eng.Maker = maker(eng.VIN)
+		}
+	}
+	if err == errNoList && b.CAN() { // the other computers can still be read
+		eng.NoEngine, err = true, nil
+		if eng.RPM, err = readRPM(l); err != nil {
+			return nil, err
+		}
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -311,24 +360,48 @@ func fullScan(l Link, progress func(string, int)) (*FullReport, error) {
 			}
 		}
 	}
-	brand := eng.Maker.EN
-	rep := &FullReport{Engine: eng, Modules: []Module{}, Log: []string{}}
-	log := func(f string, v ...any) { rep.Log = append(rep.Log, fmt.Sprintf(f, v...)) }
+	rep := &FullReport{Engine: eng, Modules: []Module{}}
+	if !b.CAN() {
+		return rep, nil
+	}
+	brand, wide := eng.Maker.EN, b.Wide()
 	var found []Addr
-	if err := b.Raw(func(c rawCAN) (err error) {
-		found, err = discover(c, b.Wide(), strings.HasPrefix(brand, "Toyota"), func(p int) { progress("search", p) })
-		return err
-	}); err != nil {
+	quiet := false
+	search := func(wide bool, from, to int) error {
+		return b.Raw(wide, func(c rawCAN) error {
+			fs, q, err := discover(c, wide, brand, func(p int) { progress("search", from+p*(to-from)/100) })
+			found, quiet = append(found, fs...), q
+			return err
+		})
+	}
+	if err := search(false, 0, 65); err != nil {
 		return nil, err
 	}
+	trace("11-bit: %d found, quiet %v", len(found), quiet)
+	if wide || family(brand) != "toyota" && family(brand) != "bmw" {
+		if err := search(true, 65, 100); err != nil {
+			return nil, err
+		}
+	}
+	trace("total: %d found", len(found))
 	for i, a := range found {
 		progress("read", i*100/len(found))
-		log("found tx=%X rx=%X ext=%d", a.Tx, a.Rx, a.Ext)
-		m, err := readModule(b, a, brand, log)
+		trace("found tx=%X rx=%X ext=%d/%d", a.Tx, a.Rx, a.Ext, a.RxExt)
+		m, err := readModule(b, a, brand)
 		if err != nil {
 			return nil, err
 		}
 		rep.Modules = append(rep.Modules, m)
 	}
 	return rep, nil
+}
+
+// traceLog keeps what was said to the car, so a real scan can be examined afterwards.
+// Only the goroutine holding app.mu uses it.
+var traceLog []string
+
+func trace(f string, v ...any) {
+	if len(traceLog) < 4000 {
+		traceLog = append(traceLog, fmt.Sprintf(f, v...))
+	}
 }

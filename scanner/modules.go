@@ -51,15 +51,50 @@ var hyundaiModules = map[place]kind{
 	{0x730, -1}: kAssist, {0x7B1, -1}: kAssist, {0x7B7, -1}: kAssist, {0x7B3, -1}: kAC, {0x7C6, -1}: kMeter,
 }
 
-func moduleName(brand string, a Addr) (Text, bool) {
-	var m map[place]kind
-	switch {
-	case strings.HasPrefix(brand, "Toyota"):
-		m = toyotaModules
-	case brand == "Hyundai" || brand == "Kia":
-		m = hyundaiModules
+var brandModules = map[string]map[place]kind{
+	"toyota":  toyotaModules,
+	"hyundai": hyundaiModules,
+	"chrysler": {
+		{0x742, -1}: kMeter, {0x744, -1}: kSRS, {0x747, -1}: kABS, {0x753, -1}: kRadar, {0x75A, -1}: kEPS,
+		{0x761, -1}: kEPS, {0x7E2, -1}: kHybrid, {0x18DA28F1, -1}: kABS, {0x18DA30F1, -1}: kEPS,
+		{0x18DA60F1, -1}: kMeter, {0x18DAC0F1, -1}: kSRS,
+	},
+	"honda": {
+		{0x18DA1EF1, -1}: kTrans, {0x18DA28F1, -1}: kABS, {0x18DA2BF1, -1}: kABS, {0x18DA30F1, -1}: kEPS,
+		{0x18DA53F1, -1}: kSRS, {0x18DA60F1, -1}: kMeter, {0x18DAB0F1, -1}: kRadar, {0x18DAB5F1, -1}: kCamera,
+		{0x18DAEFF1, -1}: kGate,
+	},
+	"ford": {
+		{0x706, -1}: kCamera, {0x730, -1}: kEPS, {0x760, -1}: kABS, {0x764, -1}: kRadar,
+	},
+	"nissan": {
+		{0x707, -1}: kCamera, {0x740, -1}: kABS, {0x742, -1}: kEPS, {0x743, -1}: kMeter, {0x18DAD0F1, -1}: kGate,
+	},
+	"subaru": {
+		{0x746, -1}: kEPS, {0x787, -1}: kCamera, {0x7A2, -1}: kEngine, {0x7A3, -1}: kTrans, {0x7B0, -1}: kABS,
+	},
+	"vw": {
+		{0x712, -1}: kEPS, {0x715, -1}: kSRS, {0x74F, -1}: kCamera, {0x757, -1}: kRadar,
+	},
+	"gm": {{0x24B, -1}: kCamera},
+}
+
+// family groups brands that share diagnostic addresses.
+func family(brand string) string {
+	for prefix, f := range map[string]string{
+		"Toyota": "toyota", "Hyundai": "hyundai", "Kia": "hyundai", "Genesis": "hyundai", "Chrysler": "chrysler",
+		"Honda": "honda", "Ford": "ford", "Mazda": "ford", "Nissan": "nissan", "Subaru": "subaru",
+		"Volkswagen": "vw", "Audi": "vw", "Skoda": "vw", "SEAT": "vw", "General Motors": "gm", "BMW": "bmw", "MINI": "bmw",
+	} {
+		if strings.HasPrefix(brand, prefix) {
+			return f
+		}
 	}
-	if k, ok := m[place{a.Tx, a.Ext}]; ok {
+	return ""
+}
+
+func moduleName(brand string, a Addr) (Text, bool) {
+	if k, ok := brandModules[family(brand)][place{a.Tx, a.Ext}]; ok {
 		return k.Text, k.critical
 	}
 	switch a.Tx {

@@ -62,10 +62,13 @@ func (a *app) full(q request) (any, error) {
 		return nil, err
 	}
 	rep.Engine.Demo = q.Demo
+	rep.Log = append([]string{}, traceLog...)
 	if err := a.write("full-scan", q.Demo, rep); err != nil {
 		return nil, because("تم الفحص لكن ما قدرنا نحفظ التقرير", "The scan finished but the report could not be saved", err)
 	}
-	a.last = rep.Engine
+	if !rep.Engine.NoEngine {
+		a.last = rep.Engine
+	}
 	return rep, nil
 }
 
@@ -114,8 +117,12 @@ func (a *app) api(do func(request) (any, error)) http.HandlerFunc {
 		}
 		a.mu.Lock()
 		defer a.mu.Unlock()
+		traceLog = nil
 		out, err := do(q)
 		if err != nil {
+			if len(traceLog) > 0 { // keep the conversation with the car, to find out why
+				a.write("failed", q.Demo, map[string]any{"path": r.URL.Path, "error": err.Error(), "log": traceLog})
+			}
 			var t Text
 			if !errors.As(err, &t) {
 				t = Text{err.Error(), err.Error()}

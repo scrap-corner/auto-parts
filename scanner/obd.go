@@ -56,15 +56,16 @@ type Report struct {
 	Coolant    *int     `json:"coolant"`
 	RPM        *int     `json:"rpm"`
 	Volts      *float64 `json:"volts"`
+	NoEngine   bool     `json:"noEngine"` // the engine computer gave no standard answers
 	Demo       bool     `json:"demo"`
 }
 
 var (
-	errNoCar         = say("السيارة ما ردت. تأكد أن القطعة ثابتة والكهرباء شغالة (ON). النسخة هذه تدعم سيارات CAN فقط.", "The car did not answer. Check that the plug is seated and the ignition is ON. This version supports CAN cars only.")
+	errNoCar         = say("السيارة ما ردت. تأكد أن القطعة ثابتة والكهرباء شغالة (ON).", "The car did not answer. Check that the plug is seated and the ignition is ON.")
 	errEngineRunning = say("المكينة شغالة. طفّها، وخلّ الكهرباء على ON، ثم حاول مرة ثانية.", "The engine is running. Turn it off, leave the ignition ON, then try again.")
 	errRPMUnknown    = say("ما قدرنا نتأكد أن المكينة مطفية، فما تم المسح.", "We could not confirm the engine is off, so nothing was cleared.")
 	errOtherCar      = say("السيارة الموصولة غير السيارة اللي فحصتها. افحصها أولاً.", "This is not the car you scanned. Scan it first.")
-	errRejected      = say("السيارة رفضت المسح. خلّ المكينة مطفية والكهرباء على ON، وحاول مرة ثانية.", "The car refused to clear. Keep the engine off and the ignition ON, then try again.")
+	errRejected      = say("السيارة رفضت المسح. خلّ المكينة مطفية والكهرباء على ON، وحاول مرة ثانية. دودج وجيب وكرايسلر 2018 وأحدث، وبعض السيارات الجديدة، تمنع المسح إلا بجهاز مصرح.", "The car refused to clear. Keep the engine off and the ignition ON, then try again. Dodge, Jeep and Chrysler from 2018, and some other new cars, only allow clearing with an authorised tool.")
 	errClearUnknown  = say("أرسلنا أمر المسح، لكن السيارة ما أكدته. افحص مرة ثانية عشان تعرف النتيجة.", "The clear command was sent but the car did not confirm it. Scan again to see the result.")
 )
 
@@ -114,23 +115,77 @@ func parseDTCs(body []byte) []string {
 	return out
 }
 
+func validVIN(b []byte) string {
+	v := strings.Trim(string(b), "\x00 ")
+	if len(v) == 17 && strings.IndexFunc(v, func(c rune) bool {
+		return !(c >= '0' && c <= '9' || c >= 'A' && c <= 'Z')
+	}) < 0 {
+		return v
+	}
+	return ""
+}
+
 func readVIN(l Link) (string, error) {
 	rs, err := l.Request([]byte{9, 2})
 	if err != nil {
 		return "", err
 	}
 	for _, r := range positive(rs, 9, 2) {
-		if len(r.Data) < 2 {
-			continue
+		if len(r.Data) > 1 {
+			if v := validVIN(r.Data[1:]); v != "" {
+				return v, nil
+			}
 		}
-		v := strings.Trim(string(r.Data[1:]), "\x00 ")
-		if len(v) == 17 && strings.IndexFunc(v, func(c rune) bool {
-			return !(c >= '0' && c <= '9' || c >= 'A' && c <= 'Z')
-		}) < 0 {
-			return v, nil
+	}
+	// Newer cars may only answer the UDS form.
+	if rs, err = l.Request([]byte{0x22, 0xF1, 0x90}); err != nil {
+		return "", err
+	}
+	for _, r := range positive(rs, 0x22, 0xF1) {
+		if len(r.Data) > 1 && r.Data[0] == 0x90 {
+			if v := validVIN(r.Data[1:]); v != "" {
+				return v, nil
+			}
 		}
 	}
 	return "", nil
+}
+
+// legacy turns the answers of pre-CAN cars (K-line, J1850) into the CAN layout, so the
+// rest of the program has one format to read.
+func legacy(svc byte, msgs []Reply) []Reply {
+	var out []Reply
+	at := map[uint32]int{}
+	for _, m := range msgs {
+		if len(m.Data) == 0 {
+			continue
+		}
+		i, seen := at[m.ECU]
+		switch {
+		case m.Data[0] == svc+0x40 && (svc == 3 || svc == 7): // three codes per message, no count
+			if !seen {
+				i = len(out)
+				at[m.ECU] = i
+				out = append(out, Reply{m.ECU, []byte{svc + 0x40, 0}})
+			}
+			for b := m.Data[1:]; len(b) >= 2; b = b[2:] {
+				if b[0] != 0 || b[1] != 0 {
+					out[i].Data = append(out[i].Data, b[0], b[1])
+					out[i].Data[1]++
+				}
+			}
+		case m.Data[0] == 0x49 && len(m.Data) > 3 && m.Data[1] == 2: // VIN, four letters at a time
+			if !seen {
+				i = len(out)
+				at[m.ECU] = i
+				out = append(out, Reply{m.ECU, []byte{0x49, 2, 1}})
+			}
+			out[i].Data = append(out[i].Data, m.Data[3:]...)
+		default:
+			out = append(out, m)
+		}
+	}
+	return out
 }
 
 func readRPM(l Link) (*int, error) {
@@ -146,6 +201,8 @@ func readRPM(l Link) (*int, error) {
 	}
 	return &max, nil
 }
+
+var errNoList = say("السيارة اتصلت، لكنها ما أرسلت قائمة الأعطال. حاول مرة ثانية.", "The car connected but did not send its fault list. Try again.")
 
 func scan(l Link) (*Report, error) {
 	rep := &Report{Time: time.Now().Format("2006-01-02 15:04"), Adapter: l.Name(), Codes: []Code{}, Unread: []string{}}
@@ -188,7 +245,7 @@ func scan(l Link) (*Report, error) {
 			rep.Unread = append(rep.Unread, m.state)
 			// Without the main list a report would look clean when it is only unread.
 			if m.svc == 3 {
-				return nil, say("السيارة اتصلت، لكنها ما أرسلت قائمة الأعطال. حاول مرة ثانية.", "The car connected but did not send its fault list. Try again.")
+				return rep, errNoList
 			}
 		}
 		seen := map[string]bool{}
