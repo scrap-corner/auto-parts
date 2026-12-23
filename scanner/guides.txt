@@ -1,0 +1,266 @@
+# One entry per car part or system: urgency, meaning, causes and checks. Arabic | English.
+# Urgency: stop = do not drive, soon = repair soon, watch = not urgent.
+@maf soon
+? حساس يقيس الهواء الداخل للمكينة. قراءته الغلط تضعف السحب وتزيد صرف البترول. | Measures the air entering the engine. A wrong reading causes weak power and high fuel use.
+- حساس متسخ أو تالف ; تهريب هواء بعد الحساس ; فيش أو سلك مقطوع | Dirty or failed sensor ; Air leak after the sensor ; Broken wire or connector
++ شيك فلتر الهواء والهوزات ; نظف الحساس ببخاخ خاص بحساس الهواء ; افحص الفيش والأسلاك | Check the air filter and hoses ; Clean the sensor with MAF cleaner ; Check the connector and wiring
+@map soon
+? حساس يقيس ضغط الهواء في الثلاجة، ومنه يحسب الكمبيوتر كمية البترول. | Measures intake manifold pressure, which the computer uses to set the fuel.
+- هوز الفاكيوم مقطوع أو مسدود ; الحساس تالف ; فيش أو سلك | Split or blocked vacuum hose ; Failed sensor ; Wiring or connector
++ شيك هوز الفاكيوم ; قارن القراءة والمكينة مطفية مع ضغط الجو ; افحص الفيش | Check the vacuum hose ; With the engine off, compare the reading with air pressure ; Check the connector
+@iat watch
+? حساس يقيس حرارة الهواء الداخل للمكينة. | Measures the temperature of the air entering the engine.
+- فيش مفصول بعد تبديل الفلتر ; الحساس تالف، وأحياناً يكون داخل حساس الهواء ; سلك مقطوع | Connector left off after a filter change ; Failed sensor, sometimes built into the MAF ; Broken wire
++ شيك الفيش ; قارن القراءة بحرارة الجو والمكينة باردة | Check the connector ; With a cold engine, compare the reading with outside temperature
+@coolant soon
+? حساس حرارة ماء المكينة. إذا قراءته غلط، المراوح والبترول ما يشتغلون صح. | Coolant temperature sensor. A wrong reading upsets the fans and fuel.
+- الحساس تالف ; فيش أو سلك ; نقص ماء | Failed sensor ; Wiring or connector ; Low coolant
++ شيك مستوى الماء والمكينة باردة ; قارن القراءة بالحرارة الفعلية ; افحص الفيش | Check the coolant level with a cold engine ; Compare the reading with the real temperature ; Check the connector
+@thermostat soon
+? المكينة تتأخر في التسخين أو تشتغل أبرد من الطبيعي، فيزيد صرف البترول. | The engine warms up slowly or runs too cool, which uses more fuel.
+- بلف الحرارة عالق مفتوح ; نقص ماء ; حساس الحرارة يقرأ غلط | Thermostat stuck open ; Low coolant ; Temperature sensor reading wrong
++ شيك مستوى الماء ; راقب الحرارة وقت التسخين ; بدّل بلف الحرارة إذا ظل يسرّب ماء للرديتر والمكينة باردة | Check the coolant level ; Watch the temperature during warm-up ; Replace the thermostat if it lets coolant through while cold
+@overheat stop
+? المكينة حرارتها زايدة. الاستمرار ممكن يخرب وجه الراس. | The engine is too hot. Carrying on can destroy the head gasket.
+- نقص ماء أو تهريب ; مروحة ما تشتغل ; طرمبة ماء أو بلف حرارة عالق ; رديتر مسدود | Low coolant or a leak ; Fan not working ; Failed water pump or stuck thermostat ; Blocked radiator
++ وقّف المكينة واتركها تبرد. لا تفتح غطا الرديتر وهي حارة ; شيك الماء والتهريب ; تأكد أن المراوح تشتغل | Stop and let it cool. Never open the cap while hot ; Check the level and look for leaks ; Make sure the fans run
+@throttle soon
+? بوابة الهواء أو حساس موقعها. السيارة ممكن تدخل وضع الحماية ويضعف السحب. | The throttle body or its position sensor. The car may go into limp mode with weak power.
+- بوابة هواء متسخة ; حساس أو موتور البوابة تالف ; فيش أو سلك | Dirty throttle body ; Failed sensor or motor ; Wiring or connector
++ نظف بوابة الهواء ; افحص الفيش ; سوّ إعادة ضبط للبوابة بعد التنظيف إذا السيارة تطلبها | Clean the throttle body ; Check the connector ; Relearn the throttle after cleaning if the car needs it
+@pedal soon
+? حساس دعسة البنزين. ممكن السيارة ما تستجيب للدعسة. | Accelerator pedal sensor. The car may not respond to the pedal.
+- حساس الدعسة تالف ; فيش الدعسة ; سلك مقطوع | Failed pedal sensor ; Pedal connector ; Broken wire
++ تأكد ما فيه شي تحت الدعسة ; افحص الفيش ; راقب قراءة الحساسين وأنت تضغط بهدوء | Make sure nothing is under the pedal ; Check the connector ; Watch both sensor readings while pressing slowly
+@o2 soon
+? حساس الأكسجين يقيس العادم ويساعد الكمبيوتر يضبط البترول. | The oxygen sensor measures the exhaust so the computer can adjust the fuel.
+- الحساس قديم أو تالف ; تهريب عادم قبل الحساس ; فيش أو سلك محروق من الحرارة | Old or failed sensor ; Exhaust leak before the sensor ; Wiring burnt by heat
++ شيك تهريب العادم ; افحص الفيش والسلك ; راقب حركة القراءة والمكينة حارة | Check for exhaust leaks ; Check the connector and wire ; Watch the reading with a hot engine
+@o2heater soon
+? سخان داخل حساس الأكسجين يخليه يشتغل بسرعة. غالباً ما تحس بفرق في السواقة. | A heater inside the oxygen sensor gets it working quickly. You may not feel any difference driving.
+- السخان داخل الحساس محروق ; فيوز محروق ; سلك أو فيش | Burnt heater in the sensor ; Blown fuse ; Wiring or connector
++ شيك الفيوز ; قس مقاومة السخان ; تأكد من وصول الكهرباء للفيش | Check the fuse ; Measure the heater resistance ; Check for power at the connector
+@lean soon
+? الهواء زايد أو البترول ناقص. الإهمال ممكن يسبب تقطيع وحرارة. | Too much air or too little fuel. If ignored it can cause misfires and heat.
+- تهريب هواء من هوز أو وجه الثلاجة ; حساس الهواء متسخ ; ضغط البترول ضعيف أو فلتر مسدود ; بخاخات مسدودة | Air leak at a hose or intake gasket ; Dirty MAF sensor ; Low fuel pressure or clogged filter ; Clogged injectors
++ دوّر على تهريب الهواء بجهاز الدخان ; نظف حساس الهواء ; قس ضغط البترول | Find air leaks with a smoke test ; Clean the MAF sensor ; Measure the fuel pressure
+@rich soon
+? البترول زايد. يزيد الصرف وممكن يخرب دبة التلوث. | Too much fuel. It raises fuel use and can damage the catalytic converter.
+- بخاخ يهرب ; ضغط البترول عالي ; حساس الهواء أو الأكسجين يقرأ غلط ; فلتر هواء مسدود | Leaking injector ; High fuel pressure ; Wrong MAF or oxygen sensor reading ; Blocked air filter
++ شيك فلتر الهواء ; قس ضغط البترول ; افحص البخاخات من التهريب | Check the air filter ; Measure the fuel pressure ; Check the injectors for leaks
+@injector soon
+? بخاخ البترول أو دائرته الكهربائية. تحس برجة أو ضعف في المكينة. | A fuel injector or its circuit. The engine may shake or feel weak.
+- فيش البخاخ ; سلك مقطوع ; البخاخ تالف | Injector connector ; Broken wire ; Failed injector
++ افحص الفيش ; قس مقاومة البخاخ وقارنها بالباقي ; بدّل مكانه مع بخاخ ثاني وشوف إذا انتقل العطل | Check the connector ; Compare the injector resistance with the others ; Swap it with another and see if the fault moves
+@fuelpressure soon
+? ضغط البترول غير طبيعي. المكينة ممكن تضعف أو تطفي. | The fuel pressure is wrong. The engine may lose power or stall.
+- فلتر البترول مسدود ; طرمبة البترول ضعيفة ; المنظم أو حساس الضغط تالف | Clogged fuel filter ; Weak fuel pump ; Failed regulator or pressure sensor
++ قس الضغط بساعة وقارنه بمواصفة السيارة ; شيك الفلتر ; شيك التهريب وانتبه من النار | Measure the pressure and compare with the car's specification ; Check the filter ; Look for leaks, keeping flames away
+@fuelpump soon
+? دائرة طرمبة البترول. السيارة ممكن ما تشتغل أو تطفي فجأة. | The fuel pump circuit. The car may not start or may stall.
+- فيوز أو ريليه ; الطرمبة تالفة ; سلك أو أرضي | Fuse or relay ; Failed pump ; Wiring or ground
++ شيك الفيوز والريليه ; اسمع صوت الطرمبة عند فتح السويتش ; قس الكهرباء عند الطرمبة | Check the fuse and relay ; Listen for the pump at ignition ON ; Measure the voltage at the pump
+@fueltemp watch
+? حساس حرارة البترول أو الديزل. | Fuel temperature sensor.
+- الحساس تالف ; فيش أو سلك | Failed sensor ; Wiring or connector
++ افحص الفيش ; قارن القراءة بحرارة الجو والمكينة باردة | Check the connector ; Compare the reading with outside temperature on a cold engine
+@turbo soon
+? ضغط التيربو غير مضبوط. تحس بضعف أو دخان، والسيارة ممكن تدخل وضع الحماية. | Turbo boost is wrong. Expect weak power, smoke or limp mode.
+- هوز مقطوع أو مفكوك ; بلف التحكم في التيربو ; حساس الضغط ; التيربو نفسه | Split or loose hose ; Boost control valve ; Pressure sensor ; The turbo itself
++ شيك هوزات التيربو والإنتركولر ; افحص هوزات الفاكيوم والبلف ; شيك حركة ريشة التيربو | Check the turbo and intercooler hoses ; Check the vacuum hoses and valve ; Check the turbo shaft for play
+@misfire stop
+? واحد أو أكثر من السلندرات ما يحرق صح. إذا لمبة المكينة ترمش، الاستمرار يخرب دبة التلوث. | One or more cylinders are not burning properly. If the engine light flashes, carrying on destroys the catalytic converter.
+- بوجي قديم ; كويل تالف ; بخاخ مسدود ; تهريب هواء أو ضعف ضغط السلندر | Worn spark plug ; Failed coil ; Clogged injector ; Air leak or low compression
++ شيك البواجي ; بدّل مكان الكويل مع سلندر ثاني وشوف إذا انتقل العطل ; بعدها البخاخ وضغط السلندر | Check the spark plugs ; Swap the coil with another cylinder and see if the fault moves ; Then the injector and compression
+@coil soon
+? دائرة الكويل اللي يعطي الشرارة. تحس برجة وضعف. | The circuit of the coil that makes the spark. The engine shakes and feels weak.
+- الكويل تالف ; فيش مكسور ; سلك أو فيوز | Failed coil ; Broken connector ; Wiring or fuse
++ بدّل مكان الكويل مع واحد ثاني ; افحص الفيش ; شيك الفيوز | Swap the coil with another ; Check the connector ; Check the fuse
+@knock soon
+? حساس يسمع طرق المكينة ويحميها. بدونه ممكن يضعف السحب. | Listens for engine knock and protects the engine. Power may drop without it.
+- الحساس تالف أو برغيه مو مشدود صح ; فيش أو سلك ; بترول أوكتينه منخفض | Failed or badly tightened sensor ; Wiring or connector ; Low-octane fuel
++ افحص الفيش والسلك ; تأكد من شد البرغي حسب المواصفة ; اسمع إذا فيه طرق حقيقي في المكينة | Check the connector and wire ; Tighten the bolt to specification ; Listen for real engine knock
+@crank stop
+? حساس الكرنك يعطي توقيت المكينة. إذا انقطع، السيارة تطفي فجأة أو ما تشتغل. | The crankshaft sensor gives engine timing. If it drops out the car stalls or will not start.
+- الحساس تالف ; فيش أو سلك متأثر بالحرارة أو الزيت ; ترس الحساس متضرر | Failed sensor ; Wiring damaged by heat or oil ; Damaged sensor ring
++ افحص الفيش من الزيت ; شيك السلك ; راقب إشارة الدوران وقت السلف | Check the connector for oil ; Check the wire ; Watch the RPM signal while cranking
+@cam soon
+? حساس الكامة يحدد توقيت البلوف. السيارة ممكن تتأخر في التشغيل. | The camshaft sensor tracks valve timing. The car may be slow to start.
+- الحساس تالف ; فيش أو سلك ; توقيت الجنزير أو السير | Failed sensor ; Wiring or connector ; Timing chain or belt
++ افحص الفيش من الزيت ; بدّل الحساس إذا إشارته تقطع ; تأكد من التوقيت إذا رجع الكود | Check the connector for oil ; Replace the sensor if its signal drops ; Check the timing if the code returns
+@vvt soon
+? نظام يغير توقيت البلوف حسب السرعة، ويشتغل بضغط الزيت. | Changes valve timing with engine speed, using oil pressure.
+- زيت ناقص أو قديم أو لزوجته غلط ; بلف الزيت VVT متسخ ; ترس الكامة أو الجنزير | Low, old or wrong oil ; Dirty VVT oil valve ; Cam gear or timing chain
++ شيك مستوى الزيت ونظافته ; نظف أو افحص بلف VVT ; اسمع صوت الجنزير وقت التشغيل البارد | Check the oil level and condition ; Clean or test the VVT valve ; Listen for chain noise on cold start
+@timing stop
+? توقيت الكرنك والكامة ما يتطابق. إذا الجنزير أو السير فاوت، المكينة ممكن تنكسر من الداخل. | Crank and cam timing do not match. If the chain or belt has jumped, the engine can be destroyed.
+- جنزير أو سير التوقيت مرتخي أو فاوت سن ; نظام VVT عالق ; حساس الكرنك أو الكامة | Loose or jumped timing chain or belt ; Stuck VVT system ; Crank or cam sensor
++ لا تشغل المكينة إذا فيه صوت جنزير ; شيك الزيت ; افحص علامات التوقيت | Do not run the engine if the chain is noisy ; Check the oil ; Check the timing marks
+@egr soon
+? نظام يرجع جزء من العادم للمكينة لتقليل التلوث. | Sends some exhaust back into the engine to cut emissions.
+- كربون يسد البلف أو المجاري ; بلف EGR تالف ; هوز أو فيش | Carbon blocking the valve or passages ; Failed EGR valve ; Hose or connector
++ نظف البلف والمجاري ; تأكد أن البلف يتحرك ; افحص الفيش والهوزات | Clean the valve and passages ; Make sure the valve moves ; Check the connector and hoses
+@secondair watch
+? نظام يضخ هواء للعادم أول ما تشتغل المكينة وهي باردة. | Pumps air into the exhaust just after a cold start.
+- مضخة الهواء تالفة ; بلف أو هوز ; ريليه أو فيوز | Failed air pump ; Valve or hose ; Relay or fuse
++ اسمع المضخة عند التشغيل البارد ; شيك الفيوز والريليه ; افحص الهوزات | Listen for the pump on a cold start ; Check the fuse and relay ; Check the hoses
+@cat soon
+? دبة التلوث ما تنظف العادم صح. غالباً السبب عطل ثاني خرّبها. | The catalytic converter is not cleaning the exhaust. Another fault has often damaged it.
+- دبة التلوث منتهية ; حساس الأكسجين الخلفي ; تهريب عادم ; تقطيع أو زيادة بترول سابقة | Worn-out converter ; Rear oxygen sensor ; Exhaust leak ; Earlier misfire or rich running
++ أصلح أي كود تقطيع أو خليط أول ; شيك تهريب العادم ; قارن حساس الأكسجين الأمامي والخلفي قبل ما تبدّل الدبة | Fix any misfire or mixture code first ; Check for exhaust leaks ; Compare front and rear oxygen sensors before replacing it
+@evap watch
+? نظام يجمع أبخرة البترول من التانكي. ما يأثر على السواقة غالباً. | Collects fuel vapour from the tank. It rarely affects driving.
+- غطا التانكي مو مسكر أو جلدته تالفة ; هوز مشقوق ; بلف الأبخرة | Loose fuel cap or bad seal ; Cracked hose ; Purge or vent valve
++ سكر غطا التانكي زين وشيك جلدته ; افحص الهوزات ; اختبار دخان إذا رجع الكود | Tighten the fuel cap and check its seal ; Check the hoses ; Smoke test if the code returns
+@fuellevel watch
+? حساس مستوى البترول. عداد البترول ممكن يقرأ غلط. | Fuel level sensor. The fuel gauge may be wrong.
+- عوامة التانكي ; فيش أو أرضي | Tank float unit ; Connector or ground
++ عبّ بترول ولا تعتمد على العداد ; افحص فيش التانكي | Refuel and do not rely on the gauge ; Check the tank connector
+@fan stop
+? دائرة مراوح التبريد. المكينة ممكن تحمى في الزحمة. | Cooling fan circuit. The engine can overheat in traffic.
+- المروحة تالفة ; ريليه أو فيوز ; سلك أو كمبيوتر المراوح | Failed fan ; Relay or fuse ; Wiring or fan controller
++ شغل المكيف وشوف إذا المروحة تدور ; شيك الفيوز والريليه ; وصّل المروحة مباشرة للتجربة عند فني | Turn on the AC and see if the fan runs ; Check the fuse and relay ; Have a technician test the fan directly
+@speed soon
+? حساس سرعة السيارة. العداد أو القير أو مثبت السرعة ممكن يتأثر. | Vehicle speed sensor. The speedometer, gearbox or cruise control may be affected.
+- الحساس تالف ; فيش أو سلك ; حساس عجلة إذا السيارة تاخذ السرعة من ABS | Failed sensor ; Wiring or connector ; A wheel sensor, if speed comes from the ABS
++ شوف إذا العداد يشتغل ; افحص أعطال ABS ; افحص الفيش | See if the speedometer works ; Check for ABS codes ; Check the connector
+@brakeswitch soon
+? سويتش دعسة الفرامل. لمبات الفرامل ممكن ما تشتغل. | Brake pedal switch. The brake lights may not work.
+- السويتش تالف أو مو مضبوط ; فيوز ; سلك | Failed or badly adjusted switch ; Fuse ; Wiring
++ شيك لمبات الفرامل الحين ; اضبط أو بدّل السويتش ; شيك الفيوز | Check the brake lights now ; Adjust or replace the switch ; Check the fuse
+@idle soon
+? دوران المكينة وهي واقفة غير طبيعي. | The engine idle speed is wrong.
+- بوابة هواء متسخة ; تهريب هواء ; بلف السلنسيه | Dirty throttle body ; Air leak ; Idle valve
++ نظف بوابة الهواء ; دوّر على تهريب الهواء ; سوّ إعادة ضبط للسلنسيه | Clean the throttle body ; Look for air leaks ; Relearn the idle
+@oil stop
+? ضغط زيت المكينة أو حساسه. إذا الضغط فعلاً نازل، المكينة تخرب بسرعة. | Engine oil pressure or its sensor. If pressure really is low, the engine fails quickly.
+- نقص زيت ; حساس الزيت تالف ; طرمبة الزيت أو فلتر مسدود | Low oil ; Failed oil sensor ; Oil pump or blocked filter
++ وقّف المكينة وشيك مستوى الزيت ; قس الضغط بساعة قبل ما تبدّل الحساس | Stop the engine and check the oil level ; Measure the pressure with a gauge before replacing the sensor
+@ac watch
+? حساس ضغط غاز المكيف. المكيف ممكن ما يبرد. | AC pressure sensor. The air conditioning may not cool.
+- نقص غاز ; الحساس تالف ; فيش أو سلك | Low gas ; Failed sensor ; Wiring or connector
++ قس ضغط الغاز ; دوّر على التهريب ; افحص الفيش | Measure the gas pressure ; Look for leaks ; Check the connector
+@battery soon
+? كهرباء السيارة غير طبيعية. الجهد الضعيف يطلع أعطال كثيرة ما لها سبب ثاني. | The car's voltage is wrong. Low voltage triggers many other codes on its own.
+- بطارية ضعيفة ; الدينمو ; أطراف البطارية أو الأرضي متأكسدة | Weak battery ; Alternator ; Corroded battery terminals or ground
++ قس البطارية: 12.4 فولت أو أكثر والمكينة مطفية ; قسها والمكينة شغالة: حوالي 13.5 إلى 14.8 في أغلب السيارات ; نظف الأطراف ثم امسح الأعطال وافحص من جديد | Battery should read 12.4 V or more, engine off ; About 13.5 to 14.8 V running on most cars ; Clean the terminals, clear the codes and scan again
+@ecu soon
+? عطل داخل الكمبيوتر أو برمجته، أو كهرباء ضعيفة توصله. | A fault in the computer or its software, or poor power supply to it.
+- بطارية ضعيفة أو أرضي ; برمجة ناقصة أو قديمة ; الكمبيوتر تالف | Weak battery or ground ; Missing or old software ; Failed computer
++ شيك البطارية والأرضي أول ; امسح الكود وشوف إذا رجع ; لا تبدّل الكمبيوتر قبل فحص الكهرباء والبرمجة | Check the battery and ground first ; Clear the code and see if it returns ; Do not replace the computer before checking power and software
+@ref soon
+? كهرباء 5 فولت اللي تغذي الحساسات فيها خلل، فتطلع أعطال حساسات كثيرة مع بعض. | The 5 V supply for the sensors is wrong, so several sensor codes appear together.
+- حساس فيه قصر يسحب الكهرباء ; سلك مجروح ; الكمبيوتر | One shorted sensor ; Damaged wire ; The computer
++ افصل الحساسات واحد واحد وراقب رجوع 5 فولت ; افحص الأسلاك | Unplug sensors one by one and watch for 5 V to return ; Check the wiring
+@relay soon
+? كهرباء كمبيوتر المكينة أو الريليه الرئيسي. السيارة ممكن ما تشتغل. | Engine computer power or the main relay. The car may not start.
+- الريليه ; فيوز ; أطراف أو أرضي | Relay ; Fuse ; Terminals or ground
++ شيك الفيوزات ; بدّل الريليه بواحد مثله للتجربة ; قس كهرباء الكمبيوتر | Check the fuses ; Try an identical relay ; Measure the computer's supply
+@starter soon
+? دائرة السلف أو ريليه السلف. | The starter or its relay circuit.
+- ريليه السلف ; بطارية ضعيفة ; سويتش القير أو الكلتش | Starter relay ; Weak battery ; Gear or clutch switch
++ شيك البطارية ; شيك الريليه والفيوز ; جرّب التشغيل على N | Check the battery ; Check the relay and fuse ; Try starting in N
+@charging soon
+? نظام شحن البطارية والدينمو. | Battery charging system and alternator.
+- الدينمو أو المنظم ; السير مرتخي ; فيش أو سلك | Alternator or regulator ; Loose belt ; Wiring or connector
++ قس الجهد والمكينة شغالة ; شيك السير ; افحص فيش الدينمو | Measure the voltage with the engine running ; Check the belt ; Check the alternator connector
+@immob soon
+? نظام حماية السيارة ما تعرف على المفتاح. ممكن السيارة ما تشتغل. | The immobiliser did not recognise the key. The car may not start.
+- بطارية المفتاح ; المفتاح غير مبرمج ; هوائي المفتاح | Key battery ; Key not programmed ; Key antenna
++ جرّب المفتاح الثاني ; بدّل بطارية المفتاح ; برمجة المفتاح عند فني | Try the other key ; Replace the key battery ; Have the key programmed
+@gearbox soon
+? كمبيوتر القير سجل عطل. الأكواد الثانية من القير تحدد السبب. | The gearbox computer stored a fault. Its other codes show the cause.
+- نقص أو احتراق زيت القير ; بلف أو حساس داخل القير ; فيش القير | Low or burnt fluid ; Valve or sensor in the gearbox ; Gearbox connector
++ سوّ فحص كامل واقرأ أعطال القير ; شيك مستوى زيت القير ولونه ; افحص الفيش من الزيت | Run a full scan and read the gearbox codes ; Check the fluid level and colour ; Check the connector for oil
+@gearrange soon
+? حساس موضع القير P R N D. ممكن السيارة ما تشتغل أو يطلع الوضع غلط. | The P R N D position sensor. The car may not start or may show the wrong gear.
+- الحساس تالف أو مو مضبوط ; كيبل القير ; فيش | Failed or badly adjusted sensor ; Shift cable ; Connector
++ جرّب التشغيل على N ; اضبط الحساس والكيبل ; افحص الفيش | Try starting in N ; Adjust the sensor and cable ; Check the connector
+@gearspeed soon
+? حساس سرعة داخل القير. التعشيقات ممكن تصير قوية أو يثبت القير على سرعة واحدة. | A speed sensor in the gearbox. Shifts may be harsh or it may stay in one gear.
+- الحساس تالف ; فيش أو سلك ; برادة حديد في الزيت | Failed sensor ; Wiring or connector ; Metal in the fluid
++ افحص الفيش ; شيك زيت القير من البرادة ; بدّل الحساس | Check the connector ; Check the fluid for metal ; Replace the sensor
+@geartemp soon
+? حرارة زيت القير أو حساسها. الحرارة الزايدة تخرب القير. | Gearbox fluid temperature or its sensor. Heat ruins the gearbox.
+- زيت ناقص أو قديم ; مبرد القير مسدود ; الحساس | Low or old fluid ; Blocked cooler ; The sensor
++ وقّف إذا طلع تحذير حرارة القير ; شيك الزيت ; شيك المبرد | Stop if a gearbox temperature warning shows ; Check the fluid ; Check the cooler
+@solenoid soon
+? بلف كهربائي يتحكم في التعشيق أو ضغط القير. | An electric valve that controls shifting or gearbox pressure.
+- زيت قديم أو ناقص ; البلف عالق أو تالف ; فيش أو سلك | Old or low fluid ; Stuck or failed valve ; Wiring or connector
++ شيك الزيت ; قس مقاومة البلف ; افحص فيش القير | Check the fluid ; Measure the valve resistance ; Check the gearbox connector
+@converter soon
+? كلتش محول القير ما يقفل صح. يزيد الصرف والحرارة وممكن تحس برجة. | The torque converter clutch is not locking properly. Expect heat, vibration and more fuel use.
+- زيت القير ; بلف المحول ; المحول نفسه | Gearbox fluid ; Converter valve ; The converter itself
++ شيك الزيت ; افحص البلف ; المحول آخر شي | Check the fluid ; Test the valve ; Leave the converter until last
+@gearratio stop
+? القير يزلق أو ما يعشق السرعة المطلوبة. الاستمرار يزيد الضرر. | The gearbox is slipping or not engaging the right gear. Carrying on makes it worse.
+- زيت ناقص أو محروق ; بلف تعشيق ; كلتشات القير | Low or burnt fluid ; Shift valve ; Gearbox clutches
++ شيك مستوى الزيت ولونه ; اقرأ باقي أعطال القير ; فحص ضغط القير عند فني | Check the fluid level and colour ; Read the other gearbox codes ; Have the pressure tested
+@hybridbattery soon
+? بطارية الهايبرد ضعفت أو خلاياها غير متساوية. | The hybrid battery is weak or its cells are uneven.
+- عمر البطارية ; مروحة أو فلتر تبريد البطارية مسدود ; توصيلات متأكسدة | Battery age ; Blocked battery fan or filter ; Corroded connections
++ نظف فلتر ومروحة البطارية ; قس فرق الجهد بين الخلايا ; الشغل على الجهد العالي لفني مختص فقط | Clean the battery filter and fan ; Compare the cell voltages ; High-voltage work is for a trained technician only
+@hybridcool soon
+? تبريد نظام الهايبرد. الحرارة تضعف القوة وتخرب القطع. | Hybrid system cooling. Heat cuts power and damages parts.
+- طرمبة ماء الإنفرتر ; نقص ماء الإنفرتر ; مروحة أو فلتر البطارية | Inverter water pump ; Low inverter coolant ; Battery fan or filter
++ شيك ماء الإنفرتر ; تأكد أن الطرمبة تحرك الماء ; نظف فلتر البطارية | Check the inverter coolant ; Make sure the pump moves it ; Clean the battery filter
+@isolation stop
+? فيه تسريب كهرباء من نظام الجهد العالي لجسم السيارة. | High voltage is leaking to the car body.
+- كمبروسر المكيف أو زيته غلط ; كيبل متضرر ; البطارية أو المحرك الكهربائي | AC compressor or wrong oil ; Damaged cable ; Battery or electric motor
++ لا تلمس الأسلاك البرتقالية ; لا تفتح أي قطعة هايبرد ; اتركها لفني جهد عالي | Do not touch orange cables ; Do not open hybrid parts ; Leave it to a high-voltage technician
+@hybrid soon
+? عطل في نظام الهايبرد. | A fault in the hybrid system.
+- بطارية 12 فولت ضعيفة ; تبريد الإنفرتر ; البطارية أو الإنفرتر | Weak 12 V battery ; Inverter cooling ; Battery or inverter
++ شيك بطارية 12 فولت أول ; شيك ماء الإنفرتر ; الجهد العالي لفني مختص فقط | Check the 12 V battery first ; Check the inverter coolant ; High voltage is for a trained technician only
+@dpf soon
+? فلتر الديزل فيه سخام زايد أو ما ينظف نفسه. | The diesel filter is full of soot or cannot clean itself.
+- مشاوير قصيرة كثيرة ; حساس ضغط الفلتر ; بلف EGR أو بخاخ | Many short trips ; Filter pressure sensor ; EGR valve or injector
++ سوقها على الخط 20 دقيقة إذا ما فيه تحذير يمنع ; افحص حساس الضغط وهوزاته ; تنظيف إجباري عند فني | Drive 20 minutes on the highway if no warning forbids it ; Check the pressure sensor and hoses ; Have a forced regeneration done
+@scr soon
+? نظام اليوريا AdBlue أو حساس NOx في الديزل. السيارة ممكن تمنع التشغيل بعد مسافة. | The AdBlue system or NOx sensor on diesels. The car may refuse to start after a set distance.
+- يوريا ناقصة أو رديئة ; حساس NOx ; مضخة أو بخاخ اليوريا | Low or poor AdBlue ; NOx sensor ; AdBlue pump or injector
++ شيك مستوى اليوريا وجودتها ; اقرأ حساس NOx ; شيك البخاخ من الترسبات | Check AdBlue level and quality ; Read the NOx sensor ; Check the injector for deposits
+@glow watch
+? شمعات تسخين الديزل. التشغيل البارد يصير أصعب. | Diesel glow plugs. Cold starts get harder.
+- شمعة محروقة ; ريليه الشمعات ; سلك | Burnt glow plug ; Glow plug relay ; Wiring
++ قس مقاومة كل شمعة ; شيك الريليه والفيوز | Measure each plug ; Check the relay and fuse
+@wheel soon
+? حساس سرعة عجلة. ABS والثبات ممكن يتعطلون، والفرامل العادية تبقى تشتغل. | A wheel speed sensor. ABS and stability control may switch off, but normal brakes still work.
+- حساس متسخ أو تالف ; سلك مقطوع عند العجلة ; رمان العجلة أو حلقة الحساس | Dirty or failed sensor ; Broken wire at the wheel ; Wheel bearing or sensor ring
++ قارن سرعة العجلات الأربع وأنت تسوق ; نظف الحساس وشيك سلكه ; افحص رمان العجلة | Compare the four wheel speeds while driving ; Clean the sensor and check its wire ; Check the wheel bearing
+@abs soon
+? نظام الفرامل ABS أو الثبات. الفرامل العادية غالباً تشتغل، لكن بدون مساعدة ABS. | The ABS or stability system. Normal brakes usually still work, but without ABS help.
+- حساس عجلة ; نقص زيت الفرامل ; مضخة أو وحدة ABS ; بطارية ضعيفة | Wheel sensor ; Low brake fluid ; ABS pump or unit ; Weak battery
++ شيك زيت الفرامل وسماكة الفحمات ; إذا الدعسة تنزل أو لمبة الفرامل الحمرا شغالة، لا تسوق ; افحص حساسات العجلات | Check the brake fluid and pads ; Do not drive if the pedal sinks or the red brake light is on ; Check the wheel sensors
+@steerangle soon
+? حساس زاوية الدركسون. نظام الثبات يحتاجه. | Steering angle sensor. Stability control needs it.
+- يحتاج معايرة بعد وزن أو فصل بطارية ; الحساس تالف ; شريط الدركسون | Needs calibration after alignment or battery work ; Failed sensor ; Clock spring
++ سوّ وزن العجلات ; سوّ معايرة للحساس ; افحص شريط الدركسون | Check the wheel alignment ; Calibrate the sensor ; Check the clock spring
+@eps soon
+? الدركسون الكهربائي. الدركسون ممكن يصير ثقيل فجأة. | Electric power steering. The steering may suddenly go heavy.
+- بطارية ضعيفة ; حساس عزم الدركسون ; موتور أو وحدة الدركسون | Weak battery ; Steering torque sensor ; Steering motor or unit
++ شيك البطارية والأرضي ; شيك الفيوز ; إذا الدركسون ثقيل لا تسوق | Check the battery and ground ; Check the fuse ; Do not drive if the steering is heavy
+@airbag soon
+? نظام الإيرباق فيه عطل، وممكن ما يفتح وقت الحادث. | The airbag system has a fault and may not work in a crash.
+- فيش تحت الكرسي ; شريط الدركسون ; حساس صدمة أو كيس مفتوح | Connector under the seat ; Clock spring ; Crash sensor or deployed bag
++ لا تقيس دائرة الإيرباق بالملتيميتر ; شيك إذا الكرسي انفك قريب ; الشغل عليه لفني مختص بعد فصل البطارية | Never test airbag circuits with a multimeter ; Ask if a seat was removed recently ; Leave it to a trained technician with the battery disconnected
+@comm soon
+? كمبيوتر في السيارة ما رد على باقي الكمبيوترات. | One of the car's computers did not answer the others.
+- بطارية ضعيفة أو انفصلت قريب ; فيوز أو أرضي الكمبيوتر ; سلك الشبكة CAN ; الكمبيوتر نفسه | Weak or recently disconnected battery ; The computer's fuse or ground ; CAN network wire ; The computer itself
++ شيك البطارية والفيوزات ; شوف إذا الكمبيوتر المفقود يرد في الفحص الكامل ; إذا الكود مسجل قديم، امسحه وافحص من جديد | Check the battery and fuses ; See if the missing computer answers in a full scan ; If the code is old, clear it and scan again
+@data soon
+? كمبيوتر استلم معلومات غير صحيحة من كمبيوتر ثاني. العطل الأصلي غالباً في الثاني. | A computer received bad data from another. The real fault is usually in the other one.
+- عطل مسجل في الكمبيوتر الثاني ; حساس يقرأ غلط ; برمجة غير متوافقة | A fault in the other computer ; A sensor reading wrong ; Mismatched software
++ أصلح أعطال الكمبيوتر الثاني أول ; امسح وافحص من جديد | Fix the other computer's codes first ; Clear and scan again
+@engine soon
+? عطل في نظام من أنظمة المكينة أو العادم. | A fault in an engine or exhaust system.
+- حساس أو فيش ; سلك أو فيوز ; القطعة نفسها | Sensor or connector ; Wiring or fuse ; The part itself
++ شيك البطارية والفيوزات ; افحص الأسلاك والهوزات بالعين ; امسح الكود وشوف إذا رجع | Check the battery and fuses ; Look over the wiring and hoses ; Clear the code and see if it returns
+@chassis soon
+? عطل في الفرامل أو الدركسون أو التعليق. | A fault in the brakes, steering or suspension.
+- حساس عجلة أو دركسون ; فيش أو سلك ; وحدة التحكم | Wheel or steering sensor ; Wiring or connector ; Control unit
++ جرّب الفرامل والدركسون بهدوء قبل السواقة ; شيك زيت الفرامل ; افحص الفيوزات والأسلاك | Test the brakes and steering gently before driving ; Check the brake fluid ; Check the fuses and wiring
+@body watch
+? عطل في كهرباء الهيكل مثل الأبواب أو الأنوار أو المكيف. | A fault in the body electrics such as doors, lights or air conditioning.
+- فيوز ; فيش أو سلك ; القطعة نفسها | Fuse ; Wiring or connector ; The part itself
++ جرّب الأبواب والأنوار والمكيف وشوف إيش ما يشتغل ; شيك الفيوزات ; شيك البطارية | Try the doors, lights and AC to see what fails ; Check the fuses ; Check the battery

@@ -21,11 +21,11 @@ type Link interface {
 }
 
 type Code struct {
-	Code     string `json:"code"`
-	State    string `json:"state"` // stored, pending, permanent
-	Title    Text   `json:"title"`
-	Hint     Text   `json:"hint"`
-	Severity string `json:"severity"` // red, yellow
+	Code     string  `json:"code"`
+	State    string  `json:"state"` // stored, pending, permanent
+	Title    Text    `json:"title"`
+	Severity string  `json:"severity"` // red, yellow
+	Explain  Explain `json:"explain"`
 }
 
 // Text is shown in the language the user picked.
@@ -253,7 +253,7 @@ func scan(l Link) (*Report, error) {
 			for _, c := range parseDTCs(r.Data) {
 				if !seen[c] {
 					seen[c] = true
-					rep.Codes = append(rep.Codes, describe(c, m.state))
+					rep.Codes = append(rep.Codes, describe(source{brand: rep.Maker.EN}, c, m.state, 0))
 				}
 			}
 		}

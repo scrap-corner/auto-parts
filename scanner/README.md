@@ -17,13 +17,12 @@
 - دودج وجيب وكرايسلر 2018 وأحدث تمنع المسح بدون جهاز مصرح. مرسيدس الجديدة ومثلها ممكن ما ترد إلا على فحص المكينة.
 - السيارات الكهربائية خارج النطاق.
 - المسح ما يتم إلا بعد فحص، وحفظ التقرير، والتأكد أن المكينة مطفية وأنها نفس السيارة.
-- فحص المكينة والفحص الكامل اشتغلوا بجهاز RLink على سيارة حقيقية. مسح باقي الكمبيوترات وشرح الذكاء الاصطناعي لم يُختبرا بعد على سيارة حقيقية وحساب حقيقي.
+- فحص المكينة والفحص الكامل اشتغلوا بجهاز RLink على سيارة حقيقية. مسح باقي الكمبيوترات لم يُختبر بعد على سيارة حقيقية.
 - كل فحص ينحفظ معه سجل الاتصال، حتى لو فشل، عشان نعرف السبب.
 
-## شرح الذكاء الاصطناعي
-زر «اشرح بالذكاء الاصطناعي» يستخدم خدمة Claude. يحتاج إنترنت ومفتاح API من platform.claude.com، والخدمة مدفوعة.
-ينرسل نوع السيارة وجهد البطارية والأعطال وأسماء الكمبيوترات. رقم الشاصي ما ينرسل. المفتاح ينحفظ في ملف `ai-key.txt` في مجلد إعدادات المستخدم.
-الشرح ممكن يغلط، فلازم فحص قبل تغيير أي قطعة.
+## شرح الأعطال
+كل كود له شرح داخل البرنامج: المعنى والأسباب المحتملة ومن وين تبدأ الفحص. يشتغل بدون إنترنت. الشروحات في `guides.txt` و`codes.txt`.
+الكود الخاص بالشركة ياخذ شرح عام للنظام، ومعناه الدقيق في دليل الشركة.
 
 ## البناء
     go test ./...
@@ -41,9 +40,9 @@ Reads and clears fault codes from the car's computers through a J2534 device suc
 
 The full scan finds every computer that answers on the OBD port and reads its faults. After
 it, clearing covers every computer that reported faults. Older K-line and J1850 VPW cars get an engine scan only. No programming. The engine scan
-worked with an RLink on a real Toyota; and the full scan ran on a real car. Clearing the other computers and the AI explanation have not been tried for real yet.
+worked with an RLink on a real Toyota, and the full scan ran on a real car. Clearing the other computers has not been tried on a real car yet.
 
-Explain with AI uses the Claude API. It needs internet and your own API key from platform.claude.com, and is
-billed to that account. It sends the make, battery voltage, codes and computer names, never the chassis number. AI can be wrong.
+Every code has a built-in explanation: meaning, likely causes and what to check first. It works offline. The texts are
+in `guides.txt` and `codes.txt`. Manufacturer-specific codes get a general explanation of the system.
 
 Module addresses come from the opendbc project (MIT licence) and from lists published by car owners.

@@ -221,24 +221,7 @@ func questions(wide bool, brand string, quiet bool) (qs []question) {
 	return qs
 }
 
-// Fault type byte from ISO 15031-6 / SAE J2012-DA.
-var faultType = map[byte]Text{
-	0x11: {"قصر مع الأرضي في الدائرة", "Circuit short to ground"},
-	0x12: {"قصر مع البطارية في الدائرة", "Circuit short to battery"},
-	0x13: {"قطع في الدائرة", "Circuit open"},
-	0x14: {"قصر مع الأرضي أو قطع في الدائرة", "Circuit short to ground or open"},
-	0x15: {"قصر مع البطارية أو قطع في الدائرة", "Circuit short to battery or open"},
-	0x16: {"جهد الدائرة أقل من الحد", "Circuit voltage below limit"},
-	0x17: {"جهد الدائرة أعلى من الحد", "Circuit voltage above limit"},
-	0x1C: {"جهد الدائرة خارج الحدود", "Circuit voltage out of range"},
-	0x31: {"ما فيه إشارة", "No signal"},
-	0x49: {"عطل إلكتروني داخلي", "Internal electronic failure"},
-	0x54: {"المعايرة ناقصة", "Missing calibration"},
-	0x62: {"إشارات ما تتطابق", "Signals do not match"},
-	0x87: {"رسالة مفقودة من كمبيوتر ثاني", "Missing message from another computer"},
-}
-
-func moduleCode(a, b byte, ftb int, status int, critical bool) Code {
+func moduleCode(a, b byte, ftb int, status int, src source) Code {
 	base := decodeDTC(a, b)
 	state := "stored"
 	if status >= 0 {
@@ -249,21 +232,11 @@ func moduleCode(a, b byte, ftb int, status int, critical bool) Code {
 			state = "pending"
 		}
 	}
-	c := describe(base, state)
-	if ftb > 0 {
-		c.Code = fmt.Sprintf("%s-%02X", base, ftb)
-		if t, ok := faultType[byte(ftb)]; ok {
-			c.Hint = t
-		}
-	}
-	if critical && state == "active" {
-		c.Severity = "red"
-	}
-	return c
+	return describe(src, base, state, ftb)
 }
 
 // parseModule decodes a fault list. ok is false when the layout is not one we know.
-func parseModule(d []byte, critical bool) (codes []Code, ok bool) {
+func parseModule(d []byte, src source) (codes []Code, ok bool) {
 	codes = []Code{}
 	if len(d) < 2 {
 		return codes, false
@@ -275,7 +248,7 @@ func parseModule(d []byte, critical bool) (codes []Code, ok bool) {
 		}
 		for b := d[3:]; len(b) >= 4; b = b[4:] {
 			if b[3]&0x0D != 0 && (b[0] != 0 || b[1] != 0) {
-				codes = append(codes, moduleCode(b[0], b[1], int(b[2]), int(b[3]), critical))
+				codes = append(codes, moduleCode(b[0], b[1], int(b[2]), int(b[3]), src))
 			}
 		}
 		return codes, true
@@ -285,7 +258,7 @@ func parseModule(d []byte, critical bool) (codes []Code, ok bool) {
 		}
 		for b := d[2:]; len(b) >= 3; b = b[3:] {
 			if b[0] != 0 || b[1] != 0 {
-				codes = append(codes, moduleCode(b[0], b[1], -1, -1, critical))
+				codes = append(codes, moduleCode(b[0], b[1], -1, -1, src))
 			}
 		}
 		return codes, true
@@ -295,7 +268,7 @@ func parseModule(d []byte, critical bool) (codes []Code, ok bool) {
 		}
 		for b := d[2:]; len(b) >= 2; b = b[2:] {
 			if b[0] != 0 || b[1] != 0 {
-				codes = append(codes, moduleCode(b[0], b[1], -1, -1, critical))
+				codes = append(codes, moduleCode(b[0], b[1], -1, -1, src))
 			}
 		}
 		return codes, true
@@ -329,7 +302,7 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 		if d == nil || len(d) >= 3 && d[0] == 0x7F && d[2] == 0x11 {
 			missing[q[0]] = true
 		}
-		if codes, ok := parseModule(d, critical); ok {
+		if codes, ok := parseModule(d, source{brand, moduleGuide[name.EN], critical}); ok {
 			m.Codes, m.Read, m.how = codes, true, d[0]
 			break
 		}

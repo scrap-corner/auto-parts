@@ -18,8 +18,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-
-	"github.com/anthropics/anthropic-sdk-go/v2/option"
 )
 
 //go:embed ui.html
@@ -35,8 +33,6 @@ type app struct {
 	open   func() (Link, error)
 	sim    *simCar
 	last   *FullReport
-	conf   string                 // where the AI key is kept
-	aiOpts []option.RequestOption // tests point this at a local server
 	settle time.Duration
 
 	stepMu sync.Mutex
@@ -97,10 +93,8 @@ func (a *app) write(kind string, demo bool, v any) error {
 }
 
 type request struct {
-	Demo    bool   `json:"demo"`
-	Confirm bool   `json:"confirm"`
-	Key     string `json:"key"`
-	Lang    string `json:"lang"`
+	Demo    bool `json:"demo"`
+	Confirm bool `json:"confirm"`
 }
 
 // car wraps work that talks to the car: one job at a time, with its conversation logged.
@@ -197,8 +191,6 @@ func (a *app) routes(host string) http.Handler {
 	m.HandleFunc("/api/scan", a.api(a.car("/api/scan", a.scan)))
 	m.HandleFunc("/api/full", a.api(a.car("/api/full", a.full)))
 	m.HandleFunc("/api/clear", a.api(a.car("/api/clear", a.clear)))
-	m.HandleFunc("/api/key", a.api(a.setKey))
-	m.HandleFunc("/api/explain", a.api(a.explain))
 	m.HandleFunc("/api/progress", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("X-Token") != a.token {
 			http.Error(w, "forbidden", http.StatusForbidden)
@@ -238,11 +230,12 @@ func main() {
 	if _, err := rand.Read(b); err != nil {
 		panic(err)
 	}
-	conf, err := os.UserConfigDir()
-	if err != nil {
-		conf = home
+	// Version 4 could store an AI key. It is no longer used, so do not leave it behind.
+	if conf, err := os.UserConfigDir(); err == nil {
+		os.Remove(filepath.Join(conf, "XProgScan", "ai-key.txt"))
+		os.Remove(filepath.Join(conf, "XProgScan"))
 	}
-	a := &app{conf: filepath.Join(conf, "XProgScan"), token: hex.EncodeToString(b), dir: filepath.Join(home, "XProg-Reports"), open: openCar, sim: newSim(), settle: 2 * time.Second}
+	a := &app{token: hex.EncodeToString(b), dir: filepath.Join(home, "XProg-Reports"), open: openCar, sim: newSim(), settle: 2 * time.Second}
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil { // port taken: any free one will do
 		ln, err = net.Listen("tcp", "127.0.0.1:0")
