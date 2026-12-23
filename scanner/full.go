@@ -289,6 +289,7 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 	if a.Tx >= 0x7E0 && a.Tx <= 0x7E7 {
 		qs = append(append([][]byte{}, qs...), []byte{3})
 	}
+	var list []byte
 	missing := map[byte]bool{} // services this computer does not have
 	for _, q := range qs {
 		if missing[q[0]] {
@@ -303,16 +304,29 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 			missing[q[0]] = true
 		}
 		if codes, ok := parseModule(d, source{brand, moduleGuide[name.EN], critical}); ok {
-			m.Codes, m.Read, m.how = codes, true, d[0]
+			m.Codes, m.Read, m.how, list = codes, true, d[0], d
 			break
+		}
+	}
+	if known {
+		return m, nil
+	}
+	var err error
+	if m.Reports, err = ownName(b, m); err != nil {
+		return m, err
+	}
+	if k, ok := partName(brand, m.Reports); ok {
+		m.Name, m.Unknown = k.Text, false
+		if m.Read { // the name decides how serious the faults are and how they are explained
+			m.Codes, _ = parseModule(list, source{brand, moduleGuide[k.EN], k.critical})
 		}
 	}
 	return m, nil
 }
 
-// ownName asks a computer what it is called: system name, then hardware part number.
+// ownName asks a computer what it is called: system name, then part, hardware and software numbers.
 func ownName(b Bus, m Module) (string, error) {
-	qs := [][]byte{{0x22, 0xF1, 0x97}, {0x22, 0xF1, 0x87}}
+	qs := [][]byte{{0x22, 0xF1, 0x97}, {0x22, 0xF1, 0x87}, {0x22, 0xF1, 0x91}, {0x22, 0xF1, 0x88}}
 	if m.how == 0x58 {
 		qs = [][]byte{{0x1A, 0x97}, {0x1A, 0x87}}
 	}
@@ -334,7 +348,7 @@ func ownName(b Bus, m Module) (string, error) {
 			}
 			return r
 		}, string(d[len(q):])))
-		if len(s) >= 3 && len(s) <= 40 {
+		if len(s) >= 3 && len(s) <= 40 && strings.Trim(s, "0 ") != "" { // a blank number is all zeros
 			return s, nil
 		}
 	}
@@ -407,11 +421,6 @@ func fullScan(l Link, progress func(string, int)) (*FullReport, error) {
 		m, err := readModule(b, a, brand)
 		if err != nil {
 			return nil, err
-		}
-		if m.Unknown {
-			if m.Reports, err = ownName(b, m); err != nil {
-				return nil, err
-			}
 		}
 		rep.Modules = append(rep.Modules, m)
 	}

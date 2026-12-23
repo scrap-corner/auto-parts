@@ -324,3 +324,41 @@ func TestClearEveryComputer(t *testing.T) {
 		t.Error("cleared while moving", err)
 	}
 }
+
+// nissan answers like an Altima whose computers only give part numbers.
+type nissan struct{ *simCar }
+
+func (n nissan) Ask(a Addr, p []byte) ([]byte, error) {
+	ids := map[uint32]map[byte]string{
+		0x752: {0x87: "988209HF5A"}, 0x71D: {0x87: "284B29HF1A"}, 0x758: {0x87: "0000000000", 0x91: "284P19HG2A"}, 0x74E: {0x87: "0000000000"},
+	}
+	switch {
+	case p[0] == 0x22 && ids[a.Tx][p[2]] != "":
+		return append([]byte{0x62, 0xF1, p[2]}, ids[a.Tx][p[2]]...), nil
+	case p[0] == 0x19 && a.Tx != 0x71D:
+		return []byte{0x59, 2, 0xFF, 0x90, 0x01, 0x13, 9}, nil
+	}
+	return []byte{0x7F, p[0], 0x31}, nil
+}
+
+func TestNissanPartNumbers(t *testing.T) {
+	for tx, want := range map[uint32]string{
+		0x752: "Airbag (SRS)|988209HF5A|red", 0x71D: "Body computer|284B29HF1A|", 0x758: "Pedestrian warning sound|284P19HG2A|yellow",
+		0x74E: "Computer 74E||yellow", 0x747: "Infotainment||yellow",
+	} {
+		m, err := readModule(nissan{newSim()}, Addr{Tx: tx, Ext: -1}, "Nissan / Infiniti")
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := m.Name.EN + "|" + m.Reports + "|"
+		if len(m.Codes) > 0 {
+			got += m.Codes[0].Severity
+		}
+		if got != want {
+			t.Errorf("%X: %s, want %s", tx, got, want)
+		}
+	}
+	if _, ok := partName("Toyota", "988209HF5A"); ok {
+		t.Error("Nissan numbers used for another brand")
+	}
+}

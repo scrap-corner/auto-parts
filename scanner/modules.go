@@ -45,6 +45,26 @@ var (
 	kTele    = kind{Text{"نظام الاتصال", "Telematics"}, false}
 )
 
+// nissanParts names a Nissan or Infiniti computer from the first five characters of the part
+// number it reports, as Nissan's own parts catalogue does.
+var nissanParts = map[string]kind{
+	"98820": kSRS, "284B1": kBody, "284B2": kBody, "284B7": kPower, "284E7": kAssist, "284U1": kGate, "284Z0": kGate,
+	"31036": kTrans, "23703": kEngine, "23710": kEngine,
+	"284A1": {Text{"حساسات الوقوف", "Parking sensors"}, false},
+	"284P1": {Text{"صوت تنبيه المشاة", "Pedestrian warning sound"}, false},
+	"237F0": {Text{"توقيت البلوف", "Valve timing"}, false},
+}
+
+// partName recognises a computer by its part number: five characters for the kind of part, then five for the version.
+func partName(brand, part string) (kind, bool) {
+	part = strings.ReplaceAll(part, "-", "")
+	if family(brand) != "nissan" || len(part) != 10 {
+		return kind{}, false
+	}
+	k, ok := nissanParts[part[:5]]
+	return k, ok
+}
+
 type place struct {
 	tx  uint32
 	ext int
@@ -88,7 +108,7 @@ var brandModules = map[string]map[place]kind{
 	},
 	"nissan": {
 		{0x707, -1}: kCamera, {0x740, -1}: kABS, {0x742, -1}: kEPS, {0x743, -1}: kMeter, {0x18DAD0F1, -1}: kGate,
-		{0x744, -1}: kAC, {0x745, -1}: kBody, {0x74D, -1}: kPower,
+		{0x744, -1}: kAC, {0x745, -1}: kBody, {0x747, -1}: kRadio, {0x74D, -1}: kPower,
 	},
 	"subaru": {
 		{0x746, -1}: kEPS, {0x787, -1}: kCamera, {0x7A2, -1}: kEngine, {0x7A3, -1}: kTrans, {0x7B0, -1}: kABS,
