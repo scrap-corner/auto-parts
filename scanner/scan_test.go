@@ -99,3 +99,22 @@ func TestAPI(t *testing.T) {
 		t.Fatal("reports saved:", len(f))
 	}
 }
+
+func TestEveryCodeInBothLanguages(t *testing.T) {
+	if len(dtcText) != len(dtcEN) {
+		t.Error(len(dtcText), len(dtcEN))
+	}
+	codes := []string{"P1ABC", "P2463", "B1234"}
+	for c := range dtcText {
+		codes = append(codes, c)
+	}
+	for _, k := range codes {
+		if c := describe(k, "stored"); c.Title.AR == "" || c.Title.EN == "" || c.Hint.AR == "" || c.Hint.EN == "" || strings.HasPrefix(c.Title.AR, "!") {
+			t.Errorf("%s: %+v", k, c)
+		}
+	}
+	var x Text
+	if !errors.As(errNoCar, &x) || x.AR == "" || x.EN == "" {
+		t.Error("error text")
+	}
+}

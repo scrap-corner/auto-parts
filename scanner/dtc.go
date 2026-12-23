@@ -2,17 +2,17 @@ package main
 
 import "strings"
 
-var makers = map[string]string{"JT": "تويوتا / لكزس", "4T": "تويوتا", "5T": "تويوتا", "2T": "تويوتا", "JN": "نيسان / إنفينيتي", "1N": "نيسان", "5N": "نيسان", "JH": "هوندا", "1H": "هوندا", "2H": "هوندا", "KMH": "هيونداي", "KM8": "هيونداي", "KNA": "كيا", "KND": "كيا", "JM": "مازدا", "JA": "ميتسوبيشي", "JM8": "مازدا", "JS": "سوزوكي", "JF": "سوبارو", "1FA": "فورد", "1FT": "فورد", "1FM": "فورد", "1G": "جنرال موتورز", "2G": "جنرال موتورز", "3G": "جنرال موتورز", "1C": "كرايسلر / دودج / جيب", "2C": "كرايسلر / دودج", "WBA": "بي إم دبليو", "WBS": "بي إم دبليو", "WDB": "مرسيدس", "WDD": "مرسيدس", "W1K": "مرسيدس", "WAU": "أودي", "WVW": "فولكس واجن", "WP0": "بورش", "WP1": "بورش", "SAL": "لاند روفر"}
+var makers = map[string]Text{"JT": {"تويوتا / لكزس", "Toyota / Lexus"}, "4T": {"تويوتا", "Toyota"}, "5T": {"تويوتا", "Toyota"}, "2T": {"تويوتا", "Toyota"}, "JN": {"نيسان / إنفينيتي", "Nissan / Infiniti"}, "1N": {"نيسان", "Nissan"}, "5N": {"نيسان", "Nissan"}, "JH": {"هوندا", "Honda"}, "1H": {"هوندا", "Honda"}, "2H": {"هوندا", "Honda"}, "KMH": {"هيونداي", "Hyundai"}, "KM8": {"هيونداي", "Hyundai"}, "KNA": {"كيا", "Kia"}, "KND": {"كيا", "Kia"}, "JM": {"مازدا", "Mazda"}, "JA": {"ميتسوبيشي", "Mitsubishi"}, "JM8": {"مازدا", "Mazda"}, "JS": {"سوزوكي", "Suzuki"}, "JF": {"سوبارو", "Subaru"}, "1FA": {"فورد", "Ford"}, "1FT": {"فورد", "Ford"}, "1FM": {"فورد", "Ford"}, "1G": {"جنرال موتورز", "General Motors"}, "2G": {"جنرال موتورز", "General Motors"}, "3G": {"جنرال موتورز", "General Motors"}, "1C": {"كرايسلر / دودج / جيب", "Chrysler / Dodge / Jeep"}, "2C": {"كرايسلر / دودج", "Chrysler / Dodge"}, "WBA": {"بي إم دبليو", "BMW"}, "WBS": {"بي إم دبليو", "BMW"}, "WDB": {"مرسيدس", "Mercedes-Benz"}, "WDD": {"مرسيدس", "Mercedes-Benz"}, "W1K": {"مرسيدس", "Mercedes-Benz"}, "WAU": {"أودي", "Audi"}, "WVW": {"فولكس واجن", "Volkswagen"}, "WP0": {"بورش", "Porsche"}, "WP1": {"بورش", "Porsche"}, "SAL": {"لاند روفر", "Land Rover"}}
 
-func maker(vin string) string {
+func maker(vin string) Text {
 	for n := 3; n >= 2; n-- {
 		if len(vin) == 17 {
-			if m := makers[vin[:n]]; m != "" {
+			if m := makers[vin[:n]]; m.EN != "" {
 				return m
 			}
 		}
 	}
-	return ""
+	return Text{}
 }
 
 // code -> title | likely causes. A leading ! marks a fault that should stop the driver.
@@ -65,27 +65,85 @@ var dtcText = map[string]string{
 	"U0121": "انقطع الاتصال بنظام ABS|الأسلاك أو الفيوز أو وحدة ABS",
 }
 
+// dtcEN holds the same codes in English.
+var dtcEN = map[string]string{
+	"P0100": "Mass air flow sensor fault|MAF sensor or its connector",
+	"P0101": "Mass air flow reading out of range|Dirty MAF sensor, air leak or clogged filter",
+	"P0102": "Mass air flow signal low|Sensor or wiring",
+	"P0113": "Intake air temperature signal high|Sensor or unplugged connector",
+	"P0117": "Coolant temperature signal low|Sensor or wiring",
+	"P0118": "Coolant temperature signal high|Sensor or unplugged connector",
+	"P0121": "Throttle or pedal sensor out of range|Throttle body or its sensor",
+	"P0125": "Engine does not reach working temperature|Thermostat or temperature sensor",
+	"P0128": "Engine cooler than normal|Thermostat stuck open or low coolant",
+	"P0131": "Oxygen sensor voltage low (bank 1)|Oxygen sensor or exhaust leak",
+	"P0133": "Oxygen sensor slow (bank 1)|Oxygen sensor or a leak",
+	"P0135": "Oxygen sensor heater (bank 1)|Sensor, fuse or wiring",
+	"P0141": "Rear oxygen sensor heater (bank 1)|Sensor, fuse or wiring",
+	"P0171": "Fuel mixture too lean (bank 1)|Air leak, dirty MAF sensor or low fuel pressure",
+	"P0172": "Fuel mixture too rich (bank 1)|Leaking injector, MAF sensor or high fuel pressure",
+	"P0174": "Fuel mixture too lean (bank 2)|Air leak, dirty MAF sensor or low fuel pressure",
+	"P0175": "Fuel mixture too rich (bank 2)|Leaking injector, MAF sensor or high fuel pressure",
+	"P0201": "Injector 1 circuit|Injector or wiring",
+	"P0202": "Injector 2 circuit|Injector or wiring",
+	"P0203": "Injector 3 circuit|Injector or wiring",
+	"P0204": "Injector 4 circuit|Injector or wiring",
+	"P0217": "Engine overheating|Low coolant, fan or water pump. Stop the engine",
+	"P0299": "Turbo boost lower than expected|Hose leak, turbo valve or the turbo",
+	"P0325": "Knock sensor (bank 1)|Knock sensor or wiring",
+	"P0335": "Crankshaft position sensor|Sensor or wiring. The car may stall suddenly",
+	"P0340": "Camshaft position sensor|Sensor, wiring or engine timing",
+	"P0401": "EGR flow too low|EGR valve or carbon in the passages",
+	"P0420": "Catalytic converter efficiency low (bank 1)|Catalytic converter, oxygen sensor or exhaust leak",
+	"P0430": "Catalytic converter efficiency low (bank 2)|Catalytic converter, oxygen sensor or exhaust leak",
+	"P0440": "Fuel vapour system|Fuel cap or a leak in the system",
+	"P0442": "Small fuel vapour leak|Fuel cap or a hose",
+	"P0455": "Large fuel vapour leak|Fuel cap open or hose disconnected",
+	"P0500": "Vehicle speed sensor|Sensor or wiring",
+	"P0505": "Idle control system|Throttle body or air leak",
+	"P0507": "Idle speed higher than normal|Air leak or dirty throttle body",
+	"P0520": "Oil pressure sensor circuit|Check the oil level now, then the sensor",
+	"P0524": "Engine oil pressure too low|Low oil or oil pump. Stop the engine",
+	"P0560": "System voltage abnormal|Battery or alternator",
+	"P0562": "System voltage low|Battery, alternator or connections",
+	"P0563": "System voltage high|Alternator regulator",
+	"P0601": "Engine computer memory fault|Engine computer needs checking by a technician",
+	"P0606": "Engine computer processor fault|Engine computer needs checking by a technician",
+	"P0700": "Transmission computer stored a fault|Needs a tool that reads the transmission",
+	"P0730": "Wrong gear ratio|Transmission fluid or internal fault",
+	"P0740": "Torque converter clutch|Transmission fluid, valve or converter",
+	"U0100": "Lost communication with the engine computer|Wiring, fuse or the computer",
+	"U0101": "Lost communication with the transmission computer|Wiring, fuse or the computer",
+	"U0121": "Lost communication with ABS|Wiring, fuse or the ABS module",
+}
+
 func init() {
 	dtcText["P0300"] = "!احتراق غير منتظم في أكثر من سلندر|بوجيات أو كويلات أو ضعف بترول"
+	dtcEN["P0300"] = "Misfire in more than one cylinder|Spark plugs, coils or low fuel"
 	for i := '1'; i <= '8'; i++ {
 		dtcText["P030"+string(i)] = "!احتراق غير منتظم في السلندر " + string(i) + "|بوجي أو كويل أو بخاخ. إذا اللمبة ترمش لا تكمل القيادة"
+		dtcEN["P030"+string(i)] = "Misfire in cylinder " + string(i) + "|Spark plug, coil or injector. Do not keep driving if the light flashes"
 	}
 }
 
 func describe(code, state string) Code {
 	c := Code{Code: code, State: state, Severity: "yellow"}
 	t, ok := dtcText[code]
+	en := dtcEN[code]
 	if !ok {
 		switch {
 		case code[1] == '1' || code[1] == '3' && code[0] != 'U' && code[0] != 'P' || code[:2] == "P3" && code[2] < '4' || code[1] == '2' && code[0] != 'P' && code[0] != 'U':
 			t = "كود خاص بالشركة المصنّعة|معناه يختلف من شركة لشركة. راجعه بجهاز الورشة"
+			en = "Manufacturer-specific code|Its meaning differs by brand. Check it with the workshop tool"
 		default:
 			t = "عطل مسجل، وشرحه غير متوفر عندنا بعد|ابحث عن الكود بجهاز الورشة"
+			en = "Fault stored, no explanation available yet|Look the code up with the workshop tool"
 		}
 	}
 	if strings.HasPrefix(t, "!") {
 		t, c.Severity = t[1:], "red"
 	}
-	c.Title, c.Hint, _ = strings.Cut(t, "|")
+	c.Title.AR, c.Hint.AR, _ = strings.Cut(t, "|")
+	c.Title.EN, c.Hint.EN, _ = strings.Cut(en, "|")
 	return c
 }

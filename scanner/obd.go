@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -24,16 +23,31 @@ type Link interface {
 type Code struct {
 	Code     string `json:"code"`
 	State    string `json:"state"` // stored, pending, permanent
-	Title    string `json:"title"`
-	Hint     string `json:"hint"`
+	Title    Text   `json:"title"`
+	Hint     Text   `json:"hint"`
 	Severity string `json:"severity"` // red, yellow
+}
+
+// Text is shown in the language the user picked.
+type Text struct {
+	AR string `json:"ar"`
+	EN string `json:"en"`
+}
+
+func (t Text) Error() string { return t.EN }
+
+func say(ar, en string) error { return Text{ar, en} }
+
+// because adds a technical reason to both languages.
+func because(ar, en string, why any) error {
+	return Text{fmt.Sprintf("%s (%v)", ar, why), fmt.Sprintf("%s (%v)", en, why)}
 }
 
 type Report struct {
 	Time       string   `json:"time"`
 	Adapter    string   `json:"adapter"`
 	VIN        string   `json:"vin"`
-	Maker      string   `json:"maker"`
+	Maker      Text     `json:"maker"`
 	MIL        bool     `json:"mil"`
 	Codes      []Code   `json:"codes"`
 	Unread     []string `json:"unread"`     // code lists the car did not answer for
@@ -46,12 +60,12 @@ type Report struct {
 }
 
 var (
-	errNoCar         = errors.New("السيارة ما ردت. تأكد أن القطعة ثابتة والكهرباء شغالة (ON). النسخة هذه تدعم سيارات CAN فقط.")
-	errEngineRunning = errors.New("المكينة شغالة. طفّها، وخلّ الكهرباء على ON، ثم حاول مرة ثانية.")
-	errRPMUnknown    = errors.New("ما قدرنا نتأكد أن المكينة مطفية، فما تم المسح.")
-	errOtherCar      = errors.New("السيارة الموصولة غير السيارة اللي فحصتها. افحصها أولاً.")
-	errRejected      = errors.New("السيارة رفضت المسح. خلّ المكينة مطفية والكهرباء على ON، وحاول مرة ثانية.")
-	errClearUnknown  = errors.New("أرسلنا أمر المسح، لكن السيارة ما أكدته. افحص مرة ثانية عشان تعرف النتيجة.")
+	errNoCar         = say("السيارة ما ردت. تأكد أن القطعة ثابتة والكهرباء شغالة (ON). النسخة هذه تدعم سيارات CAN فقط.", "The car did not answer. Check that the plug is seated and the ignition is ON. This version supports CAN cars only.")
+	errEngineRunning = say("المكينة شغالة. طفّها، وخلّ الكهرباء على ON، ثم حاول مرة ثانية.", "The engine is running. Turn it off, leave the ignition ON, then try again.")
+	errRPMUnknown    = say("ما قدرنا نتأكد أن المكينة مطفية، فما تم المسح.", "We could not confirm the engine is off, so nothing was cleared.")
+	errOtherCar      = say("السيارة الموصولة غير السيارة اللي فحصتها. افحصها أولاً.", "This is not the car you scanned. Scan it first.")
+	errRejected      = say("السيارة رفضت المسح. خلّ المكينة مطفية والكهرباء على ON، وحاول مرة ثانية.", "The car refused to clear. Keep the engine off and the ignition ON, then try again.")
+	errClearUnknown  = say("أرسلنا أمر المسح، لكن السيارة ما أكدته. افحص مرة ثانية عشان تعرف النتيجة.", "The clear command was sent but the car did not confirm it. Scan again to see the result.")
 )
 
 // positive keeps answers that match the service (and PID, if given), with the echo removed.
@@ -174,7 +188,7 @@ func scan(l Link) (*Report, error) {
 			rep.Unread = append(rep.Unread, m.state)
 			// Without the main list a report would look clean when it is only unread.
 			if m.svc == 3 {
-				return nil, errors.New("السيارة اتصلت، لكنها ما أرسلت قائمة الأعطال. حاول مرة ثانية.")
+				return nil, say("السيارة اتصلت، لكنها ما أرسلت قائمة الأعطال. حاول مرة ثانية.", "The car connected but did not send its fault list. Try again.")
 			}
 		}
 		seen := map[string]bool{}
@@ -222,7 +236,7 @@ func clearCodes(l Link, seen *Report, save func(*Report) error, settle time.Dura
 		return nil, nil, errEngineRunning
 	}
 	if err = save(before); err != nil {
-		return nil, nil, fmt.Errorf("ما قدرنا نحفظ التقرير، فما تم المسح: %w", err)
+		return nil, nil, because("ما قدرنا نحفظ التقرير، فما تم المسح", "The report could not be saved, so nothing was cleared", err)
 	}
 	rs, err := l.Request([]byte{4})
 	if err != nil {

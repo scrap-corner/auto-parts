@@ -81,7 +81,11 @@ func (a *app) api(do func(request) (any, error)) http.HandlerFunc {
 		defer a.mu.Unlock()
 		out, err := do(q)
 		if err != nil {
-			out = map[string]string{"error": err.Error()}
+			var t Text
+			if !errors.As(err, &t) {
+				t = Text{err.Error(), err.Error()}
+			}
+			out = map[string]Text{"error": t}
 		}
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(out)
@@ -104,7 +108,7 @@ func (a *app) scan(q request) (any, error) {
 	}
 	rep.Demo = q.Demo
 	if err := a.save("scan")(rep); err != nil {
-		return nil, fmt.Errorf("تم الفحص لكن ما قدرنا نحفظ التقرير: %w", err)
+		return nil, because("تم الفحص لكن ما قدرنا نحفظ التقرير", "The scan finished but the report could not be saved", err)
 	}
 	a.last = rep
 	return rep, nil
@@ -112,10 +116,10 @@ func (a *app) scan(q request) (any, error) {
 
 func (a *app) clear(q request) (any, error) {
 	if a.last == nil || a.last.Demo != q.Demo {
-		return nil, errors.New("افحص السيارة أولاً قبل المسح.")
+		return nil, say("افحص السيارة أولاً قبل المسح.", "Scan the car before clearing.")
 	}
 	if !q.Confirm {
-		return nil, errors.New("لازم توافق قبل المسح.")
+		return nil, say("لازم توافق قبل المسح.", "You must agree before clearing.")
 	}
 	l, err := a.link(q.Demo)
 	if err != nil {
@@ -129,7 +133,7 @@ func (a *app) clear(q request) (any, error) {
 	after.Demo = q.Demo
 	a.last = after
 	if err := a.save("after-clear")(after); err != nil {
-		return nil, fmt.Errorf("تم المسح، لكن ما قدرنا نحفظ التقرير الأخير: %w", err)
+		return nil, because("تم المسح، لكن ما قدرنا نحفظ التقرير الأخير", "Codes were cleared, but the last report could not be saved", err)
 	}
 	return map[string]any{"before": before, "after": after}, nil
 }
@@ -157,7 +161,7 @@ func (a *app) routes(host string) http.Handler {
 }
 
 func main() {
-	addr := flag.String("addr", "127.0.0.1:0", "local address")
+	addr := flag.String("addr", "127.0.0.1:47820", "local address")
 	quiet := flag.Bool("no-browser", false, "do not open a browser")
 	flag.Parse()
 	home, err := os.UserHomeDir()
@@ -170,6 +174,9 @@ func main() {
 	}
 	a := &app{token: hex.EncodeToString(b), dir: filepath.Join(home, "XProg-Reports"), open: openCar, sim: newSim(), settle: 2 * time.Second}
 	ln, err := net.Listen("tcp", *addr)
+	if err != nil { // port taken: any free one will do
+		ln, err = net.Listen("tcp", "127.0.0.1:0")
+	}
 	if err != nil {
 		fmt.Println(err)
 		os.Exit(1)

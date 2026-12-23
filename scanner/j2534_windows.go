@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 	"syscall"
@@ -91,20 +90,20 @@ func (j *j2534) call(name string, args ...uintptr) uint32 {
 	return uint32(r)
 }
 
-func (j *j2534) fail(what string, code uint32) error {
+func (j *j2534) fail(ar, en string, code uint32) error {
 	buf := make([]byte, 256)
 	j.call("PassThruGetLastError", uintptr(unsafe.Pointer(&buf[0])))
 	s, _, _ := strings.Cut(string(buf), "\x00")
-	return fmt.Errorf("%s (رمز %#x %s)", what, code, s)
+	return because(ar, en, fmt.Sprintf("J2534 %#x %s", code, s))
 }
 
 func openCar() (Link, error) {
 	ds := drivers(0)
 	if len(ds) == 0 {
 		if len(drivers(0x100))+len(drivers(0x200)) > 0 {
-			return nil, errors.New("تعريف الجهاز موجود لكنه لنسخة ثانية. شغّل ملف البرنامج الثاني (32 أو 64).")
+			return nil, say("تعريف الجهاز موجود لكنه لنسخة ثانية. شغّل ملف البرنامج الثاني (32 أو 64).", "The driver is installed for the other version. Run the other program file (32 or 64).")
 		}
-		return nil, errors.New("ما لقينا تعريف J2534. ثبّت RLink Platform ونزّل منه تعريف J2534، ثم حاول.")
+		return nil, say("ما لقينا تعريف J2534. ثبّت RLink Platform ونزّل منه تعريف J2534، ثم حاول.", "No J2534 driver was found. Install RLink Platform, download the J2534 driver from it, then try again.")
 	}
 	// Try Topdon first when several interfaces are installed.
 	for i, d := range ds {
@@ -132,19 +131,19 @@ func openCar() (Link, error) {
 func openDriver(d driver) (*j2534, error) {
 	dll, err := syscall.LoadDLL(d.dll)
 	if err != nil {
-		return nil, fmt.Errorf("ما قدرنا نشغّل تعريف %s: %v", d.name, err)
+		return nil, because("ما قدرنا نشغّل تعريف "+d.name, "Could not load the driver for "+d.name, err)
 	}
 	j := &j2534{drv: d, dll: dll, fn: map[string]*syscall.Proc{}}
 	for _, n := range []string{"Open", "Close", "Connect", "Disconnect", "ReadMsgs", "WriteMsgs", "StartMsgFilter", "Ioctl", "GetLastError"} {
 		p, err := dll.FindProc("PassThru" + n)
 		if err != nil {
 			dll.Release()
-			return nil, fmt.Errorf("تعريف %s ناقص: %v", d.name, err)
+			return nil, because("تعريف ناقص: "+d.name, "Incomplete driver: "+d.name, err)
 		}
 		j.fn["PassThru"+n] = p
 	}
 	if r := j.call("PassThruOpen", 0, uintptr(unsafe.Pointer(&j.dev))); r != 0 {
-		err := j.fail("ما قدرنا نتصل بـ "+d.name+". تأكد من كيبل USB وأن ما فيه برنامج ثاني يستخدم الجهاز", r)
+		err := j.fail("ما قدرنا نتصل بـ "+d.name+". تأكد من كيبل USB وأن ما فيه برنامج ثاني يستخدم الجهاز", "Could not connect to "+d.name+". Check the USB cable and close other programs using the device", r)
 		dll.Release()
 		return nil, err
 	}
@@ -186,7 +185,7 @@ func (j *j2534) connect(baud uint32) error {
 	flags := j.tx() &^ flagPad
 	if r := j.call("PassThruConnect", uintptr(j.dev), protoISO15765, uintptr(flags), uintptr(baud), uintptr(unsafe.Pointer(&j.ch))); r != 0 {
 		j.ch = 0
-		return j.fail("ما قدرنا نفتح الاتصال بالسيارة", r)
+		return j.fail("ما قدرنا نفتح الاتصال بالسيارة", "Could not open the connection to the car", r)
 	}
 	var pairs [][2]uint32 // answer address, request address
 	if j.wide {
@@ -202,7 +201,7 @@ func (j *j2534) connect(baud uint32) error {
 		mask, pat, flow := newMsg(j.tx(), 255, 255, 255, 255), newMsg(j.tx(), id(p[0])...), newMsg(j.tx(), id(p[1])...)
 		var fid uint32
 		if r := j.call("PassThruStartMsgFilter", uintptr(j.ch), filterFlow, uintptr(unsafe.Pointer(mask)), uintptr(unsafe.Pointer(pat)), uintptr(unsafe.Pointer(flow)), uintptr(unsafe.Pointer(&fid))); r != 0 {
-			return j.fail("ما قدرنا نجهّز الاتصال", r)
+			return j.fail("ما قدرنا نجهّز الاتصال", "Could not prepare the connection", r)
 		}
 	}
 	return nil
@@ -223,7 +222,7 @@ func (j *j2534) Request(p []byte) ([]Reply, error) {
 	j.call("PassThruIoctl", uintptr(j.ch), ioctlClearRx, 0, 0)
 	m, n := newMsg(j.tx(), append(id(to), p...)...), uint32(1)
 	if r := j.call("PassThruWriteMsgs", uintptr(j.ch), uintptr(unsafe.Pointer(m)), uintptr(unsafe.Pointer(&n)), 500); r != 0 {
-		return nil, j.fail("انقطع الإرسال للسيارة", r)
+		return nil, j.fail("انقطع الإرسال للسيارة", "Sending to the car failed", r)
 	}
 	var out []Reply
 	end := time.Now().Add(time.Second)
@@ -231,7 +230,7 @@ func (j *j2534) Request(p []byte) ([]Reply, error) {
 		in, n := &ptMsg{Protocol: protoISO15765}, uint32(1)
 		r := j.call("PassThruReadMsgs", uintptr(j.ch), uintptr(unsafe.Pointer(in)), uintptr(unsafe.Pointer(&n)), 50)
 		if r != 0 && r != errEmpty && r != errTimeout {
-			return nil, j.fail("انقطع الاتصال بالسيارة", r)
+			return nil, j.fail("انقطع الاتصال بالسيارة", "The connection to the car was lost", r)
 		}
 		if n == 0 || r != 0 {
 			time.Sleep(5 * time.Millisecond)
