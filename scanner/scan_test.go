@@ -147,8 +147,8 @@ func TestExplanations(t *testing.T) {
 		{source{}, "P0261", 0, "Injector 1 signal low", true, "yellow", "Check the connector"},
 		{source{brand: "Toyota"}, "C1241", 0, "Brake system supply voltage abnormal", true, "yellow", ""},
 		{source{brand: "Nissan"}, "C1241", 0, "Manufacturer-specific code: Brakes, steering or suspension", false, "yellow", ""},
-		{source{"", "abs", true}, "C0061", 0x13, "Fault in: Brakes, steering or suspension", false, "red", "Start with the connector and wire between the part and the computer"},
-		{source{"", "airbag", true}, "B1234", 0x13, "Manufacturer-specific code: Body electrics", false, "red", "Never test airbag circuits with a multimeter"},
+		{source{guide: "abs", critical: true}, "C0061", 0x13, "Fault in: Brakes, steering or suspension", false, "red", "Start with the connector and wire between the part and the computer"},
+		{source{guide: "airbag", critical: true}, "B1234", 0x13, "Manufacturer-specific code: Body electrics", false, "red", "Never test airbag circuits with a multimeter"},
 	} {
 		got := describe(c.src, c.code, "active", c.ftb)
 		if got.Title.EN != c.title || got.Explain.Exact != c.exact || got.Severity != c.severity || c.firstCheck != "" && got.Explain.Checks[0].EN != c.firstCheck {

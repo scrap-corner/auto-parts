@@ -264,3 +264,35 @@
 ? عطل في كهرباء الهيكل مثل الأبواب أو الأنوار أو المكيف. | A fault in the body electrics such as doors, lights or air conditioning.
 - فيوز ; فيش أو سلك ; القطعة نفسها | Fuse ; Wiring or connector ; The part itself
 + جرّب الأبواب والأنوار والمكيف وشوف إيش ما يشتغل ; شيك الفيوزات ; شيك البطارية | Try the doors, lights and AC to see what fails ; Check the fuses ; Check the battery
+@sensor soon
+? قراءة الحساس ما توصل للكمبيوتر بشكل صحيح. اسم الحساس مكتوب فوق. | The computer is not getting a correct reading from this sensor. The sensor is named above.
+- الحساس تالف ; فيش مفكوك أو متأكسد ; سلك مقطوع أو محروق | Failed sensor ; Loose or corroded connector ; Broken or burnt wire
++ افحص الفيش والسلك بالعين ; قارن قراءة الحساس بالقيمة الفعلية ; بدّل الحساس إذا الأسلاك سليمة | Look over the connector and wire ; Compare the reading with the real value ; Replace the sensor if the wiring is good
+@switch watch
+? إشارة أحد الأزرار ما توصل صح. مثبت السرعة ممكن ما يشتغل. | A button signal is not arriving correctly. Cruise control may not work.
+- الزر تالف ; شريط الدركسون ; فيش أو سلك | Failed button ; Clock spring ; Wiring or connector
++ جرّب كل زر وشوف إذا يستجيب ; افحص فيش الدركسون ; شيك شريط الدركسون | Try each button and see if it responds ; Check the steering wheel connector ; Check the clock spring
+@tyre soon
+? ضغط أحد الإطارات نازل. الإطار الناقص يسخن وممكن ينفجر على السرعة. | A tyre is under-inflated. It heats up and can burst at speed.
+- مسمار أو تهريب من الجنط أو البلف ; ضغط ناقص من زمان ; حساس الضغط | Nail, or a leak at the rim or valve ; Pressure not checked for a long time ; Pressure sensor
++ قس الإطارات الأربعة والسبير وعبّها حسب ملصق الباب ; دوّر على مسمار أو تهريب ; سوق شوي عشان النظام يتحدث | Check all tyres and inflate to the door label ; Look for a nail or leak ; Drive a little so the system updates
+@tyresensor watch
+? حساس ضغط الإطار ما يرسل، فالنظام ما ينبهك إذا نزل الضغط. | A tyre pressure sensor is not sending, so the system cannot warn you.
+- بطارية الحساس انتهت ; حساس غير مبرمج بعد تبديل الإطار ; الحساس مكسور | Sensor battery finished ; Sensor not programmed after a tyre change ; Broken sensor
++ قس الضغط باليد ; اقرأ الحساسات بجهاز الإطارات ; بدّل الحساس وبرمجه | Check the pressure by hand ; Read the sensors with a tyre tool ; Replace and program the sensor
+@assist soon
+? نظام مساعدة السائق متوقف. مثبت السرعة الذكي أو الفرملة التلقائية ممكن ما تشتغل. | Driver assistance is off. Smart cruise or automatic braking may not work.
+- الحساس أو الكاميرا متسخة ; يحتاج معايرة بعد صدمة أو تبديل قزاز ; فيش أو كهرباء | Dirty sensor or camera ; Needs calibration after a knock or new windscreen ; Connector or power
++ نظف الشعار والصدام والقزاز قدام الكاميرا ; شيك إذا الصدام أو القزاز انفك قريب ; المعايرة بجهاز مخصص | Clean the badge, bumper and glass in front of the camera ; Ask if the bumper or glass was removed ; Calibrate with the proper equipment
+@camera soon
+? كاميرا القزاز الأمامية ما تشوف زين أو تحتاج معايرة. | The windscreen camera cannot see well or needs calibration.
+- قزاز متسخ أو مكسور قدام الكاميرا ; شمس أو ضباب ; معايرة ناقصة بعد تبديل القزاز | Dirty or cracked glass in front of the camera ; Sun or fog ; Calibration missing after a new windscreen
++ نظف القزاز قدام الكاميرا ; امسح الكود وشوف إذا رجع ; سوّ معايرة للكاميرا | Clean the glass in front of the camera ; Clear the code and see if it returns ; Calibrate the camera
+@pads soon
+? فحمات الفرامل قربت تخلص، أو سلك حساسها فيه خلل. | The brake pads are nearly worn, or their sensor wire is faulty.
+- الفحمات خلصت ; سلك الحساس مقطوع ; الحساس ما تبدل مع الفحمات | Worn pads ; Broken sensor wire ; Sensor not replaced with the pads
++ شيك سماكة الفحمات والهوبات ; بدّل الحساس مع الفحمات ; صفّر عداد الفحمات | Check pad and disc thickness ; Replace the sensor with the pads ; Reset the pad counter
+@light watch
+? عطل في الأنوار. | A lighting fault.
+- لمبة محروقة ; فيش أو أرضي ; حساس ارتفاع الأنوار | Burnt bulb ; Connector or ground ; Headlight level sensor
++ جرّب كل الأنوار ; بدّل اللمبة ; افحص الفيش والأرضي | Try all the lights ; Replace the bulb ; Check the connector and ground

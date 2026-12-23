@@ -1,8 +1,17 @@
-# code, entry in guides.txt, Arabic title | English title. "toyota:" applies to that brand only.
+# code, entry in guides.txt, Arabic title | English title. "nissan:" applies to that brand only, "bmw/29:" also to the computer at address 29.
 C0035 wheel حساس سرعة العجلة الأمامية اليسار | Front left wheel speed sensor
 C0040 wheel حساس سرعة العجلة الأمامية اليمين | Front right wheel speed sensor
 C0045 wheel حساس سرعة العجلة الخلفية اليسار | Rear left wheel speed sensor
 C0050 wheel حساس سرعة العجلة الخلفية اليمين | Rear right wheel speed sensor
+P0001 fuelpressure خلل في دائرة منظم كمية البترول | Fuel volume regulator circuit fault
+P0002 fuelpressure أداء منظم كمية البترول غير طبيعي | Fuel volume regulator performance
+P0003 fuelpressure إشارة منظم كمية البترول منخفضة | Fuel volume regulator signal low
+P0004 fuelpressure إشارة منظم كمية البترول مرتفعة | Fuel volume regulator signal high
+P0005 fuelpump خلل في دائرة محبس البترول | Fuel shutoff valve circuit fault
+P0006 fuelpump إشارة محبس البترول منخفضة | Fuel shutoff valve signal low
+P0007 fuelpump إشارة محبس البترول مرتفعة | Fuel shutoff valve signal high
+P0008 timing توقيت الجنزير أو السير غير مضبوط (بنك 1) | Engine timing position system performance (bank 1)
+P0009 timing توقيت الجنزير أو السير غير مضبوط (بنك 2) | Engine timing position system performance (bank 2)
 P0010 vvt دائرة بلف توقيت كامة الدخول (بنك 1) | Intake cam timing valve circuit (bank 1)
 P0011 vvt توقيت كامة الدخول متقدم زيادة (بنك 1) | Intake cam timing too far advanced (bank 1)
 P0012 vvt توقيت كامة الدخول متأخر زيادة (بنك 1) | Intake cam timing too far retarded (bank 1)
@@ -22,18 +31,46 @@ P0025 vvt توقيت كامة العادم متأخر زيادة (بنك 2) | Ex
 P0030 o2heater دائرة سخان حساس الأكسجين 1 (بنك 1) | Oxygen sensor 1 heater circuit (bank 1)
 P0031 o2heater إشارة منخفضة في سخان حساس الأكسجين 1 (بنك 1) | Oxygen sensor 1 heater signal low (bank 1)
 P0032 o2heater إشارة مرتفعة في سخان حساس الأكسجين 1 (بنك 1) | Oxygen sensor 1 heater signal high (bank 1)
+P0033 turbo خلل في دائرة بلف تجاوز التيربو | Turbo bypass valve circuit fault
+P0034 turbo إشارة بلف تجاوز التيربو منخفضة | Turbo bypass valve signal low
+P0035 turbo إشارة بلف تجاوز التيربو مرتفعة | Turbo bypass valve signal high
 P0036 o2heater دائرة سخان حساس الأكسجين 2 (بنك 1) | Oxygen sensor 2 heater circuit (bank 1)
 P0037 o2heater إشارة منخفضة في سخان حساس الأكسجين 2 (بنك 1) | Oxygen sensor 2 heater signal low (bank 1)
 P0038 o2heater إشارة مرتفعة في سخان حساس الأكسجين 2 (بنك 1) | Oxygen sensor 2 heater signal high (bank 1)
+P0040 o2 إشارة حساس الأكسجين 1 معكوسة بين بنك 1 وبنك 2 | Oxygen sensor 1 signals swapped between bank 1 and bank 2
+P0041 o2 إشارة حساس الأكسجين 2 معكوسة بين بنك 1 وبنك 2 | Oxygen sensor 2 signals swapped between bank 1 and bank 2
+P0045 turbo خلل في دائرة بلف التحكم في التيربو | Turbo boost control valve circuit fault
+P0046 turbo أداء بلف التحكم في التيربو غير طبيعي | Turbo boost control valve performance
+P0047 turbo إشارة بلف التحكم في التيربو منخفضة | Turbo boost control valve signal low
+P0048 turbo إشارة بلف التحكم في التيربو مرتفعة | Turbo boost control valve signal high
+P0049 turbo سرعة التيربو زايدة | Turbo overspeed
 P0050 o2heater دائرة سخان حساس الأكسجين 1 (بنك 2) | Oxygen sensor 1 heater circuit (bank 2)
 P0051 o2heater إشارة منخفضة في سخان حساس الأكسجين 1 (بنك 2) | Oxygen sensor 1 heater signal low (bank 2)
 P0052 o2heater إشارة مرتفعة في سخان حساس الأكسجين 1 (بنك 2) | Oxygen sensor 1 heater signal high (bank 2)
+P0053 o2heater مقاومة سخان حساس الأكسجين 1 (بنك 1) | Oxygen sensor 1 heater resistance (bank 1)
+P0054 o2heater مقاومة سخان حساس الأكسجين 2 (بنك 1) | Oxygen sensor 2 heater resistance (bank 1)
 P0056 o2heater دائرة سخان حساس الأكسجين 2 (بنك 2) | Oxygen sensor 2 heater circuit (bank 2)
 P0057 o2heater إشارة منخفضة في سخان حساس الأكسجين 2 (بنك 2) | Oxygen sensor 2 heater signal low (bank 2)
 P0058 o2heater إشارة مرتفعة في سخان حساس الأكسجين 2 (بنك 2) | Oxygen sensor 2 heater signal high (bank 2)
+P0059 o2heater مقاومة سخان حساس الأكسجين 1 (بنك 2) | Oxygen sensor 1 heater resistance (bank 2)
+P0060 o2heater مقاومة سخان حساس الأكسجين 2 (بنك 2) | Oxygen sensor 2 heater resistance (bank 2)
+P0068 throttle قراءة الهواء ما تتطابق مع بوابة الهواء | Air flow does not match the throttle position
+P0070 sensor خلل في دائرة حساس حرارة الجو | Outside temperature sensor circuit fault
+P0071 sensor قراءة حساس حرارة الجو غير منطقية | Outside temperature sensor reading out of range
+P0072 sensor إشارة حساس حرارة الجو منخفضة | Outside temperature sensor signal low
+P0073 sensor إشارة حساس حرارة الجو مرتفعة | Outside temperature sensor signal high
+P0074 sensor إشارة حساس حرارة الجو متقطعة | Outside temperature sensor signal intermittent
 P0087 fuelpressure ضغط البترول أقل من المطلوب | Fuel rail pressure too low
 P0088 fuelpressure ضغط البترول أعلى من المطلوب | Fuel rail pressure too high
 P0089 fuelpressure منظم ضغط البترول ما يشتغل صح | Fuel pressure regulator performance
+P0090 fuelpressure خلل في دائرة منظم ضغط البترول | Fuel pressure regulator circuit fault
+P0091 fuelpressure إشارة منظم ضغط البترول منخفضة | Fuel pressure regulator signal low
+P0092 fuelpressure إشارة منظم ضغط البترول مرتفعة | Fuel pressure regulator signal high
+P0095 iat خلل في دائرة حساس حرارة الهواء 2 | Intake air temperature sensor 2 circuit fault
+P0096 iat قراءة حساس حرارة الهواء 2 غير منطقية | Intake air temperature sensor 2 reading out of range
+P0097 iat إشارة حساس حرارة الهواء 2 منخفضة | Intake air temperature sensor 2 signal low
+P0098 iat إشارة حساس حرارة الهواء 2 مرتفعة | Intake air temperature sensor 2 signal high
+P0099 iat إشارة حساس حرارة الهواء 2 متقطعة | Intake air temperature sensor 2 signal intermittent
 P0100 maf خلل في دائرة حساس كمية الهواء | Mass air flow sensor circuit fault
 P0101 maf قراءة حساس كمية الهواء غير منطقية | Mass air flow sensor reading out of range
 P0102 maf إشارة حساس كمية الهواء منخفضة | Mass air flow sensor signal low
@@ -60,7 +97,9 @@ P0122 throttle إشارة حساس بوابة الهواء A منخفضة | Thro
 P0123 throttle إشارة حساس بوابة الهواء A مرتفعة | Throttle position sensor A signal high
 P0124 throttle إشارة حساس بوابة الهواء A متقطعة | Throttle position sensor A signal intermittent
 P0125 thermostat المكينة ما توصل حرارة التشغيل | Engine does not reach working temperature
+P0126 thermostat حرارة الماء غير كافية للتشغيل الثابت | Coolant not warm enough for stable operation
 P0128 thermostat حرارة المكينة أقل من الطبيعي | Engine cooler than normal
+P0129 map ضغط الجو منخفض زيادة | Barometric pressure too low
 P0130 o2 خلل في دائرة حساس الأكسجين 1 (بنك 1) | Oxygen sensor 1 (bank 1): circuit fault
 P0131 o2 جهد منخفض في حساس الأكسجين 1 (بنك 1) | Oxygen sensor 1 (bank 1): low voltage
 P0132 o2 جهد مرتفع في حساس الأكسجين 1 (بنك 1) | Oxygen sensor 1 (bank 1): high voltage
@@ -102,11 +141,21 @@ P0181 fueltemp قراءة حساس حرارة البترول غير منطقية
 P0182 fueltemp إشارة حساس حرارة البترول منخفضة | Fuel temperature sensor signal low
 P0183 fueltemp إشارة حساس حرارة البترول مرتفعة | Fuel temperature sensor signal high
 P0184 fueltemp إشارة حساس حرارة البترول متقطعة | Fuel temperature sensor signal intermittent
+P0185 fueltemp خلل في دائرة حساس حرارة البترول B | Fuel temperature sensor B circuit fault
+P0186 fueltemp قراءة حساس حرارة البترول B غير منطقية | Fuel temperature sensor B reading out of range
+P0187 fueltemp إشارة حساس حرارة البترول B منخفضة | Fuel temperature sensor B signal low
+P0188 fueltemp إشارة حساس حرارة البترول B مرتفعة | Fuel temperature sensor B signal high
+P0189 fueltemp إشارة حساس حرارة البترول B متقطعة | Fuel temperature sensor B signal intermittent
 P0190 fuelpressure خلل في دائرة حساس ضغط البترول | Fuel rail pressure sensor circuit fault
 P0191 fuelpressure قراءة حساس ضغط البترول غير منطقية | Fuel rail pressure sensor reading out of range
 P0192 fuelpressure إشارة حساس ضغط البترول منخفضة | Fuel rail pressure sensor signal low
 P0193 fuelpressure إشارة حساس ضغط البترول مرتفعة | Fuel rail pressure sensor signal high
 P0194 fuelpressure إشارة حساس ضغط البترول متقطعة | Fuel rail pressure sensor signal intermittent
+P0195 sensor خلل في دائرة حساس حرارة الزيت | Engine oil temperature sensor circuit fault
+P0196 sensor قراءة حساس حرارة الزيت غير منطقية | Engine oil temperature sensor reading out of range
+P0197 sensor إشارة حساس حرارة الزيت منخفضة | Engine oil temperature sensor signal low
+P0198 sensor إشارة حساس حرارة الزيت مرتفعة | Engine oil temperature sensor signal high
+P0199 sensor إشارة حساس حرارة الزيت متقطعة | Engine oil temperature sensor signal intermittent
 P0200 injector دائرة البخاخات | Injector circuit
 P0201 injector دائرة البخاخ 1 | Injector 1 circuit
 P0202 injector دائرة البخاخ 2 | Injector 2 circuit
@@ -142,40 +191,42 @@ P0245 turbo إشارة بلف التيربو منخفضة | Turbo wastegate valv
 P0246 turbo إشارة بلف التيربو مرتفعة | Turbo wastegate valve signal high
 P0261 injector إشارة منخفضة في البخاخ 1 | Injector 1 signal low
 P0262 injector إشارة مرتفعة في البخاخ 1 | Injector 1 signal high
-P0263 injector السلندر 1 أضعف من الباقي | Cylinder 1 contributes less than the others
+P0263 injector بترول السلندر 1 غير متساوي مع الباقي | Cylinder 1 fuel balance fault
 P0264 injector إشارة منخفضة في البخاخ 2 | Injector 2 signal low
 P0265 injector إشارة مرتفعة في البخاخ 2 | Injector 2 signal high
-P0266 injector السلندر 2 أضعف من الباقي | Cylinder 2 contributes less than the others
+P0266 injector بترول السلندر 2 غير متساوي مع الباقي | Cylinder 2 fuel balance fault
 P0267 injector إشارة منخفضة في البخاخ 3 | Injector 3 signal low
 P0268 injector إشارة مرتفعة في البخاخ 3 | Injector 3 signal high
-P0269 injector السلندر 3 أضعف من الباقي | Cylinder 3 contributes less than the others
+P0269 injector بترول السلندر 3 غير متساوي مع الباقي | Cylinder 3 fuel balance fault
 P0270 injector إشارة منخفضة في البخاخ 4 | Injector 4 signal low
 P0271 injector إشارة مرتفعة في البخاخ 4 | Injector 4 signal high
-P0272 injector السلندر 4 أضعف من الباقي | Cylinder 4 contributes less than the others
+P0272 injector بترول السلندر 4 غير متساوي مع الباقي | Cylinder 4 fuel balance fault
 P0273 injector إشارة منخفضة في البخاخ 5 | Injector 5 signal low
 P0274 injector إشارة مرتفعة في البخاخ 5 | Injector 5 signal high
-P0275 injector السلندر 5 أضعف من الباقي | Cylinder 5 contributes less than the others
+P0275 injector بترول السلندر 5 غير متساوي مع الباقي | Cylinder 5 fuel balance fault
 P0276 injector إشارة منخفضة في البخاخ 6 | Injector 6 signal low
 P0277 injector إشارة مرتفعة في البخاخ 6 | Injector 6 signal high
-P0278 injector السلندر 6 أضعف من الباقي | Cylinder 6 contributes less than the others
+P0278 injector بترول السلندر 6 غير متساوي مع الباقي | Cylinder 6 fuel balance fault
 P0279 injector إشارة منخفضة في البخاخ 7 | Injector 7 signal low
 P0280 injector إشارة مرتفعة في البخاخ 7 | Injector 7 signal high
-P0281 injector السلندر 7 أضعف من الباقي | Cylinder 7 contributes less than the others
+P0281 injector بترول السلندر 7 غير متساوي مع الباقي | Cylinder 7 fuel balance fault
 P0282 injector إشارة منخفضة في البخاخ 8 | Injector 8 signal low
 P0283 injector إشارة مرتفعة في البخاخ 8 | Injector 8 signal high
-P0284 injector السلندر 8 أضعف من الباقي | Cylinder 8 contributes less than the others
+P0284 injector بترول السلندر 8 غير متساوي مع الباقي | Cylinder 8 fuel balance fault
 P0285 injector إشارة منخفضة في البخاخ 9 | Injector 9 signal low
 P0286 injector إشارة مرتفعة في البخاخ 9 | Injector 9 signal high
-P0287 injector السلندر 9 أضعف من الباقي | Cylinder 9 contributes less than the others
+P0287 injector بترول السلندر 9 غير متساوي مع الباقي | Cylinder 9 fuel balance fault
 P0288 injector إشارة منخفضة في البخاخ 10 | Injector 10 signal low
 P0289 injector إشارة مرتفعة في البخاخ 10 | Injector 10 signal high
-P0290 injector السلندر 10 أضعف من الباقي | Cylinder 10 contributes less than the others
+P0290 injector بترول السلندر 10 غير متساوي مع الباقي | Cylinder 10 fuel balance fault
 P0291 injector إشارة منخفضة في البخاخ 11 | Injector 11 signal low
 P0292 injector إشارة مرتفعة في البخاخ 11 | Injector 11 signal high
-P0293 injector السلندر 11 أضعف من الباقي | Cylinder 11 contributes less than the others
+P0293 injector بترول السلندر 11 غير متساوي مع الباقي | Cylinder 11 fuel balance fault
 P0294 injector إشارة منخفضة في البخاخ 12 | Injector 12 signal low
 P0295 injector إشارة مرتفعة في البخاخ 12 | Injector 12 signal high
-P0296 injector السلندر 12 أضعف من الباقي | Cylinder 12 contributes less than the others
+P0296 injector بترول السلندر 12 غير متساوي مع الباقي | Cylinder 12 fuel balance fault
+P0297 engine السرعة تعدت الحد | Vehicle overspeed
+P0298 overheat حرارة زيت المكينة زايدة | Engine oil overheating
 P0299 turbo ضغط التيربو أقل من المطلوب | Turbo boost lower than expected
 P0300 misfire احتراق غير منتظم في أكثر من سلندر | Random misfire in several cylinders
 P0301 misfire احتراق غير منتظم في السلندر 1 | Misfire in cylinder 1
@@ -190,7 +241,13 @@ P0309 misfire احتراق غير منتظم في السلندر 9 | Misfire in 
 P0310 misfire احتراق غير منتظم في السلندر 10 | Misfire in cylinder 10
 P0311 misfire احتراق غير منتظم في السلندر 11 | Misfire in cylinder 11
 P0312 misfire احتراق غير منتظم في السلندر 12 | Misfire in cylinder 12
+P0313 misfire احتراق غير منتظم مع نقص بترول | Misfire with low fuel
+P0314 misfire احتراق غير منتظم في سلندر واحد | Misfire in one cylinder
+P0315 crank الكمبيوتر ما تعلم إشارة الكرنك | Crankshaft position variation not learned
 P0316 misfire احتراق غير منتظم أول التشغيل | Misfire just after starting
+P0320 crank خلل في دائرة إشارة دوران المكينة | Engine speed signal circuit fault
+P0321 crank أداء إشارة دوران المكينة غير طبيعي | Engine speed signal performance
+P0322 crank ما فيه إشارة من إشارة دوران المكينة | Engine speed signal no signal
 P0325 knock خلل في دائرة حساس الطرق (بنك 1) | Knock sensor (bank 1) circuit fault
 P0326 knock قراءة حساس الطرق (بنك 1) غير منطقية | Knock sensor (bank 1) reading out of range
 P0327 knock إشارة حساس الطرق (بنك 1) منخفضة | Knock sensor (bank 1) signal low
@@ -235,6 +292,11 @@ P0367 cam إشارة حساس كامة العادم (بنك 1) منخفضة | Ex
 P0368 cam إشارة حساس كامة العادم (بنك 1) مرتفعة | Exhaust camshaft sensor (bank 1) signal high
 P0369 cam إشارة حساس كامة العادم (بنك 1) متقطعة | Exhaust camshaft sensor (bank 1) signal intermittent
 P0380 glow دائرة شمعات التسخين | Glow plug circuit
+P0385 crank خلل في دائرة حساس الكرنك B | Crankshaft sensor B circuit fault
+P0386 crank قراءة حساس الكرنك B غير منطقية | Crankshaft sensor B reading out of range
+P0387 crank إشارة حساس الكرنك B منخفضة | Crankshaft sensor B signal low
+P0388 crank إشارة حساس الكرنك B مرتفعة | Crankshaft sensor B signal high
+P0389 crank إشارة حساس الكرنك B متقطعة | Crankshaft sensor B signal intermittent
 P0390 cam خلل في دائرة حساس كامة العادم (بنك 2) | Exhaust camshaft sensor (bank 2) circuit fault
 P0391 cam قراءة حساس كامة العادم (بنك 2) غير منطقية | Exhaust camshaft sensor (bank 2) reading out of range
 P0392 cam إشارة حساس كامة العادم (بنك 2) منخفضة | Exhaust camshaft sensor (bank 2) signal low
@@ -247,14 +309,28 @@ P0403 egr دائرة بلف EGR | EGR valve circuit
 P0404 egr أداء بلف EGR غير طبيعي | EGR valve performance
 P0405 egr إشارة حساس EGR منخفضة | EGR sensor signal low
 P0406 egr إشارة حساس EGR مرتفعة | EGR sensor signal high
+P0407 egr إشارة حساس EGR B منخفضة | EGR sensor B signal low
+P0408 egr إشارة حساس EGR B مرتفعة | EGR sensor B signal high
 P0410 secondair نظام الهواء الثانوي | Secondary air system
 P0411 secondair تدفق الهواء الثانوي غير صحيح | Secondary air flow incorrect
 P0412 secondair دائرة بلف الهواء الثانوي | Secondary air valve circuit
+P0413 secondair قطع في دائرة بلف الهواء الثانوي A | Secondary air valve A circuit open
+P0414 secondair قصر في دائرة بلف الهواء الثانوي A | Secondary air valve A circuit shorted
+P0415 secondair دائرة بلف الهواء الثانوي B | Secondary air valve B circuit
+P0416 secondair قطع في دائرة بلف الهواء الثانوي B | Secondary air valve B circuit open
+P0417 secondair قصر في دائرة بلف الهواء الثانوي B | Secondary air valve B circuit shorted
 P0418 secondair دائرة ريليه الهواء الثانوي | Secondary air relay circuit
+P0419 secondair دائرة ريليه الهواء الثانوي B | Secondary air relay B circuit
 P0420 cat كفاءة دبة التلوث منخفضة (بنك 1) | Catalytic converter efficiency low (bank 1)
 P0421 cat كفاءة دبة التلوث منخفضة وقت التسخين (بنك 1) | Catalytic converter efficiency low during warm-up (bank 1)
+P0422 cat كفاءة دبة التلوث الرئيسية منخفضة (بنك 1) | Main catalytic converter efficiency low (bank 1)
+P0425 sensor خلل في دائرة حساس حرارة دبة التلوث (بنك 1) | Catalyst temperature sensor (bank 1) circuit fault
+P0426 sensor أداء حساس حرارة دبة التلوث (بنك 1) غير طبيعي | Catalyst temperature sensor (bank 1) performance
+P0427 sensor إشارة حساس حرارة دبة التلوث (بنك 1) منخفضة | Catalyst temperature sensor (bank 1) signal low
+P0428 sensor إشارة حساس حرارة دبة التلوث (بنك 1) مرتفعة | Catalyst temperature sensor (bank 1) signal high
 P0430 cat كفاءة دبة التلوث منخفضة (بنك 2) | Catalytic converter efficiency low (bank 2)
 P0431 cat كفاءة دبة التلوث منخفضة وقت التسخين (بنك 2) | Catalytic converter efficiency low during warm-up (bank 2)
+P0432 cat كفاءة دبة التلوث الرئيسية منخفضة (بنك 2) | Main catalytic converter efficiency low (bank 2)
 P0440 evap نظام أبخرة البترول | Fuel vapour system
 P0441 evap تدفق أبخرة البترول غير صحيح | Fuel vapour flow incorrect
 P0442 evap تهريب صغير في أبخرة البترول | Small fuel vapour leak
@@ -273,6 +349,8 @@ P0454 evap إشارة حساس ضغط الأبخرة متقطعة | Fuel vapour 
 P0455 evap تهريب كبير في أبخرة البترول | Large fuel vapour leak
 P0456 evap تهريب صغير جداً في أبخرة البترول | Very small fuel vapour leak
 P0457 evap تهريب أبخرة، غالباً غطا التانكي | Fuel vapour leak, probably the fuel cap
+P0458 evap إشارة بلف سحب الأبخرة منخفضة | Purge valve signal low
+P0459 evap إشارة بلف سحب الأبخرة مرتفعة | Purge valve signal high
 P0460 fuellevel خلل في دائرة حساس مستوى البترول | Fuel level sensor circuit fault
 P0461 fuellevel قراءة حساس مستوى البترول غير منطقية | Fuel level sensor reading out of range
 P0462 fuellevel إشارة حساس مستوى البترول منخفضة | Fuel level sensor signal low
@@ -281,7 +359,16 @@ P0464 fuellevel إشارة حساس مستوى البترول متقطعة | Fue
 P0480 fan دائرة مروحة التبريد 1 | Cooling fan 1 circuit
 P0481 fan دائرة مروحة التبريد 2 | Cooling fan 2 circuit
 P0482 fan دائرة مروحة التبريد 3 | Cooling fan 3 circuit
+P0483 fan المراوح ما تشتغل صح | Cooling fans not working correctly
+P0484 fan تيار المراوح زايد | Cooling fan current too high
+P0485 fan كهرباء أو أرضي المراوح | Cooling fan power or ground
+P0491 secondair تدفق الهواء الثانوي غير كافي (بنك 1) | Secondary air flow too low (bank 1)
+P0492 secondair تدفق الهواء الثانوي غير كافي (بنك 2) | Secondary air flow too low (bank 2)
+P0495 fan سرعة المراوح زايدة | Cooling fan speed too high
 P0496 evap سحب أبخرة البترول زايد | Fuel vapour purge flow too high
+P0497 evap تدفق سحب الأبخرة منخفض | Fuel vapour purge flow too low
+P0498 evap إشارة بلف تنفيس الأبخرة منخفضة | Vent valve signal low
+P0499 evap إشارة بلف تنفيس الأبخرة مرتفعة | Vent valve signal high
 P0500 speed خلل في حساس سرعة السيارة | Vehicle speed sensor fault
 P0501 speed قراءة سرعة السيارة غير منطقية | Vehicle speed reading out of range
 P0502 speed إشارة سرعة السيارة منخفضة | Vehicle speed signal low
@@ -290,7 +377,14 @@ P0504 brakeswitch إشارات سويتش الفرامل ما تتطابق | Bra
 P0505 idle نظام السلنسيه | Idle control system
 P0506 idle السلنسيه أقل من الطبيعي | Idle speed lower than normal
 P0507 idle السلنسيه أعلى من الطبيعي | Idle speed higher than normal
+P0508 idle إشارة بلف السلنسيه منخفضة | Idle valve signal low
+P0509 idle إشارة بلف السلنسيه مرتفعة | Idle valve signal high
+P0510 throttle سويتش بوابة الهواء المغلقة | Closed throttle switch
+P0511 idle دائرة بلف السلنسيه | Idle valve circuit
+P0512 starter دائرة طلب السلف | Starter request circuit
 P0513 immob مفتاح غير صحيح | Incorrect immobiliser key
+P0516 sensor إشارة حساس حرارة البطارية منخفضة | Battery temperature sensor signal low
+P0517 sensor إشارة حساس حرارة البطارية مرتفعة | Battery temperature sensor signal high
 P0520 oil خلل في دائرة حساس ضغط الزيت | Oil pressure sensor circuit fault
 P0521 oil قراءة حساس ضغط الزيت غير منطقية | Oil pressure sensor reading out of range
 P0522 oil إشارة حساس ضغط الزيت منخفضة | Oil pressure sensor signal low
@@ -300,11 +394,30 @@ P0530 ac خلل في دائرة حساس ضغط غاز المكيف | AC pressur
 P0531 ac قراءة حساس ضغط غاز المكيف غير منطقية | AC pressure sensor reading out of range
 P0532 ac إشارة حساس ضغط غاز المكيف منخفضة | AC pressure sensor signal low
 P0533 ac إشارة حساس ضغط غاز المكيف مرتفعة | AC pressure sensor signal high
+P0534 ac غاز المكيف ناقص | AC refrigerant charge loss
+P0544 sensor خلل في دائرة حساس حرارة العادم 1 (بنك 1) | Exhaust temperature sensor 1 (bank 1) circuit fault
+P0545 sensor إشارة حساس حرارة العادم 1 (بنك 1) منخفضة | Exhaust temperature sensor 1 (bank 1) signal low
+P0546 sensor إشارة حساس حرارة العادم 1 (بنك 1) مرتفعة | Exhaust temperature sensor 1 (bank 1) signal high
+P0547 sensor خلل في دائرة حساس حرارة العادم 1 (بنك 2) | Exhaust temperature sensor 1 (bank 2) circuit fault
+P0548 sensor إشارة حساس حرارة العادم 1 (بنك 2) منخفضة | Exhaust temperature sensor 1 (bank 2) signal low
+P0549 sensor إشارة حساس حرارة العادم 1 (بنك 2) مرتفعة | Exhaust temperature sensor 1 (bank 2) signal high
+P0550 sensor خلل في دائرة حساس ضغط زيت الدركسون | Power steering pressure sensor circuit fault
+P0551 sensor قراءة حساس ضغط زيت الدركسون غير منطقية | Power steering pressure sensor reading out of range
+P0552 sensor إشارة حساس ضغط زيت الدركسون منخفضة | Power steering pressure sensor signal low
+P0553 sensor إشارة حساس ضغط زيت الدركسون مرتفعة | Power steering pressure sensor signal high
+P0554 sensor إشارة حساس ضغط زيت الدركسون متقطعة | Power steering pressure sensor signal intermittent
 P0560 battery جهد كهرباء السيارة غير طبيعي | System voltage abnormal
 P0561 battery جهد كهرباء السيارة غير ثابت | System voltage unstable
 P0562 battery جهد الكهرباء منخفض | System voltage low
 P0563 battery جهد الكهرباء مرتفع | System voltage high
+P0565 switch إشارة تشغيل مثبت السرعة | Cruise control ON signal
+P0566 switch إشارة إطفاء مثبت السرعة | Cruise control OFF signal
+P0567 switch إشارة رجوع مثبت السرعة | Cruise control RESUME signal
+P0568 switch إشارة ضبط مثبت السرعة | Cruise control SET signal
 P0571 brakeswitch دائرة سويتش الفرامل | Brake switch circuit
+P0572 brakeswitch إشارة سويتش الفرامل منخفضة | Brake switch signal low
+P0573 brakeswitch إشارة سويتش الفرامل مرتفعة | Brake switch signal high
+P0600 comm خلل في الاتصال الداخلي لكمبيوتر المكينة | Engine computer serial communication link
 P0601 ecu خلل في ذاكرة كمبيوتر المكينة | Engine computer memory fault
 P0602 ecu كمبيوتر المكينة غير مبرمج | Engine computer not programmed
 P0603 ecu خلل في الذاكرة الدائمة لكمبيوتر المكينة | Engine computer keep-alive memory fault
@@ -312,14 +425,54 @@ P0604 ecu خلل في ذاكرة RAM لكمبيوتر المكينة | Engine co
 P0605 ecu خلل في ذاكرة ROM لكمبيوتر المكينة | Engine computer ROM fault
 P0606 ecu خلل في معالج كمبيوتر المكينة | Engine computer processor fault
 P0607 ecu أداء كمبيوتر المكينة غير طبيعي | Engine computer performance
+P0610 ecu إعدادات كمبيوتر المكينة غير صحيحة | Engine computer vehicle options error
 P0615 starter دائرة ريليه السلف | Starter relay circuit
+P0616 starter إشارة ريليه السلف منخفضة | Starter relay signal low
+P0617 starter إشارة ريليه السلف مرتفعة | Starter relay signal high
 P0620 charging دائرة تحكم الدينمو | Alternator control circuit
+P0621 charging خلل في دائرة لمبة الدينمو | Alternator lamp circuit fault
+P0622 charging خلل في دائرة تحكم مجال الدينمو | Alternator field control circuit fault
 P0627 fuelpump دائرة تحكم طرمبة البترول | Fuel pump control circuit
+P0628 fuelpump إشارة تحكم طرمبة البترول منخفضة | Fuel pump control signal low
+P0629 fuelpump إشارة تحكم طرمبة البترول مرتفعة | Fuel pump control signal high
+P0630 ecu رقم الشاصي غير مبرمج أو غير متطابق | VIN not programmed or does not match
+P0633 immob مفتاح الحماية غير مبرمج في كمبيوتر المكينة | Immobiliser key not programmed to the engine computer
 P0638 throttle موتور بوابة الهواء ما يستجيب صح | Throttle motor range fault
 P0641 ref كهرباء الحساسات 5 فولت (A) | Sensor 5 V supply A
+P0642 ref إشارة كهرباء الحساسات 5 فولت (A) منخفضة | Sensor 5 V supply A signal low
+P0643 ref إشارة كهرباء الحساسات 5 فولت (A) مرتفعة | Sensor 5 V supply A signal high
+P0645 ac دائرة ريليه كمبروسر المكيف | AC compressor relay circuit
+P0646 ac إشارة ريليه كمبروسر المكيف منخفضة | AC compressor relay signal low
+P0647 ac إشارة ريليه كمبروسر المكيف مرتفعة | AC compressor relay signal high
+P0650 engine دائرة لمبة المكينة في الطبلون | Check engine light circuit
 P0651 ref كهرباء الحساسات 5 فولت (B) | Sensor 5 V supply B
+P0652 ref إشارة كهرباء الحساسات 5 فولت (B) منخفضة | Sensor 5 V supply B signal low
+P0653 ref إشارة كهرباء الحساسات 5 فولت (B) مرتفعة | Sensor 5 V supply B signal high
+P0670 glow دائرة تحكم شمعات التسخين | Glow plug module control circuit
+P0671 glow دائرة شمعة تسخين السلندر 1 | Cylinder 1 glow plug circuit
+P0672 glow دائرة شمعة تسخين السلندر 2 | Cylinder 2 glow plug circuit
+P0673 glow دائرة شمعة تسخين السلندر 3 | Cylinder 3 glow plug circuit
+P0674 glow دائرة شمعة تسخين السلندر 4 | Cylinder 4 glow plug circuit
+P0675 glow دائرة شمعة تسخين السلندر 5 | Cylinder 5 glow plug circuit
+P0676 glow دائرة شمعة تسخين السلندر 6 | Cylinder 6 glow plug circuit
+P0677 glow دائرة شمعة تسخين السلندر 7 | Cylinder 7 glow plug circuit
+P0678 glow دائرة شمعة تسخين السلندر 8 | Cylinder 8 glow plug circuit
 P0685 relay دائرة ريليه كمبيوتر المكينة | Engine computer power relay circuit
+P0686 relay إشارة ريليه كمبيوتر المكينة منخفضة | Engine computer power relay signal low
+P0687 relay إشارة ريليه كمبيوتر المكينة مرتفعة | Engine computer power relay signal high
+P0691 fan إشارة مروحة التبريد 1 منخفضة | Cooling fan 1 signal low
+P0692 fan إشارة مروحة التبريد 1 مرتفعة | Cooling fan 1 signal high
+P0693 fan إشارة مروحة التبريد 2 منخفضة | Cooling fan 2 signal low
+P0694 fan إشارة مروحة التبريد 2 مرتفعة | Cooling fan 2 signal high
+P0695 fan إشارة مروحة التبريد 3 منخفضة | Cooling fan 3 signal low
+P0696 fan إشارة مروحة التبريد 3 مرتفعة | Cooling fan 3 signal high
+P0697 ref كهرباء الحساسات 5 فولت (C) | Sensor 5 V supply C
+P0698 ref إشارة كهرباء الحساسات 5 فولت (C) منخفضة | Sensor 5 V supply C signal low
+P0699 ref إشارة كهرباء الحساسات 5 فولت (C) مرتفعة | Sensor 5 V supply C signal high
 P0700 gearbox كمبيوتر القير سجل عطل | Transmission computer stored a fault
+P0701 gearbox أداء نظام القير غير طبيعي | Transmission control system performance
+P0702 gearbox خلل كهربائي في نظام القير | Transmission control system electrical
+P0703 brakeswitch دائرة سويتش الفرامل للقير | Transmission brake switch circuit
 P0705 gearrange خلل في دائرة حساس موضع القير | Gear position sensor circuit fault
 P0706 gearrange قراءة حساس موضع القير غير منطقية | Gear position sensor reading out of range
 P0707 gearrange إشارة حساس موضع القير منخفضة | Gear position sensor signal low
@@ -333,9 +486,16 @@ P0714 geartemp إشارة حساس حرارة زيت القير متقطعة | G
 P0715 gearspeed خلل في دائرة حساس سرعة دخول القير | Gearbox input speed sensor circuit fault
 P0716 gearspeed قراءة غير منطقية من حساس سرعة دخول القير | Gearbox input speed sensor reading out of range
 P0717 gearspeed ما فيه إشارة من حساس سرعة دخول القير | Gearbox input speed sensor no signal
+P0718 gearspeed إشارة حساس سرعة دخول القير متقطعة | Gearbox input speed sensor signal intermittent
 P0720 gearspeed خلل في دائرة حساس سرعة خروج القير | Gearbox output speed sensor circuit fault
 P0721 gearspeed قراءة غير منطقية من حساس سرعة خروج القير | Gearbox output speed sensor reading out of range
 P0722 gearspeed ما فيه إشارة من حساس سرعة خروج القير | Gearbox output speed sensor no signal
+P0723 gearspeed إشارة حساس سرعة خروج القير متقطعة | Gearbox output speed sensor signal intermittent
+P0725 gearspeed خلل في دائرة إشارة دوران المكينة للقير | Engine speed signal to the gearbox circuit fault
+P0726 gearspeed أداء إشارة دوران المكينة للقير غير طبيعي | Engine speed signal to the gearbox performance
+P0727 gearspeed ما فيه إشارة من إشارة دوران المكينة للقير | Engine speed signal to the gearbox no signal
+P0728 gearspeed إشارة إشارة دوران المكينة للقير متقطعة | Engine speed signal to the gearbox signal intermittent
+P0729 gearratio نسبة السرعة 6 غير صحيحة | Gear 6 ratio wrong
 P0730 gearratio نسبة تعشيق القير غير صحيحة | Wrong gear ratio
 P0731 gearratio نسبة السرعة 1 غير صحيحة | Gear 1 ratio wrong
 P0732 gearratio نسبة السرعة 2 غير صحيحة | Gear 2 ratio wrong
@@ -383,7 +543,51 @@ P0776 solenoid بلف ضغط القير B ما يشتغل أو عالق مطفي
 P0777 solenoid بلف ضغط القير B عالق شغال | Pressure control valve B stuck on
 P0778 solenoid كهرباء بلف ضغط القير B | Pressure control valve B electrical fault
 P0779 solenoid بلف ضغط القير B متقطع | Pressure control valve B intermittent
+P0780 gearratio خلل في التعشيق | Shift fault
+P0781 gearratio خلل في التعشيق 1-2 | 1-2 shift fault
+P0782 gearratio خلل في التعشيق 2-3 | 2-3 shift fault
+P0783 gearratio خلل في التعشيق 3-4 | 3-4 shift fault
+P0784 gearratio خلل في التعشيق 4-5 | 4-5 shift fault
+P0795 solenoid خلل في دائرة بلف ضغط القير C | Pressure control valve C circuit fault
+P0796 solenoid بلف ضغط القير C ما يشتغل أو عالق مطفي | Pressure control valve C stuck off or poor performance
+P0797 solenoid بلف ضغط القير C عالق شغال | Pressure control valve C stuck on
+P0798 solenoid كهرباء بلف ضغط القير C | Pressure control valve C electrical fault
+P0799 solenoid بلف ضغط القير C متقطع | Pressure control valve C intermittent
+P0840 gearbox خلل في دائرة حساس ضغط زيت القير A | Gearbox pressure sensor A circuit fault
+P0841 gearbox قراءة حساس ضغط زيت القير A غير منطقية | Gearbox pressure sensor A reading out of range
+P0842 gearbox إشارة حساس ضغط زيت القير A منخفضة | Gearbox pressure sensor A signal low
+P0843 gearbox إشارة حساس ضغط زيت القير A مرتفعة | Gearbox pressure sensor A signal high
+P0844 gearbox إشارة حساس ضغط زيت القير A متقطعة | Gearbox pressure sensor A signal intermittent
+P0845 gearbox خلل في دائرة حساس ضغط زيت القير B | Gearbox pressure sensor B circuit fault
+P0846 gearbox قراءة حساس ضغط زيت القير B غير منطقية | Gearbox pressure sensor B reading out of range
+P0847 gearbox إشارة حساس ضغط زيت القير B منخفضة | Gearbox pressure sensor B signal low
+P0848 gearbox إشارة حساس ضغط زيت القير B مرتفعة | Gearbox pressure sensor B signal high
+P0849 gearbox إشارة حساس ضغط زيت القير B متقطعة | Gearbox pressure sensor B signal intermittent
+P0850 gearrange دائرة سويتش P/N | Park/Neutral switch circuit
+P0867 gearbox ضغط زيت القير غير طبيعي | Gearbox fluid pressure fault
 P0868 gearbox ضغط زيت القير منخفض | Gearbox fluid pressure low
+P0869 gearbox ضغط زيت القير مرتفع | Gearbox fluid pressure high
+P0882 relay كهرباء كمبيوتر القير منخفضة | Gearbox computer supply voltage low
+P0883 relay كهرباء كمبيوتر القير مرتفعة | Gearbox computer supply voltage high
+P0894 gearratio قطعة داخل القير تزلق | Gearbox component slipping
+P0960 solenoid قطع في دائرة تحكم بلف ضغط القير A | Pressure control valve A control circuit open
+P0961 solenoid أداء تحكم بلف ضغط القير A غير طبيعي | Pressure control valve A control performance
+P0962 solenoid إشارة تحكم بلف ضغط القير A منخفضة | Pressure control valve A control signal low
+P0963 solenoid إشارة تحكم بلف ضغط القير A مرتفعة | Pressure control valve A control signal high
+P0964 solenoid قطع في دائرة تحكم بلف ضغط القير B | Pressure control valve B control circuit open
+P0965 solenoid أداء تحكم بلف ضغط القير B غير طبيعي | Pressure control valve B control performance
+P0966 solenoid إشارة تحكم بلف ضغط القير B منخفضة | Pressure control valve B control signal low
+P0967 solenoid إشارة تحكم بلف ضغط القير B مرتفعة | Pressure control valve B control signal high
+P0968 solenoid قطع في دائرة تحكم بلف ضغط القير C | Pressure control valve C control circuit open
+P0969 solenoid أداء تحكم بلف ضغط القير C غير طبيعي | Pressure control valve C control performance
+P0970 solenoid إشارة تحكم بلف ضغط القير C منخفضة | Pressure control valve C control signal low
+P0971 solenoid إشارة تحكم بلف ضغط القير C مرتفعة | Pressure control valve C control signal high
+P0973 solenoid إشارة تحكم بلف التعشيق A منخفضة | Shift valve A control signal low
+P0974 solenoid إشارة تحكم بلف التعشيق A مرتفعة | Shift valve A control signal high
+P0976 solenoid إشارة تحكم بلف التعشيق B منخفضة | Shift valve B control signal low
+P0977 solenoid إشارة تحكم بلف التعشيق B مرتفعة | Shift valve B control signal high
+P0979 solenoid إشارة تحكم بلف التعشيق C منخفضة | Shift valve C control signal low
+P0980 solenoid إشارة تحكم بلف التعشيق C مرتفعة | Shift valve C control signal high
 P0A0F hybrid المكينة ما اشتغلت (هايبرد) | Engine failed to start (hybrid)
 P0A78 hybrid أداء إنفرتر المحرك الكهربائي | Drive motor inverter performance
 P0A7F hybridbattery بطارية الهايبرد ضعيفة | Hybrid battery deteriorated
@@ -393,6 +597,8 @@ P0A93 hybridcool تبريد الإنفرتر ضعيف | Inverter cooling perform
 P0A94 hybrid محول الكهرباء DC/DC | DC/DC converter performance
 P0AA6 isolation تسريب كهرباء من الجهد العالي | High-voltage isolation fault
 P2002 dpf كفاءة فلتر الديزل منخفضة | Diesel particulate filter efficiency low
+P2004 engine ريش الثلاجة عالقة مفتوحة (بنك 1) | Intake manifold runner stuck open (bank 1)
+P2006 engine ريش الثلاجة عالقة مغلقة (بنك 1) | Intake manifold runner stuck closed (bank 1)
 P203F scr مستوى اليوريا منخفض | AdBlue level too low
 P204F scr أداء نظام اليوريا غير طبيعي | AdBlue system performance
 P2096 lean الخليط بعد الدبة فقير (بنك 1) | Mixture after the converter too lean (bank 1)
@@ -401,15 +607,31 @@ P2098 lean الخليط بعد الدبة فقير (بنك 2) | Mixture after th
 P2099 rich الخليط بعد الدبة غني (بنك 2) | Mixture after the converter too rich (bank 2)
 P20E8 scr ضغط اليوريا منخفض | AdBlue pressure too low
 P20EE scr كفاءة نظام اليوريا منخفضة | AdBlue system efficiency low
+P2100 throttle قطع في دائرة موتور بوابة الهواء | Throttle motor circuit open
 P2101 throttle موتور بوابة الهواء ما يستجيب صح | Throttle motor performance
+P2102 throttle إشارة موتور بوابة الهواء منخفضة | Throttle motor signal low
+P2103 throttle إشارة موتور بوابة الهواء مرتفعة | Throttle motor signal high
+P2106 throttle قوة المكينة محدودة لحمايتها | Engine power limited for protection
 P2111 throttle بوابة الهواء عالقة مفتوحة | Throttle stuck open
 P2112 throttle بوابة الهواء عالقة مغلقة | Throttle stuck closed
+P2118 throttle تيار موتور بوابة الهواء غير طبيعي | Throttle motor current fault
+P2119 throttle أداء بوابة الهواء غير طبيعي | Throttle body performance
+P2120 pedal دائرة حساس الدعسة D | Pedal sensor D circuit
+P2121 pedal قراءة حساس الدعسة D غير منطقية | Pedal sensor D reading out of range
 P2122 pedal إشارة حساس الدعسة D منخفضة | Pedal sensor D signal low
 P2123 pedal إشارة حساس الدعسة D مرتفعة | Pedal sensor D signal high
+P2125 pedal دائرة حساس الدعسة E | Pedal sensor E circuit
+P2126 pedal قراءة حساس الدعسة E غير منطقية | Pedal sensor E reading out of range
 P2127 pedal إشارة حساس الدعسة E منخفضة | Pedal sensor E signal low
 P2128 pedal إشارة حساس الدعسة E مرتفعة | Pedal sensor E signal high
 P2135 throttle حساسات بوابة الهواء ما تتطابق | Throttle sensors do not match
 P2138 pedal حساسات الدعسة ما تتطابق | Pedal sensors do not match
+P2176 throttle ما تم تعلم وضع السلنسيه لبوابة الهواء | Throttle idle position not learned
+P2177 lean الخليط فقير على السرعة (بنك 1) | Too lean off idle (bank 1)
+P2178 rich الخليط غني على السرعة (بنك 1) | Too rich off idle (bank 1)
+P2179 lean الخليط فقير على السرعة (بنك 2) | Too lean off idle (bank 2)
+P2180 rich الخليط غني على السرعة (بنك 2) | Too rich off idle (bank 2)
+P2181 thermostat أداء نظام التبريد غير طبيعي | Cooling system performance
 P2187 lean الخليط فقير على السلنسيه (بنك 1) | Too lean at idle (bank 1)
 P2188 rich الخليط غني على السلنسيه (بنك 1) | Too rich at idle (bank 1)
 P2189 lean الخليط فقير على السلنسيه (بنك 2) | Too lean at idle (bank 2)
@@ -419,49 +641,220 @@ P2196 o2 حساس الأكسجين 1 ثابت على غني (بنك 1) | Oxygen 
 P2197 o2 حساس الأكسجين 1 ثابت على فقير (بنك 2) | Oxygen sensor 1 stuck lean (bank 2)
 P2198 o2 حساس الأكسجين 1 ثابت على غني (بنك 2) | Oxygen sensor 1 stuck rich (bank 2)
 P2200 scr دائرة حساس NOx | NOx sensor circuit
+P2201 scr أداء حساس NOx غير طبيعي | NOx sensor performance
+P2202 scr إشارة حساس NOx منخفضة | NOx sensor signal low
+P2203 scr إشارة حساس NOx مرتفعة | NOx sensor signal high
+P2227 map أداء حساس ضغط الجو غير طبيعي | Barometric pressure sensor performance
+P2228 map إشارة حساس ضغط الجو منخفضة | Barometric pressure sensor signal low
+P2229 map إشارة حساس ضغط الجو مرتفعة | Barometric pressure sensor signal high
+P2237 o2 قطع في دائرة تيار حساس الأكسجين 1 (بنك 1) | Oxygen sensor 1 pumping current circuit open (bank 1)
+P2240 o2 قطع في دائرة تيار حساس الأكسجين 1 (بنك 2) | Oxygen sensor 1 pumping current circuit open (bank 2)
+P2261 turbo بلف تجاوز التيربو عالق | Turbo bypass valve mechanical
+P2262 turbo ما فيه ضغط من التيربو | No turbo boost detected
 P2263 turbo أداء ضغط التيربو غير طبيعي | Turbo boost performance
 P2270 o2 حساس الأكسجين 2 ثابت على فقير (بنك 1) | Oxygen sensor 2 stuck lean (bank 1)
 P2271 o2 حساس الأكسجين 2 ثابت على غني (بنك 1) | Oxygen sensor 2 stuck rich (bank 1)
+P2272 o2 حساس الأكسجين 2 ثابت على فقير (بنك 2) | Oxygen sensor 2 stuck lean (bank 2)
+P2273 o2 حساس الأكسجين 2 ثابت على غني (بنك 2) | Oxygen sensor 2 stuck rich (bank 2)
 P2279 lean تهريب هواء في الثلاجة | Intake air leak
+P2293 fuelpressure أداء منظم ضغط البترول 2 غير طبيعي | Fuel pressure regulator 2 performance
+P2401 evap إشارة مضخة فحص الأبخرة منخفضة | Leak detection pump signal low
+P2402 evap إشارة مضخة فحص الأبخرة مرتفعة | Leak detection pump signal high
 P2452 dpf دائرة حساس ضغط فلتر الديزل | Diesel filter pressure sensor circuit
 P2453 dpf قراءة حساس ضغط فلتر الديزل غير منطقية | Diesel filter pressure sensor out of range
+P2454 dpf إشارة حساس ضغط فلتر الديزل منخفضة | Diesel filter pressure sensor signal low
+P2455 dpf إشارة حساس ضغط فلتر الديزل مرتفعة | Diesel filter pressure sensor signal high
 P2463 dpf تراكم سخام في فلتر الديزل | Soot build-up in the diesel filter
+P2503 charging جهد الشحن منخفض | Charging voltage low
+P2504 charging جهد الشحن مرتفع | Charging voltage high
+P2610 ecu مؤقت كمبيوتر المكينة الداخلي | Engine computer internal off timer
+P2646 vvt نظام رفع البلوف عالق مطفي (بنك 1) | Valve lift system stuck off (bank 1)
+P2647 vvt نظام رفع البلوف عالق شغال (بنك 1) | Valve lift system stuck on (bank 1)
+P2714 solenoid بلف ضغط القير D عالق مطفي | Pressure control valve D stuck off
+P2769 converter إشارة كلتش محول القير منخفضة | Torque converter clutch signal low
+P2770 converter إشارة كلتش محول القير مرتفعة | Torque converter clutch signal high
+P2A00 o2 قراءة حساس الأكسجين 1 غير منطقية (بنك 1) | Oxygen sensor 1 reading out of range (bank 1)
+P2A03 o2 قراءة حساس الأكسجين 1 غير منطقية (بنك 2) | Oxygen sensor 1 reading out of range (bank 2)
 U0001 comm خلل في شبكة CAN السريعة | High-speed CAN network fault
+U0002 comm شبكة CAN السريعة أداؤها غير طبيعي | High-speed CAN network performance
+U0010 comm خلل في شبكة CAN المتوسطة | Medium-speed CAN network fault
+U0019 comm خلل في شبكة CAN البطيئة | Low-speed CAN network fault
+U0028 comm خلل في الشبكة A | Communication bus A fault
 U0073 comm شبكة الكمبيوترات توقفت | Computer network switched off
+U0074 comm الشبكة B توقفت | Communication bus B off
 U0100 comm انقطع الاتصال: المكينة | Lost communication with the engine
 U0101 comm انقطع الاتصال: القير | Lost communication with the transmission
 U0102 comm انقطع الاتصال: الدبل | Lost communication with the transfer case
 U0103 comm انقطع الاتصال: عصا القير | Lost communication with the gear shifter
 U0104 comm انقطع الاتصال: مثبت السرعة | Lost communication with cruise control
+U0105 comm انقطع الاتصال: البخاخات | Lost communication with the injector computer
+U0106 comm انقطع الاتصال: شمعات التسخين | Lost communication with the glow plug computer
 U0107 comm انقطع الاتصال: بوابة الهواء | Lost communication with the throttle
+U0109 comm انقطع الاتصال: طرمبة البترول | Lost communication with the fuel pump computer
 U0110 comm انقطع الاتصال: المحرك الكهربائي | Lost communication with the electric drive motor
 U0111 comm انقطع الاتصال: بطارية الهايبرد | Lost communication with the hybrid battery
+U0112 comm انقطع الاتصال: بطارية الهايبرد B | Lost communication with battery energy control B
+U0114 comm انقطع الاتصال: دفع العجلات 4WD | Lost communication with the four-wheel-drive clutch
 U0121 comm انقطع الاتصال: ABS | Lost communication with the ABS
 U0122 comm انقطع الاتصال: نظام الثبات | Lost communication with stability control
+U0123 comm انقطع الاتصال: حساس الانحراف | Lost communication with the yaw sensor
+U0124 comm انقطع الاتصال: حساس التسارع الجانبي | Lost communication with the lateral acceleration sensor
 U0126 comm انقطع الاتصال: حساس زاوية الدركسون | Lost communication with the steering angle sensor
 U0127 comm انقطع الاتصال: ضغط الإطارات | Lost communication with tyre pressure monitoring
 U0128 comm انقطع الاتصال: فرامل الوقوف | Lost communication with the parking brake
 U0129 comm انقطع الاتصال: نظام الفرامل | Lost communication with the brake system
+U0130 comm انقطع الاتصال: تحكم الدركسون | Lost communication with steering effort control
 U0131 comm انقطع الاتصال: الدركسون الكهربائي | Lost communication with power steering
+U0132 comm انقطع الاتصال: التعليق | Lost communication with ride level control
 U0140 comm انقطع الاتصال: الهيكل | Lost communication with the body computer
+U0141 comm انقطع الاتصال: الهيكل A | Lost communication with body computer A
+U0142 comm انقطع الاتصال: الهيكل B | Lost communication with body computer B
 U0146 comm انقطع الاتصال: البوابة المركزية | Lost communication with the central gateway
 U0151 comm انقطع الاتصال: الإيرباق | Lost communication with the airbag computer
+U0154 comm انقطع الاتصال: تحديد راكب المقعد | Lost communication with the occupant sensor
 U0155 comm انقطع الاتصال: الطبلون | Lost communication with the instrument cluster
+U0156 comm انقطع الاتصال: مركز المعلومات | Lost communication with the information centre
 U0159 comm انقطع الاتصال: حساسات الوقوف | Lost communication with parking assist
 U0164 comm انقطع الاتصال: المكيف | Lost communication with air conditioning
 U0167 comm انقطع الاتصال: نظام حماية المفتاح | Lost communication with the immobiliser
+U0168 comm انقطع الاتصال: أمان السيارة | Lost communication with the vehicle security computer
 U0184 comm انقطع الاتصال: المسجل | Lost communication with the radio
 U0198 comm انقطع الاتصال: نظام الاتصال | Lost communication with telematics
+U0199 comm انقطع الاتصال: باب السايق | Lost communication with the driver door computer
+U0200 comm انقطع الاتصال: باب الراكب | Lost communication with the passenger door computer
+U0212 comm انقطع الاتصال: عمود الدركسون | Lost communication with steering column controls
+U0214 comm انقطع الاتصال: التشغيل عن بعد | Lost communication with remote functions
 U0235 comm انقطع الاتصال: رادار مثبت السرعة | Lost communication with the cruise control radar
 U0293 comm انقطع الاتصال: نظام الهايبرد | Lost communication with the hybrid system
 U0401 data معلومات غير صحيحة من: المكينة | Invalid data from the engine computer
 U0402 data معلومات غير صحيحة من: القير | Invalid data from the transmission
+U0403 data معلومات غير صحيحة من: الدبل | Invalid data from the transfer case
+U0404 data معلومات غير صحيحة من: عصا القير | Invalid data from the gear shifter
+U0405 data معلومات غير صحيحة من: مثبت السرعة | Invalid data from cruise control
 U0415 data معلومات غير صحيحة من: ABS | Invalid data from the ABS
+U0416 data معلومات غير صحيحة من: نظام الثبات | Invalid data from stability control
+U0418 data معلومات غير صحيحة من: نظام الفرامل | Invalid data from the brake system
 U0420 data معلومات غير صحيحة من: الدركسون الكهربائي | Invalid data from power steering
 U0422 data معلومات غير صحيحة من: الهيكل | Invalid data from the body computer
 U0423 data معلومات غير صحيحة من: الطبلون | Invalid data from the instrument cluster
+U0424 data معلومات غير صحيحة من: المكيف | Invalid data from air conditioning
+U0426 data معلومات غير صحيحة من: نظام حماية المفتاح | Invalid data from the immobiliser
 U0428 data معلومات غير صحيحة من: حساس زاوية الدركسون | Invalid data from the steering angle sensor
 U0452 data معلومات غير صحيحة من: الإيرباق | Invalid data from the airbag computer
+bmw/00:A6CF sensor حساس جودة الهواء | Air quality sensor (AUC)
+bmw/00:A6E8 body القفل المركزي تكرر تشغيله زيادة | Central locking repeat lockout
+bmw/01:930949 airbag إيرباق ركبة السائق، قصر | Driver knee airbag, short circuit
+bmw/01:93094F airbag إيرباق ركبة الراكب، قصر | Passenger knee airbag, short circuit
+bmw/12:130108 vvt توقيت كامة الدخول VANOS ما وصل للمطلوب | Intake VANOS position not reached
+bmw/12:245700 dpf فلتر الديزل مسدود | Diesel particulate filter blocked
+bmw/12:2A82 vvt توقيت كامة الدخول VANOS عالق | Intake VANOS stiff or jammed
+bmw/12:2A87 vvt توقيت كامة العادم VANOS عالق | Exhaust VANOS stiff or jammed
+bmw/12:30FF turbo ضغط التيربو أقل من المطلوب | Turbo boost too low
+bmw/12:4507 egr تحكم EGR خارج المطلوب | EGR control deviation
+bmw/12:4530 turbo تحكم ضغط التيربو خارج المطلوب | Boost pressure control deviation
+bmw/12:480A dpf فلتر الديزل مسدود | Diesel particulate filter blocked
+bmw/12:481A dpf ضغط العادم فوق الحد بسبب فلتر الديزل | Exhaust pressure above the limit, diesel filter
+bmw/12:4A54 glow شمعة تسخين السلندر 2 | Cylinder 2 glow plug
+bmw/29:480766 abs موتور فرامل الوقوف، قصر | Parking brake motor, short circuit
+bmw/29:480767 abs موتور فرامل الوقوف، قصر | Parking brake motor, short circuit
+bmw/29:5DE0 pads حساس فحمات الفرامل الأمامية | Front brake pad wear sensor
+bmw/29:5DE1 pads حساس فحمات الفرامل الخلفية | Rear brake pad wear sensor
+bmw/40:8041B6 light ضبط ارتفاع الأنوار | Headlight levelling
+bmw/40:A0A9 ecu عطل داخل كمبيوتر CAS | CAS computer internal fault
+bmw/40:A0B2 battery كهرباء كمبيوتر CAS | CAS computer power supply
+bmw/40:D904 comm خلل في شبكة K-CAN | K-CAN network fault
+bmw/5D:800ABE camera مجال رؤية الكاميرا فيه عطل دائم | Camera view permanently faulty
+bmw/5D:800ABF camera رؤية الكاميرا محجوبة مؤقتاً | Camera view temporarily blocked
+bmw/5D:800AC8 camera معايرة الكاميرا فشلت | Camera calibration error
+bmw/60:A559 battery كهرباء الطبلون مفصولة | Instrument cluster supply switched off
+bmw/72:9CAB relay كهرباء السويتش (15) مفقودة | Ignition supply (terminal 15) missing
+bmw/72:9CAC brakeswitch سويتش لمبات الفرامل | Brake light switch
+bmw/72:9CC5 body سخان مراية السائق | Driver mirror heating
+bmw/72:9CC6 body سخان مراية الراكب | Passenger mirror heating
+bmw/72:A8AE light الكشاف الأمامي اليسار | Left fog light
+bmw/72:E594 comm إشارة زاوية الدركسون مفقودة | Steering angle message missing
+nissan:B2098 relay ريليه السويتش عالق شغال | Ignition relay stuck on
+nissan:B2099 relay ريليه السويتش عالق مطفي | Ignition relay stuck off
+nissan:B2190 immob هوائي نظام حماية المفتاح | Immobiliser antenna amplifier
+nissan:B2191 immob المفتاح غير مسجل في السيارة | Key not registered to the car
+nissan:B2192 immob كمبيوتر الهيكل والمكينة ما يتعرفون على بعض | Body and engine computers do not recognise each other
+nissan:B2193 immob اتصال نظام الحماية بين الهيكل والمكينة | Immobiliser link between body and engine computers
+nissan:B2195 immob محاولة تشغيل بمفتاح غير مسموح | Anti-scanning: unauthorised key attempt
+nissan:B2198 immob هوائي نظام حماية المفتاح | Immobiliser antenna amplifier
+nissan:B2555 brakeswitch دائرة سويتش لمبات الفرامل | Stop lamp switch circuit
+nissan:B2556 switch زر التشغيل عالق | Push-button ignition switch stuck
+nissan:B2557 data إشارة سرعة السيارة لكمبيوتر الهيكل | Vehicle speed signal to the body computer
+nissan:B2560 starter ريليه تحكم السلف | Starter control relay
+nissan:B2602 gearrange إشارة موضع القير لكمبيوتر الهيكل | Gear position signal to the body computer
+nissan:B2608 starter ريليه السلف | Starter relay
+nissan:C1101 wheel حساس سرعة العجلة الخلفية اليمين | Rear right wheel speed sensor
+nissan:C1102 wheel حساس سرعة العجلة الخلفية اليسار | Rear left wheel speed sensor
+nissan:C1103 wheel حساس سرعة العجلة الأمامية اليمين | Front right wheel speed sensor
+nissan:C1104 wheel حساس سرعة العجلة الأمامية اليسار | Front left wheel speed sensor
+nissan:C1105 wheel إشارة حساس سرعة عجلة | Wheel speed sensor signal
+nissan:C1106 wheel إشارة حساس سرعة عجلة | Wheel speed sensor signal
+nissan:C1107 wheel إشارة حساس سرعة عجلة | Wheel speed sensor signal
+nissan:C1108 wheel إشارة حساس سرعة عجلة | Wheel speed sensor signal
+nissan:C1109 battery كهرباء أو أرضي نظام ABS | ABS power supply or ground
+nissan:C1110 abs وحدة تحكم ABS | ABS control unit
+nissan:C1111 abs موتور مضخة ABS | ABS pump motor
+nissan:C1115 wheel إشارة حساس عجلة غير طبيعية | Abnormal wheel speed sensor signal
+nissan:C1120 abs بلف دخول ABS | ABS inlet valve
+nissan:C1121 abs بلف خروج ABS | ABS outlet valve
+nissan:C1122 abs بلف دخول ABS | ABS inlet valve
+nissan:C1123 abs بلف خروج ABS | ABS outlet valve
+nissan:C1124 abs بلف دخول ABS | ABS inlet valve
+nissan:C1125 abs بلف خروج ABS | ABS outlet valve
+nissan:C1126 abs بلف دخول ABS | ABS inlet valve
+nissan:C1127 abs بلف خروج ABS | ABS outlet valve
+nissan:C1130 data إشارة المكينة لنظام ABS | Engine signal to the ABS
+nissan:C1140 abs ريليه مضخة ABS | ABS actuator relay
+nissan:C1143 steerangle حساس زاوية الدركسون | Steering angle sensor
+nissan:C1144 steerangle معايرة حساس زاوية الدركسون ناقصة | Steering angle sensor adjustment incomplete
+nissan:C1145 abs حساس الانحراف والتسارع الجانبي | Yaw rate and side acceleration sensor
+nissan:C1146 abs حساس الانحراف والتسارع الجانبي | Yaw rate and side acceleration sensor
+nissan:C1155 abs مستوى زيت الفرامل منخفض أو سويتشه | Brake fluid level low or its switch
+nissan:C1170 abs وحدة تحكم ABS | ABS control unit
+nissan:C1601 battery كهرباء الدركسون الكهربائي | Power steering battery supply
+nissan:C1604 eps حساس عزم الدركسون | Steering torque sensor
+nissan:C1606 eps موتور الدركسون الكهربائي | Power steering motor
+nissan:C1607 eps ذاكرة كمبيوتر الدركسون | Power steering computer memory
+nissan:C1608 eps كمبيوتر الدركسون الكهربائي | Power steering control unit
+nissan:C1609 data إشارة سرعة السيارة للدركسون | Vehicle speed signal to the power steering
+nissan:C1704 tyre ضغط الإطار الأمامي اليسار منخفض | Front left tyre pressure low
+nissan:C1705 tyre ضغط أحد الإطارات منخفض | Low tyre pressure
+nissan:C1706 tyre ضغط أحد الإطارات منخفض | Low tyre pressure
+nissan:C1707 tyre ضغط أحد الإطارات منخفض | Low tyre pressure
+nissan:C1708 tyresensor ما فيه إشارة من حساس الإطار الأمامي اليسار | No signal from the front left tyre sensor
+nissan:C1709 tyresensor ما فيه إشارة من حساس أحد الإطارات | No signal from a tyre sensor
+nissan:C1710 tyresensor ما فيه إشارة من حساس أحد الإطارات | No signal from a tyre sensor
+nissan:C1711 tyresensor ما فيه إشارة من حساس أحد الإطارات | No signal from a tyre sensor
+nissan:C1716 tyresensor قراءة حساس ضغط إطار غلط | Tyre pressure sensor reading fault
+nissan:C1729 data إشارة سرعة السيارة لنظام الإطارات | Vehicle speed signal to the tyre system
+nissan:C1A00 assist كمبيوتر مساعدة السائق | Driver assistance control unit
+nissan:C1A01 battery كهرباء نظام مساعدة السائق | Driver assistance power supply
+nissan:C1A03 data إشارة سرعة السيارة لمساعدة السائق | Vehicle speed signal to driver assistance
+nissan:C1A12 assist حساس المسافة الأمامي يحتاج ضبط | Front distance sensor out of alignment
+nissan:C1B00 assist كاميرا مساعدة السائق | Driver assistance camera
+nissan:C1B01 assist معايرة الكاميرا ناقصة | Camera calibration incomplete
+nissan:P1217 overheat ارتفاع حرارة المكينة | Engine overheating
+nissan:P1225 throttle ما تم تعلم وضع بوابة الهواء المغلقة | Closed throttle position not learned
+nissan:P1564 switch أزرار مثبت السرعة | Cruise control switch
+nissan:P1572 brakeswitch سويتش الفرامل لمثبت السرعة | Cruise control brake switch
+nissan:P1610 immob المكينة مقفلة بنظام الحماية | Engine locked by the immobiliser
+nissan:P1611 immob كمبيوتر المكينة ونظام الحماية ما يتعرفون على بعض | Engine computer and immobiliser do not recognise each other
+nissan:P1612 immob اتصال كمبيوتر المكينة مع نظام الحماية | Link between engine computer and immobiliser
+nissan:P1701 relay كهرباء كمبيوتر القير | Gearbox computer power supply
+nissan:P1715 gearspeed حساس سرعة دخول القير | Gearbox input speed sensor
+nissan:P1740 solenoid بلف كلتش محول القير | Lock-up select valve
+nissan:P1777 solenoid دائرة موتور الخطوات في القير CVT | CVT step motor circuit
+nissan:P1778 solenoid أداء موتور الخطوات في القير CVT | CVT step motor function
+nissan:P17F0 gearbox رجة القير CVT، يحتاج فحص القير | CVT judder, transmission needs inspection
+nissan:P17F1 gearbox رجة القير CVT، يحتاج فحص البلوف | CVT judder, control valve needs inspection
+nissan:U1000 comm انقطاع في شبكة الكمبيوترات CAN | CAN communication interrupted
+nissan:U1001 comm انقطاع في شبكة الكمبيوترات CAN | CAN communication interrupted
+nissan:U1002 comm انقطاع في الاتصال بين الكمبيوترات | System communication interrupted
+nissan:U1010 ecu عطل داخل كمبيوتر في دائرة CAN | Control unit internal CAN fault
 toyota:B2799 immob نظام حماية المفتاح | Immobiliser fault
 toyota:C0200 wheel حساس سرعة العجلة الأمامية اليمين | Front right wheel speed sensor
 toyota:C0205 wheel حساس سرعة العجلة الأمامية اليسار | Front left wheel speed sensor

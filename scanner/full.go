@@ -99,7 +99,7 @@ func probe(c rawCAN, tx uint32, ext, rxExt int, msg []byte, wait time.Duration, 
 		return nil, err
 	}
 	var out []uint32
-	for end := time.Now().Add(wait); time.Now().Before(end); {
+	for end, first := time.Now().Add(wait), true; first || time.Now().Before(end); first = false {
 		fs, err := c.Recv(5 * time.Millisecond)
 		if err != nil {
 			return nil, err
@@ -123,7 +123,7 @@ func probe(c rawCAN, tx uint32, ext, rxExt int, msg []byte, wait time.Duration, 
 // "are you there", and never transmits on an address another computer is using.
 func discover(c rawCAN, wide bool, brand string, progress func(int)) ([]Addr, bool, error) {
 	busy := map[uint32]bool{}
-	for end := time.Now().Add(listenTime); time.Now().Before(end); {
+	for end, first := time.Now().Add(listenTime), true; first || time.Now().Before(end); first = false {
 		fs, err := c.Recv(10 * time.Millisecond)
 		if err != nil {
 			return nil, false, err
@@ -204,7 +204,7 @@ func questions(wide bool, brand string, quiet bool) (qs []question) {
 		}
 	case "bmw": // every computer shares 0x6F1; the extra byte is its address
 		add(0x7E0, 0x7E7)
-		for e := 1; e < 256; e++ {
+		for e := 0; e < 256; e++ {
 			if e != 0xF1 && e != 0xDF && e != 0xEF {
 				qs = append(qs, question{0x6F1, e, 0xF1})
 			}
@@ -221,8 +221,24 @@ func questions(wide bool, brand string, quiet bool) (qs []question) {
 	return qs
 }
 
+// from describes where a code was read.
+func from(brand string, a Addr, k kind) source {
+	s := source{brand: brand, guide: moduleGuide[k.EN], critical: k.critical, name: k.Text}
+	if family(brand) == "bmw" && a.Tx == 0x6F1 {
+		s.place = fmt.Sprintf("%02X", a.Ext)
+	}
+	return s
+}
+
 func moduleCode(a, b byte, ftb int, status int, src source) Code {
 	base := decodeDTC(a, b)
+	if src.place != "" { // BMW numbers its codes in plain hex, all bytes included
+		base = fmt.Sprintf("%02X%02X", a, b)
+		if ftb >= 0 {
+			base += fmt.Sprintf("%02X", ftb)
+		}
+		ftb = -1
+	}
 	state := "stored"
 	if status >= 0 {
 		switch {
@@ -290,8 +306,20 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 		qs = append(append([][]byte{}, qs...), []byte{3})
 	}
 	var list []byte
+	extended := false
 	missing := map[byte]bool{} // services this computer does not have
-	for _, q := range qs {
+	locked := false            // it lists its faults only in the extended session
+	for i := 0; i < len(qs) || locked; i++ {
+		if i == len(qs) {
+			// This only unlocks more questions. A full scan has already stopped if the engine is running.
+			if d, err := b.Ask(a, []byte{0x10, 3}); err != nil {
+				return m, err
+			} else if trace("%s > 10 03 < % X", m.ID, d); len(d) == 0 || d[0] != 0x50 {
+				break
+			}
+			i, qs, locked, extended = 0, qs[:2], false, true
+		}
+		q := qs[i]
 		if missing[q[0]] {
 			continue
 		}
@@ -300,33 +328,44 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 			return m, err
 		}
 		trace("%s > % X < % X", m.ID, q, d)
+		if len(d) >= 3 && d[0] == 0x7F && q[0] == 0x19 && (d[2] == 0x7E || d[2] == 0x7F) && !extended {
+			locked = true
+		}
 		if d == nil || len(d) >= 3 && d[0] == 0x7F && d[2] == 0x11 {
 			missing[q[0]] = true
 		}
-		if codes, ok := parseModule(d, source{brand, moduleGuide[name.EN], critical}); ok {
+		if codes, ok := parseModule(d, from(brand, a, kind{name, critical})); ok {
 			m.Codes, m.Read, m.how, list = codes, true, d[0], d
 			break
+		}
+	}
+	if extended { // back to normal
+		if _, err := b.Ask(a, []byte{0x10, 1}); err != nil {
+			return m, err
 		}
 	}
 	if known {
 		return m, nil
 	}
 	var err error
-	if m.Reports, err = ownName(b, m); err != nil {
+	if m.Reports, err = ownName(b, m, brand); err != nil {
 		return m, err
 	}
 	if k, ok := partName(brand, m.Reports); ok {
 		m.Name, m.Unknown = k.Text, false
 		if m.Read { // the name decides how serious the faults are and how they are explained
-			m.Codes, _ = parseModule(list, source{brand, moduleGuide[k.EN], k.critical})
+			m.Codes, _ = parseModule(list, from(brand, a, k))
 		}
 	}
 	return m, nil
 }
 
 // ownName asks a computer what it is called: system name, then part, hardware and software numbers.
-func ownName(b Bus, m Module) (string, error) {
+func ownName(b Bus, m Module, brand string) (string, error) {
 	qs := [][]byte{{0x22, 0xF1, 0x97}, {0x22, 0xF1, 0x87}, {0x22, 0xF1, 0x91}, {0x22, 0xF1, 0x88}}
+	if strings.HasPrefix(brand, "Mercedes") { // its part number sits here on many cars
+		qs = append(qs, []byte{0x22, 0xF1, 0x11})
+	}
 	if m.how == 0x58 {
 		qs = [][]byte{{0x1A, 0x97}, {0x1A, 0x87}}
 	}

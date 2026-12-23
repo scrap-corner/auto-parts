@@ -23,6 +23,8 @@
 ## شرح الأعطال
 كل كود له شرح داخل البرنامج: المعنى والأسباب المحتملة ومن وين تبدأ الفحص. يشتغل بدون إنترنت. الشروحات في `guides.txt` و`codes.txt`.
 الكود الخاص بالشركة ياخذ شرح عام للنظام، ومعناه الدقيق في دليل الشركة.
+أكواد نيسان وBMW الخاصة: جزء منها مشروح بالاسم. مصدرها نتائج بحث عن نشرات الشركات وأدلة الصيانة والمنتديات، ولم تُراجع في الأدلة الأصلية.
+أكواد BMW تظهر بأرقامها الأصلية مثل `2A82` و`480A`.
 
 ## البناء
     go test ./...
@@ -44,5 +46,8 @@ worked with an RLink on a real Toyota, and the full scan ran on a real car. Clea
 
 Every code has a built-in explanation: meaning, likely causes and what to check first. It works offline. The texts are
 in `guides.txt` and `codes.txt`. Manufacturer-specific codes get a general explanation of the system.
+Some Nissan and BMW codes are named exactly; those come from search results for bulletins, service manuals and forums and were
+not checked against the original manuals. BMW codes are shown in BMW's own hex form. No Mercedes address list was found, so
+most Mercedes computers show only their address and part number. `cars_test.go` scans virtual Nissan, BMW and Mercedes cars.
 
 Module addresses come from the opendbc project (MIT licence) and from lists published by car owners.

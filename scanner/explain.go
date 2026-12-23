@@ -106,12 +106,16 @@ type source struct {
 	brand    string
 	guide    string // entry in guides.txt for this computer, if there is one
 	critical bool
+	name     Text   // the computer, if known
+	place    string // its own address on brands that number codes per computer (BMW)
 }
 
 // moduleGuide links a computer's name to its entry in guides.txt.
 var moduleGuide = map[string]string{
 	kTrans.EN: "gearbox", kHybrid.EN: "hybrid", kBattery.EN: "hybridbattery", kMotor.EN: "hybrid", kABS.EN: "abs",
 	kPark.EN: "abs", kBooster.EN: "abs", kSRS.EN: "airbag", kEPS.EN: "eps", kAngle.EN: "steerangle", kKey.EN: "immob",
+	kImmo.EN: "immob", kCamera.EN: "camera", kRadar.EN: "assist", kAssist.EN: "assist", kBlind.EN: "assist", kTyres.EN: "tyresensor",
+	"Stability management (ICM)": "abs", "Active anti-roll bars (ARS)": "chassis",
 }
 
 // system names the area a code belongs to, from the code's own numbering.
@@ -159,12 +163,21 @@ func makerSpecific(c string) bool {
 // describe builds the full entry for a code. ftb is the failure type byte, or below 1 if none.
 func describe(src source, code, state string, ftb int) Code {
 	c := Code{Code: code, State: state, Severity: "yellow"}
-	t, ok := titles[family(src.brand)+":"+code]
+	t, ok := titles[family(src.brand)+"/"+src.place+":"+code]
+	if !ok {
+		t, ok = titles[family(src.brand)+":"+code]
+	}
 	if !ok {
 		t, ok = titles[code]
 	}
 	e := Explain{Exact: ok}
-	if !ok {
+	bmw := family(src.brand) == "bmw" && src.place != "" // hex codes say nothing about the system by themselves
+	if !ok && bmw {
+		if t.guide = src.guide; t.guide == "" {
+			t.guide = map[bool]string{true: "engine", false: "body"}[src.place == "12"]
+		}
+		t.Text = Text{"كود خاص بـ BMW في: " + src.name.AR, "BMW code in: " + src.name.EN}
+	} else if !ok {
 		var area Text
 		t.guide, area = system(code)
 		if src.guide != "" && t.guide != "comm" && t.guide != "data" {
