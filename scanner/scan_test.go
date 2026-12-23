@@ -1,19 +1,25 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
+	"fmt"
+	"io"
+	"net/http"
 	"net/http/httptest"
 	"os"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/anthropics/anthropic-sdk-go/v2/option"
 )
 
 func init() {
 	probeWait, verifyWait, listenTime = 8*time.Millisecond, 20*time.Millisecond, 100*time.Millisecond
 }
 
-func ok(*Report) error { return nil }
+func ok(*FullReport) error { return nil }
 
 func has(b []byte, v byte) bool { return strings.IndexByte(string(b), v) >= 0 }
 
@@ -45,20 +51,20 @@ func TestClear(t *testing.T) {
 	s := newSim()
 	seen, _ := scan(s)
 	saved := false
-	before, after, err := clearCodes(s, seen, func(*Report) error { saved = !has(s.sent, 4); return nil }, 0)
-	if err != nil || !saved || len(before.Codes) != 4 {
+	before, after, err := clearAll(s, &FullReport{Engine: seen}, func(*FullReport) error { saved = !has(s.sent, 4); return nil }, 0)
+	if err != nil || !saved || len(before.Engine.Codes) != 4 {
 		t.Fatal(before, saved, err)
 	}
-	if len(after.Codes) != 1 || after.Codes[0].State != "permanent" || after.MIL || after.Incomplete == 0 {
+	if e := after.Engine; len(e.Codes) != 1 || e.Codes[0].State != "permanent" || e.MIL || e.Incomplete == 0 {
 		t.Fatalf("%+v", after)
 	}
 }
 
 func TestClearRefused(t *testing.T) {
-	bad := func(*Report) error { return errors.New("disk") }
+	bad := func(*FullReport) error { return errors.New("disk") }
 	for name, c := range map[string]struct {
 		change func(*simCar)
-		save   func(*Report) error
+		save   func(*FullReport) error
 		sent   bool
 	}{
 		"engine running": {func(s *simCar) { s.rpm = 800 }, ok, false},
@@ -69,7 +75,7 @@ func TestClearRefused(t *testing.T) {
 		s := newSim()
 		seen, _ := scan(s)
 		c.change(s)
-		_, after, err := clearCodes(s, seen, c.save, 0)
+		_, after, err := clearAll(s, &FullReport{Engine: seen}, c.save, 0)
 		if err == nil || after != nil || has(s.sent, 4) != c.sent || len(s.stored) != 2 {
 			t.Error(name, err, s.sent)
 		}
@@ -77,7 +83,7 @@ func TestClearRefused(t *testing.T) {
 }
 
 func TestAPI(t *testing.T) {
-	a := &app{token: "t", dir: t.TempDir(), sim: newSim(), open: openCar}
+	a := &app{token: "t", dir: t.TempDir(), conf: t.TempDir(), sim: newSim(), open: openCar}
 	h := a.routes("local")
 	do := func(path, tok, host, body string) *httptest.ResponseRecorder {
 		r := httptest.NewRequest("POST", path, strings.NewReader(body))
@@ -237,5 +243,121 @@ func TestMakers(t *testing.T) {
 		if m := maker(v + "00000000000000"); m.EN == "" || family(m.EN) != want {
 			t.Error(v, m, family(m.EN))
 		}
+	}
+}
+
+func TestClearEveryComputer(t *testing.T) {
+	t.Parallel()
+	s := newSim()
+	seen, err := fullScan(s, func(string, int) {})
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.asked = nil
+	saved := false
+	before, after, err := clearAll(s, seen, func(*FullReport) error {
+		for _, p := range s.asked {
+			if p[0] == 0x14 || p[0] == 4 {
+				t.Error("cleared before saving")
+			}
+		}
+		saved = !has(s.sent, 4)
+		return nil
+	}, 0)
+	if err != nil || !saved || len(before.Modules) != 6 {
+		t.Fatal(err, saved)
+	}
+	for _, m := range after.Modules {
+		want, codes := "", 0
+		switch m.ID {
+		case "7B0", "7E0", "750/40": // the first only clears in the extended session
+			want = clearDone
+		case "7A1":
+			want, codes = clearRefused, 1
+		}
+		if m.Clear != want || len(m.Codes) != codes {
+			t.Errorf("%s: %q %d", m.ID, m.Clear, len(m.Codes))
+		}
+	}
+	if s.session != 1 || after.EngineClear != clearDone {
+		t.Error(s.session, after.EngineClear)
+	}
+	for _, p := range s.asked {
+		if (p[0] == 0x14 || p[0] == 4) && saved == false {
+			t.Error("not saved")
+		}
+	}
+	s.speed = 5
+	n := len(s.asked)
+	if _, _, err := clearAll(s, seen, ok, 0); err != errMoving || len(s.asked) != n {
+		t.Error("cleared while moving", err)
+	}
+}
+
+func TestExplain(t *testing.T) {
+	var sent, auth string
+	status, stop := 200, "end_turn"
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		sent, auth = string(b), r.Header.Get("Authorization")
+		if status != 200 {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(status)
+			w.Write([]byte(`{"type":"error","error":{"type":"x","message":"no"}}`))
+			return
+		}
+		w.Header().Set("Content-Type", "text/event-stream")
+		ans, _ := json.Marshal(`{"summary":"S","faults":[{"code":"P0301","module":"engine","meaning":"M","causes":["a"],"checks":["b"],"urgency":"soon","sure":true}],"names":[]}`)
+		for _, e := range []string{
+			`{"type":"message_start","message":{"id":"m","type":"message","role":"assistant","model":"x","content":[],"usage":{"input_tokens":1,"output_tokens":1}}}`,
+			`{"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}`,
+			`{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":` + string(ans) + `}}`,
+			`{"type":"content_block_stop","index":0}`,
+			`{"type":"message_delta","delta":{"stop_reason":"` + stop + `"},"usage":{"output_tokens":5}}`,
+			`{"type":"message_stop"}`,
+		} {
+			var k struct{ Type string }
+			json.Unmarshal([]byte(e), &k)
+			fmt.Fprintf(w, "event: %s\ndata: %s\n\n", k.Type, e)
+		}
+	}))
+	defer srv.Close()
+	t.Setenv("ANTHROPIC_API_KEY", "")
+	a := &app{conf: t.TempDir(), aiOpts: []option.RequestOption{option.WithBaseURL(srv.URL), option.WithMaxRetries(0)}}
+	if _, err := a.explain(request{}); err == nil {
+		t.Error("explained nothing")
+	}
+	eng, _ := scan(newSim())
+	m := Module{ID: "7B0", Name: Text{"x", "Brakes (ABS)"}, Codes: []Code{moduleCode(0x40, 0x35, 0x13, 9, true)}}
+	a.last = &FullReport{Engine: eng, Modules: []Module{m}}
+	if _, err := a.explain(request{}); err != errNoKey {
+		t.Error(err)
+	}
+	if _, err := a.setKey(request{Key: "short"}); err == nil {
+		t.Error("bad key saved")
+	}
+	if _, err := a.setKey(request{Key: " sk-ant-test-000000000000 "}); err != nil {
+		t.Fatal(err)
+	}
+	out, err := a.explain(request{Lang: "en"})
+	if err != nil || out.(*Explanation).Faults[0].Code != "P0301" {
+		t.Fatal(out, err)
+	}
+	if auth != "Bearer sk-ant-test-000000000000" || strings.Contains(sent, a.last.Engine.VIN) || !strings.Contains(sent, "C0035-13") || !strings.Contains(sent, `"json_schema"`) || !strings.Contains(sent, "simple English") {
+		t.Error("wrong request", auth, a.last.Engine.VIN, sent)
+	}
+	stop = "max_tokens"
+	if _, err := a.explain(request{}); err != errNoAnswer {
+		t.Error("used a cut answer", err)
+	}
+	for code, want := range map[int]error{401: errBadKey, 402: errCredit, 429: errBusyAI, 529: errBusyAI} {
+		status = code
+		if _, err := a.explain(request{}); err != want {
+			t.Error(code, err)
+		}
+	}
+	srv.Close()
+	if _, err := a.explain(request{}); err != errOffline {
+		t.Error(err)
 	}
 }

@@ -89,6 +89,8 @@ type j2534 struct {
 	dev, ch uint32
 	proto   uint32
 	baud    uint32
+	solo    bool // the channel is set up for Ask, without the emissions filters
+	home    bool // the emissions computers use 29-bit addressing
 	wide    bool // 29-bit addressing
 }
 
@@ -167,7 +169,7 @@ func (j *j2534) findCar() error {
 		baud uint32
 		wide bool
 	}{{500000, false}, {500000, true}, {250000, false}, {250000, true}} {
-		j.wide, j.baud = c.wide, c.baud
+		j.home, j.wide, j.baud = c.wide, c.wide, c.baud
 		if last = j.connect(); last == nil {
 			for _, q := range [][]byte{{1, 0}, {0x3E, 0}} { // engine data, then any computer at all
 				rs, err := j.Request(q)
@@ -213,7 +215,7 @@ func (j *j2534) channel(proto uint32) error {
 		trace("connect protocol %d at %d: error %#x", proto, j.baud, r)
 		return j.fail("ما قدرنا نفتح الاتصال بالسيارة", "Could not open the connection to the car", r)
 	}
-	j.proto = proto
+	j.proto, j.solo = proto, false
 	trace("connected protocol %d at %d, 29-bit %v", proto, j.baud, j.wide)
 	return nil
 }
@@ -358,6 +360,9 @@ func (j *j2534) exchange(m *ptMsg, head uint32, svc byte, single bool) ([]Reply,
 	}
 	var out []Reply
 	end := time.Now().Add(time.Second)
+	if svc == 0x14 || svc == 4 { // clearing can take a while
+		end = time.Now().Add(5 * time.Second)
+	}
 	for time.Now().Before(end) {
 		in, n := &ptMsg{Protocol: protoISO15765}, uint32(1)
 		r := j.call("PassThruReadMsgs", uintptr(j.ch), uintptr(unsafe.Pointer(in)), uintptr(unsafe.Pointer(&n)), 50)
@@ -396,6 +401,11 @@ func (j *j2534) exchange(m *ptMsg, head uint32, svc byte, single bool) ([]Reply,
 }
 
 func (j *j2534) Wide() bool { return j.wide }
+
+func (j *j2534) Functional() error {
+	j.wide = j.home
+	return j.connect()
+}
 
 func (j *j2534) CAN() bool { return j.proto == protoCAN || j.proto == protoISO15765 }
 
@@ -457,11 +467,12 @@ func (c rawChannel) Recv(d time.Duration) ([]canFrame, error) {
 
 // Ask sends one request to one computer. A nil answer means it stayed silent.
 func (j *j2534) Ask(a Addr, p []byte) ([]byte, error) {
-	if j.proto != protoISO15765 || j.wide != a.Wide {
+	if !j.solo || j.wide != a.Wide {
 		j.wide = a.Wide
 		if err := j.channel(protoISO15765); err != nil {
 			return nil, err
 		}
+		j.solo = true
 	}
 	fl, tx, rx, mask := j.tx(), id(a.Tx), id(a.Rx), []byte{255, 255, 255, 255}
 	if a.Ext >= 0 {

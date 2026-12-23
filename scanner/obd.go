@@ -277,39 +277,3 @@ func scan(l Link) (*Report, error) {
 	}
 	return rep, nil
 }
-
-// clearCodes erases fault codes. save must succeed with the pre-clear report before anything is erased.
-func clearCodes(l Link, seen *Report, save func(*Report) error, settle time.Duration) (before, after *Report, err error) {
-	if before, err = scan(l); err != nil {
-		return nil, nil, err
-	}
-	if before.VIN != seen.VIN {
-		return nil, nil, errOtherCar
-	}
-	if before.RPM == nil {
-		return nil, nil, errRPMUnknown
-	}
-	if *before.RPM > 0 {
-		return nil, nil, errEngineRunning
-	}
-	if err = save(before); err != nil {
-		return nil, nil, because("ما قدرنا نحفظ التقرير، فما تم المسح", "The report could not be saved, so nothing was cleared", err)
-	}
-	rs, err := l.Request([]byte{4})
-	if err != nil {
-		return before, nil, errClearUnknown
-	}
-	if len(positive(rs, 4)) == 0 {
-		for _, r := range rs {
-			if len(r.Data) >= 2 && r.Data[0] == 0x7F && r.Data[1] == 4 {
-				return before, nil, errRejected
-			}
-		}
-		return before, nil, errClearUnknown
-	}
-	time.Sleep(settle)
-	if after, err = scan(l); err != nil {
-		return before, nil, errClearUnknown
-	}
-	return before, after, nil
-}

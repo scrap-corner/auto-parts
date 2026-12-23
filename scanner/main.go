@@ -18,6 +18,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/anthropics/anthropic-sdk-go/v2/option"
 )
 
 //go:embed ui.html
@@ -32,7 +34,9 @@ type app struct {
 	dir    string
 	open   func() (Link, error)
 	sim    *simCar
-	last   *Report
+	last   *FullReport
+	conf   string                 // where the AI key is kept
+	aiOpts []option.RequestOption // tests point this at a local server
 	settle time.Duration
 
 	stepMu sync.Mutex
@@ -66,9 +70,7 @@ func (a *app) full(q request) (any, error) {
 	if err := a.write("full-scan", q.Demo, rep); err != nil {
 		return nil, because("تم الفحص لكن ما قدرنا نحفظ التقرير", "The scan finished but the report could not be saved", err)
 	}
-	if !rep.Engine.NoEngine {
-		a.last = rep.Engine
-	}
+	a.last = rep
 	return rep, nil
 }
 
@@ -77,10 +79,6 @@ func (a *app) link(demo bool) (Link, error) {
 		return a.sim, nil
 	}
 	return a.open()
-}
-
-func (a *app) save(kind string) func(*Report) error {
-	return func(r *Report) error { return a.write(kind, r.Demo, r) }
 }
 
 func (a *app) write(kind string, demo bool, v any) error {
@@ -99,8 +97,24 @@ func (a *app) write(kind string, demo bool, v any) error {
 }
 
 type request struct {
-	Demo    bool `json:"demo"`
-	Confirm bool `json:"confirm"`
+	Demo    bool   `json:"demo"`
+	Confirm bool   `json:"confirm"`
+	Key     string `json:"key"`
+	Lang    string `json:"lang"`
+}
+
+// car wraps work that talks to the car: one job at a time, with its conversation logged.
+func (a *app) car(path string, do func(request) (any, error)) func(request) (any, error) {
+	return func(q request) (any, error) {
+		a.mu.Lock()
+		defer a.mu.Unlock()
+		traceLog = nil
+		out, err := do(q)
+		if err != nil && len(traceLog) > 0 { // keep the conversation, to find out why
+			a.write("failed", q.Demo, map[string]any{"path": path, "error": err.Error(), "log": traceLog})
+		}
+		return out, err
+	}
 }
 
 func (a *app) api(do func(request) (any, error)) http.HandlerFunc {
@@ -115,14 +129,8 @@ func (a *app) api(do func(request) (any, error)) http.HandlerFunc {
 			http.Error(w, "bad request", http.StatusBadRequest)
 			return
 		}
-		a.mu.Lock()
-		defer a.mu.Unlock()
-		traceLog = nil
 		out, err := do(q)
 		if err != nil {
-			if len(traceLog) > 0 { // keep the conversation with the car, to find out why
-				a.write("failed", q.Demo, map[string]any{"path": r.URL.Path, "error": err.Error(), "log": traceLog})
-			}
 			var t Text
 			if !errors.As(err, &t) {
 				t = Text{err.Error(), err.Error()}
@@ -149,15 +157,15 @@ func (a *app) scan(q request) (any, error) {
 		return nil, err
 	}
 	rep.Demo = q.Demo
-	if err := a.save("scan")(rep); err != nil {
+	if err := a.write("scan", q.Demo, rep); err != nil {
 		return nil, because("تم الفحص لكن ما قدرنا نحفظ التقرير", "The scan finished but the report could not be saved", err)
 	}
-	a.last = rep
+	a.last = &FullReport{Engine: rep, Modules: []Module{}}
 	return rep, nil
 }
 
 func (a *app) clear(q request) (any, error) {
-	if a.last == nil || a.last.Demo != q.Demo {
+	if a.last == nil || a.last.Engine.Demo != q.Demo {
 		return nil, say("افحص السيارة أولاً قبل المسح.", "Scan the car before clearing.")
 	}
 	if !q.Confirm {
@@ -168,13 +176,17 @@ func (a *app) clear(q request) (any, error) {
 		return nil, err
 	}
 	defer l.Close()
-	before, after, err := clearCodes(l, a.last, func(r *Report) error { r.Demo = q.Demo; return a.save("before-clear")(r) }, a.settle)
+	before, after, err := clearAll(l, a.last, func(r *FullReport) error {
+		r.Engine.Demo = q.Demo
+		return a.write("before-clear", q.Demo, r)
+	}, a.settle)
 	if err != nil {
 		return nil, err
 	}
-	after.Demo = q.Demo
+	after.Engine.Demo = q.Demo
+	after.Log = append([]string{}, traceLog...)
 	a.last = after
-	if err := a.save("after-clear")(after); err != nil {
+	if err := a.write("after-clear", q.Demo, after); err != nil {
 		return nil, because("تم المسح، لكن ما قدرنا نحفظ التقرير الأخير", "Codes were cleared, but the last report could not be saved", err)
 	}
 	return map[string]any{"before": before, "after": after}, nil
@@ -182,9 +194,11 @@ func (a *app) clear(q request) (any, error) {
 
 func (a *app) routes(host string) http.Handler {
 	m := http.NewServeMux()
-	m.HandleFunc("/api/scan", a.api(a.scan))
-	m.HandleFunc("/api/full", a.api(a.full))
-	m.HandleFunc("/api/clear", a.api(a.clear))
+	m.HandleFunc("/api/scan", a.api(a.car("/api/scan", a.scan)))
+	m.HandleFunc("/api/full", a.api(a.car("/api/full", a.full)))
+	m.HandleFunc("/api/clear", a.api(a.car("/api/clear", a.clear)))
+	m.HandleFunc("/api/key", a.api(a.setKey))
+	m.HandleFunc("/api/explain", a.api(a.explain))
 	m.HandleFunc("/api/progress", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("X-Token") != a.token {
 			http.Error(w, "forbidden", http.StatusForbidden)
@@ -224,7 +238,11 @@ func main() {
 	if _, err := rand.Read(b); err != nil {
 		panic(err)
 	}
-	a := &app{token: hex.EncodeToString(b), dir: filepath.Join(home, "XProg-Reports"), open: openCar, sim: newSim(), settle: 2 * time.Second}
+	conf, err := os.UserConfigDir()
+	if err != nil {
+		conf = home
+	}
+	a := &app{conf: filepath.Join(conf, "XProgScan"), token: hex.EncodeToString(b), dir: filepath.Join(home, "XProg-Reports"), open: openCar, sim: newSim(), settle: 2 * time.Second}
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil { // port taken: any free one will do
 		ln, err = net.Listen("tcp", "127.0.0.1:0")

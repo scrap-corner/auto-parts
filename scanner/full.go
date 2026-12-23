@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 	"time"
 )
 
@@ -28,7 +29,8 @@ type rawCAN interface {
 type Bus interface {
 	Link
 	CAN() bool
-	Wide() bool // the car answered on 29-bit addresses
+	Wide() bool        // the car answered on 29-bit addresses
+	Functional() error // go back to talking to all emissions computers, as Request needs
 	Raw(wide bool, use func(rawCAN) error) error
 	Ask(a Addr, payload []byte) ([]byte, error)
 }
@@ -38,12 +40,21 @@ type Module struct {
 	Name  Text   `json:"name"`
 	Read  bool   `json:"read"`
 	Codes []Code `json:"codes"`
+
+	Unknown bool   `json:"unknown,omitempty"` // Name is only an address
+	Reports string `json:"reports,omitempty"` // the name the computer gave for itself
+	Clear   string `json:"clear,omitempty"`
+
+	addr Addr
+	how  byte // first byte of the answer that listed the faults
 }
 
 type FullReport struct {
 	Engine  *Report  `json:"engine"`
 	Modules []Module `json:"modules"`
 	Log     []string `json:"log"` // raw answers, for improving the program
+
+	EngineClear string `json:"engineClear,omitempty"`
 }
 
 var (
@@ -296,8 +307,8 @@ func parseModule(d []byte, critical bool) (codes []Code, ok bool) {
 var faultQueries = [][]byte{{0x19, 2, 0x0D}, {0x19, 2, 0xFF}, {0x18, 0, 0xFF, 0}, {0x18, 2, 0xFF, 0}, {0x13, 0x80}}
 
 func readModule(b Bus, a Addr, brand string) (Module, error) {
-	name, critical := moduleName(brand, a)
-	m := Module{ID: fmt.Sprintf("%X", a.Tx), Name: name, Codes: []Code{}}
+	name, critical, known := moduleName(brand, a)
+	m := Module{ID: fmt.Sprintf("%X", a.Tx), Name: name, Unknown: !known, Codes: []Code{}, addr: a}
 	if a.Ext >= 0 {
 		m.ID += fmt.Sprintf("/%02X", a.Ext)
 	}
@@ -319,11 +330,62 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 			missing[q[0]] = true
 		}
 		if codes, ok := parseModule(d, critical); ok {
-			m.Codes, m.Read = codes, true
+			m.Codes, m.Read, m.how = codes, true, d[0]
 			break
 		}
 	}
 	return m, nil
+}
+
+// ownName asks a computer what it is called: system name, then hardware part number.
+func ownName(b Bus, m Module) (string, error) {
+	qs := [][]byte{{0x22, 0xF1, 0x97}, {0x22, 0xF1, 0x87}}
+	if m.how == 0x58 {
+		qs = [][]byte{{0x1A, 0x97}, {0x1A, 0x87}}
+	}
+	for _, q := range qs {
+		d, err := b.Ask(m.addr, q)
+		if err != nil {
+			return "", err
+		}
+		trace("%s > % X < % X", m.ID, q, d)
+		if len(d) == 0 {
+			return "", nil
+		}
+		if d[0] != q[0]+0x40 || len(d) <= len(q) {
+			continue
+		}
+		s := strings.TrimSpace(strings.Map(func(r rune) rune {
+			if r < 32 || r > 126 {
+				return ' '
+			}
+			return r
+		}, string(d[len(q):])))
+		if len(s) >= 3 && len(s) <= 40 {
+			return s, nil
+		}
+	}
+	return "", nil
+}
+
+// scanEngine reads the engine, and still succeeds on cars whose engine computer keeps its
+// standard data to itself, because the other computers can be read anyway.
+func scanEngine(l Link, b Bus) (*Report, error) {
+	eng, err := scan(l)
+	if err == errNoCar && b != nil && b.CAN() {
+		eng = &Report{Time: time.Now().Format("2006-01-02 15:04"), Adapter: l.Name(), Codes: []Code{}, Unread: []string{}, NoEngine: true}
+		if eng.VIN, err = readVIN(l); err == nil {
+			eng.Maker = maker(eng.VIN)
+		}
+	}
+	if err == errNoList && b != nil && b.CAN() {
+		eng.NoEngine = true
+		eng.RPM, err = readRPM(l)
+	}
+	if err != nil {
+		return nil, err
+	}
+	return eng, nil
 }
 
 func fullScan(l Link, progress func(string, int)) (*FullReport, error) {
@@ -332,33 +394,15 @@ func fullScan(l Link, progress func(string, int)) (*FullReport, error) {
 		return nil, errNoFull
 	}
 	progress("engine", 0)
-	eng, err := scan(l)
-	if err == errNoCar && b.CAN() { // the car is there but has no standard engine data
-		eng, err = &Report{Time: time.Now().Format("2006-01-02 15:04"), Adapter: l.Name(), Codes: []Code{}, Unread: []string{}, NoEngine: true}, nil
-		if eng.VIN, err = readVIN(l); err == nil {
-			eng.Maker = maker(eng.VIN)
-		}
-	}
-	if err == errNoList && b.CAN() { // the other computers can still be read
-		eng.NoEngine, err = true, nil
-		if eng.RPM, err = readRPM(l); err != nil {
-			return nil, err
-		}
-	}
+	eng, err := scanEngine(l, b)
 	if err != nil {
 		return nil, err
 	}
 	if eng.RPM != nil && *eng.RPM > 0 {
 		return nil, errEngineRunning
 	}
-	if rs, err := pid(l, 0x0D, 1); err != nil {
+	if err := stopped(l); err != nil {
 		return nil, err
-	} else {
-		for _, r := range rs {
-			if r.Data[0] > 0 {
-				return nil, errMoving
-			}
-		}
 	}
 	rep := &FullReport{Engine: eng, Modules: []Module{}}
 	if !b.CAN() {
@@ -390,6 +434,11 @@ func fullScan(l Link, progress func(string, int)) (*FullReport, error) {
 		m, err := readModule(b, a, brand)
 		if err != nil {
 			return nil, err
+		}
+		if m.Unknown {
+			if m.Reports, err = ownName(b, m); err != nil {
+				return nil, err
+			}
 		}
 		rep.Modules = append(rep.Modules, m)
 	}

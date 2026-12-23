@@ -28,6 +28,20 @@ var (
 	kAssist  = kind{Text{"مساعدة السائق", "Driver assistance"}, false}
 	kBody    = kind{Text{"كمبيوتر الهيكل", "Body computer"}, false}
 	kGate    = kind{Text{"البوابة المركزية", "Central gateway"}, false}
+	kKey     = kind{Text{"المفتاح الذكي", "Smart key"}, false}
+	kRadio   = kind{Text{"الشاشة والمسجل", "Infotainment"}, false}
+	kSeat    = kind{Text{"الكرسي الكهربائي", "Power seat"}, false}
+	kColumn  = kind{Text{"أزرار وعمود الدركسون", "Steering column"}, false}
+	kTyres   = kind{Text{"ضغط الإطارات", "Tyre pressure"}, false}
+	kBlind   = kind{Text{"النقطة العمياء", "Blind spot monitor"}, false}
+	kSigns   = kind{Text{"قراءة لوحات الطريق", "Road sign assist"}, false}
+	kLane    = kind{Text{"تنبيه المسار", "Lane departure alert"}, false}
+	kLights  = kind{Text{"الأنوار العالية التلقائية", "Automatic high beam"}, false}
+	kRoof    = kind{Text{"فتحة السقف", "Sliding roof"}, false}
+	kDoor    = kind{Text{"الباب الخلفي", "Back door"}, false}
+	kPower   = kind{Text{"توزيع الكهرباء", "Power distribution"}, false}
+	kRearCam = kind{Text{"كاميرا الخلف", "Rear camera"}, false}
+	kBooster = kind{Text{"معزز الفرامل", "Brake booster"}, true}
 	kTele    = kind{Text{"نظام الاتصال", "Telematics"}, false}
 )
 
@@ -36,7 +50,7 @@ type place struct {
 	ext int
 }
 
-// Addresses published in the opendbc project (MIT licence).
+// Addresses published by the opendbc project (MIT licence) and by owners who mapped their cars.
 var toyotaModules = map[place]kind{
 	{0x700, -1}: kEngine, {0x701, -1}: kTrans, {0x713, -1}: kBattery, {0x747, -1}: kBattery,
 	{0x716, -1}: kMotor, {0x724, -1}: kMotor, {0x730, -1}: kPark, {0x780, -1}: kSRS, {0x784, -1}: kSRS,
@@ -44,11 +58,15 @@ var toyotaModules = map[place]kind{
 	{0x7C0, -1}: kMeter, {0x7C4, -1}: kAC, {0x7D2, -1}: kHybrid, {0x7E2, -1}: kHybrid,
 	{0x750, 0x0F}: kRadar, {0x750, 0x6D}: kCamera, {0x750, 0x2C}: kPark, {0x750, 0x40}: kBody,
 	{0x750, 0x5F}: kGate, {0x750, 0xC7}: kTele,
+	{0x705, -1}: kMotor, {0x790, -1}: kAssist, {0x7A2, -1}: kRearCam, {0x750, 0x29}: kBooster, {0x750, 0x2A}: kTyres,
+	{0x750, 0x41}: kBlind, {0x750, 0x42}: kBlind, {0x750, 0x79}: kSigns, {0x750, 0x7A}: kLane, {0x750, 0x7C}: kLights,
+	{0x750, 0xAD}: kRoof, {0x750, 0xB8}: kDoor, {0x750, 0xE9}: kPower,
 }
 
 var hyundaiModules = map[place]kind{
 	{0x7D0, -1}: kRadar, {0x7D1, -1}: kABS, {0x7D4, -1}: kEPS, {0x7C4, -1}: kCamera,
 	{0x730, -1}: kAssist, {0x7B1, -1}: kAssist, {0x7B7, -1}: kAssist, {0x7B3, -1}: kAC, {0x7C6, -1}: kMeter,
+	{0x7A0, -1}: kBody, {0x7A3, -1}: kSeat, {0x7A5, -1}: kKey, {0x7D2, -1}: kSRS,
 }
 
 var brandModules = map[string]map[place]kind{
@@ -66,17 +84,25 @@ var brandModules = map[string]map[place]kind{
 	},
 	"ford": {
 		{0x706, -1}: kCamera, {0x730, -1}: kEPS, {0x760, -1}: kABS, {0x764, -1}: kRadar,
+		{0x720, -1}: kMeter, {0x724, -1}: kColumn, {0x726, -1}: kBody, {0x727, -1}: kRadio, {0x737, -1}: kSRS, {0x7D0, -1}: kRadio,
 	},
 	"nissan": {
 		{0x707, -1}: kCamera, {0x740, -1}: kABS, {0x742, -1}: kEPS, {0x743, -1}: kMeter, {0x18DAD0F1, -1}: kGate,
+		{0x744, -1}: kAC, {0x745, -1}: kBody, {0x74D, -1}: kPower,
 	},
 	"subaru": {
 		{0x746, -1}: kEPS, {0x787, -1}: kCamera, {0x7A2, -1}: kEngine, {0x7A3, -1}: kTrans, {0x7B0, -1}: kABS,
 	},
 	"vw": {
 		{0x712, -1}: kEPS, {0x715, -1}: kSRS, {0x74F, -1}: kCamera, {0x757, -1}: kRadar,
+		{0x70E, -1}: kBody, {0x710, -1}: kGate, {0x713, -1}: kABS, {0x714, -1}: kMeter,
 	},
-	"gm": {{0x24B, -1}: kCamera},
+	"gm": {
+		{0x241, -1}: kBody, {0x243, -1}: kABS, {0x244, -1}: kRadio, {0x24B, -1}: kCamera, {0x24C, -1}: kMeter, {0x251, -1}: kAC,
+	},
+	"bmw": {
+		{0x6F1, 0x29}: kABS, {0x6F1, 0x40}: kBody, {0x6F1, 0x60}: kMeter, {0x6F1, 0x63}: kRadio,
+	},
 }
 
 // family groups brands that share diagnostic addresses.
@@ -93,19 +119,19 @@ func family(brand string) string {
 	return ""
 }
 
-func moduleName(brand string, a Addr) (Text, bool) {
+func moduleName(brand string, a Addr) (name Text, critical, known bool) {
 	if k, ok := brandModules[family(brand)][place{a.Tx, a.Ext}]; ok {
-		return k.Text, k.critical
+		return k.Text, k.critical, true
 	}
 	switch a.Tx {
 	case 0x7E0, 0x18DA10F1:
-		return kEngine.Text, false
+		return kEngine.Text, false, true
 	case 0x7E1, 0x18DA18F1:
-		return kTrans.Text, false
+		return kTrans.Text, false, true
 	}
 	id := fmt.Sprintf("%X", a.Tx)
 	if a.Ext >= 0 {
 		id += fmt.Sprintf("/%02X", a.Ext)
 	}
-	return Text{"كمبيوتر " + id, "Computer " + id}, false
+	return Text{"كمبيوتر " + id, "Computer " + id}, false, false
 }

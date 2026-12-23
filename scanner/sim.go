@@ -6,6 +6,9 @@ import "time"
 type simCar struct {
 	vin                        string
 	rpm, speed                 int
+	asked                      [][]byte
+	session                    byte
+	wiped                      map[Addr]bool
 	stored, pending, permanent []uint16
 	reject                     bool
 	cleared                    bool
@@ -95,7 +98,32 @@ func (s *simCar) Raw(_ bool, use func(rawCAN) error) error {
 	return use(&simCAN{sent: map[uint32]int{}})
 }
 
-func (s *simCar) Ask(a Addr, p []byte) ([]byte, error) { return simModules[a].answers[p[0]], nil }
+func (s *simCar) Functional() error { return nil }
+
+func (s *simCar) Ask(a Addr, p []byte) ([]byte, error) {
+	s.asked = append(s.asked, p)
+	empty := map[byte][]byte{0x19: {0x59, 2, 0xFF}, 0x18: {0x58, 0}, 0x13: {0x53, 0}, 3: {0x43, 0}}
+	switch {
+	case p[0] == 0x10:
+		s.session = p[1]
+		return []byte{0x50, p[1]}, nil
+	case p[0] == 0x14 && a.Tx == 0x7A1:
+		return []byte{0x7F, 0x14, 0x22}, nil
+	case p[0] == 0x14 && a.Tx == 0x7B0 && s.session != 3:
+		return []byte{0x7F, 0x14, 0x7F}, nil
+	case p[0] == 0x14 || p[0] == 4:
+		if s.wiped == nil {
+			s.wiped = map[Addr]bool{}
+		}
+		s.wiped[a] = true
+		return []byte{p[0] + 0x40}, nil
+	}
+	d := simModules[a].answers[p[0]]
+	if len(d) > 0 && d[0] != 0x7F && s.wiped[a] {
+		d = empty[p[0]]
+	}
+	return d, nil
+}
 
 type simCAN struct {
 	sent    map[uint32]int
