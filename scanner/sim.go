@@ -1,9 +1,11 @@
 package main
 
+import "time"
+
 // simCar is a pretend car that answers at the same level as a real one.
 type simCar struct {
 	vin                        string
-	rpm                        int
+	rpm, speed                 int
 	stored, pending, permanent []uint16
 	reject                     bool
 	cleared                    bool
@@ -40,6 +42,8 @@ func (s *simCar) Request(p []byte) ([]Reply, error) {
 				d = 0x65
 			}
 			return ans(0x41, 1, a, 7, 0x65, d)
+		case 0x0D:
+			return ans(0x41, 0x0D, byte(s.speed))
 		case 0x0C:
 			return ans(0x41, 0x0C, byte(s.rpm*4>>8), byte(s.rpm*4))
 		case 5:
@@ -66,4 +70,69 @@ func (s *simCar) Request(p []byte) ([]Reply, error) {
 		return ans(0x44)
 	}
 	return ans(0x7F, p[0], 0x12)
+}
+
+type simModule struct {
+	long    bool // understands the newer "are you there"
+	delay   int  // answers this many questions late
+	answers map[byte][]byte
+}
+
+var simModules = map[Addr]simModule{
+	{0x7B0, 0x7B8, -1}:   {true, 0, map[byte][]byte{0x19: {0x59, 2, 0xFF, 0x40, 0x35, 0x13, 0x09, 0xC1, 0x00, 0x87, 0x08, 0x40, 0x36, 0x11, 0x50}}},
+	{0x780, 0x788, -1}:   {true, 1, map[byte][]byte{0x19: {0x59, 2, 0xFF}}},
+	{0x7A1, 0x7A9, -1}:   {false, 0, map[byte][]byte{0x18: {0x7F, 0x18, 0x11}, 0x13: {0x53, 1, 0x55, 0x01}}},
+	{0x7C0, 0x7C8, -1}:   {true, 0, map[byte][]byte{0x19: {0x7F, 0x19, 0x7F}}},
+	{0x7E0, 0x7E8, -1}:   {true, 0, map[byte][]byte{3: {0x43, 1, 3, 1}}},
+	{0x750, 0x758, 0x40}: {false, 0, map[byte][]byte{0x18: {0x58, 1, 0x91, 0x23, 0x60}}},
+}
+
+func (s *simCar) Wide() bool { return false }
+
+func (s *simCar) Raw(use func(rawCAN) error) error { return use(&simCAN{sent: map[uint32]int{}}) }
+
+func (s *simCar) Ask(a Addr, p []byte) ([]byte, error) { return simModules[a].answers[p[0]], nil }
+
+type simCAN struct {
+	sent    map[uint32]int
+	now     []canFrame
+	waiting []canFrame
+	tick    int
+}
+
+func (c *simCAN) Send(id uint32, d []byte) error {
+	c.sent[id]++
+	c.now, c.waiting = append(c.now, c.waiting...), nil
+	for a, m := range simModules {
+		b := d
+		if a.Tx != id {
+			continue
+		}
+		if a.Ext >= 0 {
+			if d[0] != byte(a.Ext) {
+				continue
+			}
+			b = d[1:]
+		}
+		if b[0] == 2 && !m.long || b[1] != 0x3E {
+			continue
+		}
+		f := canFrame{a.Rx, pad(a.Ext, []byte{b[0], 0x7E})}
+		if m.delay > 0 && c.sent[id] == 1 {
+			c.waiting = append(c.waiting, f)
+		} else {
+			c.now = append(c.now, f)
+		}
+	}
+	return nil
+}
+
+func (c *simCAN) Recv(d time.Duration) ([]canFrame, error) {
+	time.Sleep(time.Millisecond)
+	f := c.now
+	c.now = nil
+	if c.tick++; c.tick%5 == 0 { // another computer talking for its own reasons
+		f = append(f, canFrame{0x720, []byte{2, 0x7E, 0, 0, 0, 0, 0, 0}})
+	}
+	return f, nil
 }

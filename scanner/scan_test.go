@@ -6,7 +6,10 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 )
+
+func init() { probeWait, verifyWait = 8*time.Millisecond, 20*time.Millisecond }
 
 func ok(*Report) error { return nil }
 
@@ -116,5 +119,77 @@ func TestEveryCodeInBothLanguages(t *testing.T) {
 	var x Text
 	if !errors.As(errNoCar, &x) || x.AR == "" || x.EN == "" {
 		t.Error("error text")
+	}
+}
+
+func TestParseModule(t *testing.T) {
+	for name, c := range map[string]struct {
+		in   []byte
+		want string
+		ok   bool
+	}{
+		"uds":           {[]byte{0x59, 2, 0xFF, 0x40, 0x35, 0x13, 9}, "C0035-13 active", true},
+		"uds pending":   {[]byte{0x59, 2, 0xFF, 0xC1, 0, 0x87, 4}, "U0100-87 pending", true},
+		"uds not run":   {[]byte{0x59, 2, 0xFF, 0x40, 0x35, 0x13, 0x50}, "", true},
+		"uds clean":     {[]byte{0x59, 2, 0xFF}, "", true},
+		"uds cut":       {[]byte{0x59, 2, 0xFF, 0x40, 0x35}, "", false},
+		"kwp":           {[]byte{0x58, 1, 0x91, 0x23, 0x60}, "B1123 stored", true},
+		"count":         {[]byte{0x53, 1, 0x55, 1}, "C1501 stored", true},
+		"count clean":   {[]byte{0x53, 0}, "", true},
+		"count unknown": {[]byte{0x53, 0x80, 0, 0}, "", false},
+		"refused":       {[]byte{0x7F, 0x19, 0x7F}, "", false},
+		"silent":        {nil, "", false},
+	} {
+		codes, ok := parseModule(c.in, false)
+		got := ""
+		for _, k := range codes {
+			got += k.Code + " " + k.State
+		}
+		if ok != c.ok || got != c.want {
+			t.Errorf("%s: %q %v", name, got, ok)
+		}
+	}
+}
+
+func TestDiscover(t *testing.T) {
+	t.Parallel()
+	c := &simCAN{sent: map[uint32]int{}}
+	got, err := discover(c, false, true, func(int) {})
+	if err != nil || len(got) != len(simModules) {
+		t.Fatal(got, err)
+	}
+	for _, a := range got {
+		if _, ok := simModules[a]; !ok {
+			t.Errorf("wrong pair %+v", a)
+		}
+	}
+	if c.sent[0x720] != 0 || c.sent[0x7DF] != 0 {
+		t.Error("spoke on an address in use")
+	}
+}
+
+func TestFullScan(t *testing.T) {
+	t.Parallel()
+	s := newSim()
+	r, err := fullScan(s, func(string, int) {})
+	if err != nil {
+		t.Fatal(err)
+	}
+	read, n := 0, 0
+	for _, m := range r.Modules {
+		if m.Read {
+			read++
+		}
+		n += len(m.Codes)
+		if m.ID == "7B0" && (m.Name.EN != "Brakes (ABS)" || m.Codes[0].Severity != "red") {
+			t.Errorf("%+v", m)
+		}
+	}
+	if len(r.Modules) != 6 || read != 5 || n != 5 || has(s.sent, 4) {
+		t.Error(len(r.Modules), read, n, r.Log)
+	}
+	s.speed = 5
+	if _, err := fullScan(s, func(string, int) {}); err != errMoving {
+		t.Error(err)
 	}
 }

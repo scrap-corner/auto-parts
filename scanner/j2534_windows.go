@@ -10,9 +10,12 @@ import (
 
 // SAE J2534-1 (04.04) constants. "unsigned long" is 32-bit on Windows in every build.
 const (
+	protoCAN      = 5
 	protoISO15765 = 6
 	flag29bit     = 0x100
 	flagPad       = 0x40
+	flagExt       = 0x80 // one extra address byte
+	filterPass    = 1
 	filterFlow    = 3
 	ioctlVbatt    = 3
 	ioctlClearRx  = 8
@@ -79,6 +82,7 @@ type j2534 struct {
 	dll     *syscall.DLL
 	fn      map[string]*syscall.Proc
 	dev, ch uint32
+	baud    uint32
 	wide    bool // 29-bit addressing
 }
 
@@ -134,7 +138,7 @@ func openDriver(d driver) (*j2534, error) {
 		return nil, because("ما قدرنا نشغّل تعريف "+d.name, "Could not load the driver for "+d.name, err)
 	}
 	j := &j2534{drv: d, dll: dll, fn: map[string]*syscall.Proc{}}
-	for _, n := range []string{"Open", "Close", "Connect", "Disconnect", "ReadMsgs", "WriteMsgs", "StartMsgFilter", "Ioctl", "GetLastError"} {
+	for _, n := range []string{"Open", "Close", "Connect", "Disconnect", "ReadMsgs", "WriteMsgs", "StartMsgFilter", "StopMsgFilter", "Ioctl", "GetLastError"} {
 		p, err := dll.FindProc("PassThru" + n)
 		if err != nil {
 			dll.Release()
@@ -157,8 +161,8 @@ func (j *j2534) findCar() error {
 		baud uint32
 		wide bool
 	}{{500000, false}, {500000, true}, {250000, false}, {250000, true}} {
-		j.wide = c.wide
-		if last = j.connect(c.baud); last == nil {
+		j.wide, j.baud = c.wide, c.baud
+		if last = j.connect(); last == nil {
 			rs, err := j.Request([]byte{1, 0})
 			if err == nil && len(positive(rs, 1, 0)) > 0 {
 				return nil
@@ -181,11 +185,20 @@ func (j *j2534) tx() uint32 {
 	return flagPad
 }
 
-func (j *j2534) connect(baud uint32) error {
-	flags := j.tx() &^ flagPad
-	if r := j.call("PassThruConnect", uintptr(j.dev), protoISO15765, uintptr(flags), uintptr(baud), uintptr(unsafe.Pointer(&j.ch))); r != 0 {
+// channel replaces the current channel with a new one for the given protocol.
+func (j *j2534) channel(proto uint32) error {
+	j.disconnect()
+	if r := j.call("PassThruConnect", uintptr(j.dev), uintptr(proto), uintptr(j.tx()&^flagPad), uintptr(j.baud), uintptr(unsafe.Pointer(&j.ch))); r != 0 {
 		j.ch = 0
 		return j.fail("ما قدرنا نفتح الاتصال بالسيارة", "Could not open the connection to the car", r)
+	}
+	return nil
+}
+
+// connect opens a channel that talks to all emissions computers.
+func (j *j2534) connect() error {
+	if err := j.channel(protoISO15765); err != nil {
+		return err
 	}
 	var pairs [][2]uint32 // answer address, request address
 	if j.wide {
@@ -219,8 +232,13 @@ func (j *j2534) Request(p []byte) ([]Reply, error) {
 	if j.wide {
 		to = 0x18DB33F1
 	}
+	return j.exchange(newMsg(j.tx(), append(id(to), p...)...), 4, p[0], false)
+}
+
+// exchange sends one request and collects the answers. head is the address length in bytes.
+func (j *j2534) exchange(m *ptMsg, head uint32, svc byte, single bool) ([]Reply, error) {
 	j.call("PassThruIoctl", uintptr(j.ch), ioctlClearRx, 0, 0)
-	m, n := newMsg(j.tx(), append(id(to), p...)...), uint32(1)
+	n := uint32(1)
 	if r := j.call("PassThruWriteMsgs", uintptr(j.ch), uintptr(unsafe.Pointer(m)), uintptr(unsafe.Pointer(&n)), 500); r != 0 {
 		return nil, j.fail("انقطع الإرسال للسيارة", "Sending to the car failed", r)
 	}
@@ -237,27 +255,107 @@ func (j *j2534) Request(p []byte) ([]Reply, error) {
 			continue
 		}
 		// Skip our own echo, "first frame" and "sent" notices: they carry no answer.
-		if in.RxStatus&0x0B != 0 || in.Size < 5 || in.Size > 4128 {
+		if in.RxStatus&0x0B != 0 || in.Size <= head || in.Size > 4128 {
 			if in.RxStatus&2 != 0 { // a long answer has started
 				end = time.Now().Add(2 * time.Second)
 			}
 			continue
 		}
-		d := append([]byte(nil), in.Data[4:in.Size]...)
-		if len(d) >= 3 && d[0] == 0x7F && d[1] == p[0] && d[2] == 0x78 { // ECU asks us to wait
+		d := append([]byte(nil), in.Data[head:in.Size]...)
+		if len(d) >= 3 && d[0] == 0x7F && d[1] == svc && d[2] == 0x78 { // ECU asks us to wait
 			end = time.Now().Add(6 * time.Second)
 			continue
 		}
-		if d[0] != p[0]+0x40 && !(d[0] == 0x7F && len(d) > 1 && d[1] == p[0]) {
+		if d[0] != svc+0x40 && !(d[0] == 0x7F && len(d) > 1 && d[1] == svc) {
 			continue
 		}
 		ecu := uint32(in.Data[0])<<24 | uint32(in.Data[1])<<16 | uint32(in.Data[2])<<8 | uint32(in.Data[3])
 		out = append(out, Reply{ecu, d})
+		if single {
+			return out, nil
+		}
 		if e := time.Now().Add(300 * time.Millisecond); len(out) == 1 || e.After(end) {
 			end = e
 		}
 	}
 	return out, nil
+}
+
+func (j *j2534) Wide() bool { return j.wide }
+
+// Raw opens a plain CAN channel that hears only diagnostic addresses, then leaves an
+// empty ISO 15765 channel ready for Ask.
+func (j *j2534) Raw(use func(rawCAN) error) error {
+	if err := j.channel(protoCAN); err != nil {
+		return err
+	}
+	fl := j.tx() &^ flagPad
+	mask, pat := newMsg(fl, 0, 0, 7, 0), newMsg(fl, 0, 0, 7, 0)
+	if j.wide {
+		mask, pat = newMsg(fl, 0x1F, 0xFF, 0xFF, 0), newMsg(fl, 0x18, 0xDA, 0xF1, 0)
+	}
+	mask.Protocol, pat.Protocol = protoCAN, protoCAN
+	var fid uint32
+	if r := j.call("PassThruStartMsgFilter", uintptr(j.ch), filterPass, uintptr(unsafe.Pointer(mask)), uintptr(unsafe.Pointer(pat)), 0, uintptr(unsafe.Pointer(&fid))); r != 0 {
+		return j.fail("ما قدرنا نجهّز الاتصال", "Could not prepare the connection", r)
+	}
+	if err := use(rawChannel{j}); err != nil {
+		return err
+	}
+	return j.channel(protoISO15765)
+}
+
+type rawChannel struct{ j *j2534 }
+
+func (c rawChannel) Send(to uint32, data []byte) error {
+	m, n := newMsg(c.j.tx()&^flagPad, append(id(to), data...)...), uint32(1)
+	m.Protocol = protoCAN
+	if r := c.j.call("PassThruWriteMsgs", uintptr(c.j.ch), uintptr(unsafe.Pointer(m)), uintptr(unsafe.Pointer(&n)), 100); r != 0 {
+		return c.j.fail("انقطع الإرسال للسيارة", "Sending to the car failed", r)
+	}
+	return nil
+}
+
+func (c rawChannel) Recv(d time.Duration) ([]canFrame, error) {
+	in, n := make([]ptMsg, 16), uint32(16)
+	r := c.j.call("PassThruReadMsgs", uintptr(c.j.ch), uintptr(unsafe.Pointer(&in[0])), uintptr(unsafe.Pointer(&n)), uintptr(d.Milliseconds()))
+	if r != 0 && r != errEmpty && r != errTimeout {
+		return nil, c.j.fail("انقطع الاتصال بالسيارة", "The connection to the car was lost", r)
+	}
+	if r == errEmpty || n > 16 {
+		n = 0
+	}
+	if n == 0 {
+		time.Sleep(time.Millisecond)
+	}
+	var out []canFrame
+	for _, m := range in[:n] {
+		if m.RxStatus&0x09 == 0 && m.Size > 4 && m.Size <= 12 {
+			ecu := uint32(m.Data[0])<<24 | uint32(m.Data[1])<<16 | uint32(m.Data[2])<<8 | uint32(m.Data[3])
+			out = append(out, canFrame{ecu, append([]byte(nil), m.Data[4:m.Size]...)})
+		}
+	}
+	return out, nil
+}
+
+// Ask sends one request to one computer. A nil answer means it stayed silent.
+func (j *j2534) Ask(a Addr, p []byte) ([]byte, error) {
+	fl, tx, rx, mask := j.tx(), id(a.Tx), id(a.Rx), []byte{255, 255, 255, 255}
+	if a.Ext >= 0 {
+		fl |= flagExt
+		tx, rx, mask = append(tx, byte(a.Ext)), append(rx, byte(a.Ext)), append(mask, 255)
+	}
+	mm, mp, mf := newMsg(fl, mask...), newMsg(fl, rx...), newMsg(fl, tx...)
+	var fid uint32
+	if r := j.call("PassThruStartMsgFilter", uintptr(j.ch), filterFlow, uintptr(unsafe.Pointer(mm)), uintptr(unsafe.Pointer(mp)), uintptr(unsafe.Pointer(mf)), uintptr(unsafe.Pointer(&fid))); r != 0 {
+		return nil, j.fail("ما قدرنا نجهّز الاتصال", "Could not prepare the connection", r)
+	}
+	defer j.call("PassThruStopMsgFilter", uintptr(j.ch), uintptr(fid))
+	rs, err := j.exchange(newMsg(fl, append(tx, p...)...), uint32(len(tx)), p[0], true)
+	if err != nil || len(rs) == 0 {
+		return nil, err
+	}
+	return rs[0].Data, nil
 }
 
 func (j *j2534) Voltage() (float64, bool) {

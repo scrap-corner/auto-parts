@@ -34,6 +34,39 @@ type app struct {
 	sim    *simCar
 	last   *Report
 	settle time.Duration
+
+	stepMu sync.Mutex
+	step   string // what a full scan is doing now
+	pct    int
+}
+
+func (a *app) progress(step string, pct int) {
+	a.stepMu.Lock()
+	defer a.stepMu.Unlock()
+	a.step, a.pct = step, pct
+}
+
+func (a *app) full(q request) (any, error) {
+	a.last = nil
+	a.progress("engine", 0)
+	if q.Demo {
+		a.sim = newSim()
+	}
+	l, err := a.link(q.Demo)
+	if err != nil {
+		return nil, err
+	}
+	defer l.Close()
+	rep, err := fullScan(l, a.progress)
+	if err != nil {
+		return nil, err
+	}
+	rep.Engine.Demo = q.Demo
+	if err := a.write("full-scan", q.Demo, rep); err != nil {
+		return nil, because("تم الفحص لكن ما قدرنا نحفظ التقرير", "The scan finished but the report could not be saved", err)
+	}
+	a.last = rep.Engine
+	return rep, nil
 }
 
 func (a *app) link(demo bool) (Link, error) {
@@ -44,20 +77,22 @@ func (a *app) link(demo bool) (Link, error) {
 }
 
 func (a *app) save(kind string) func(*Report) error {
-	return func(r *Report) error {
-		if err := os.MkdirAll(a.dir, 0o700); err != nil {
-			return err
-		}
-		name := time.Now().Format("20060102-150405.000") + "-" + kind
-		if r.Demo {
-			name += "-demo"
-		}
-		b, err := json.MarshalIndent(r, "", "  ")
-		if err != nil {
-			return err
-		}
-		return os.WriteFile(filepath.Join(a.dir, name+".json"), b, 0o600)
+	return func(r *Report) error { return a.write(kind, r.Demo, r) }
+}
+
+func (a *app) write(kind string, demo bool, v any) error {
+	if err := os.MkdirAll(a.dir, 0o700); err != nil {
+		return err
 	}
+	name := time.Now().Format("20060102-150405.000") + "-" + kind
+	if demo {
+		name += "-demo"
+	}
+	b, err := json.MarshalIndent(v, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(a.dir, name+".json"), b, 0o600)
 }
 
 type request struct {
@@ -141,7 +176,17 @@ func (a *app) clear(q request) (any, error) {
 func (a *app) routes(host string) http.Handler {
 	m := http.NewServeMux()
 	m.HandleFunc("/api/scan", a.api(a.scan))
+	m.HandleFunc("/api/full", a.api(a.full))
 	m.HandleFunc("/api/clear", a.api(a.clear))
+	m.HandleFunc("/api/progress", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("X-Token") != a.token {
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return
+		}
+		a.stepMu.Lock()
+		defer a.stepMu.Unlock()
+		json.NewEncoder(w).Encode(map[string]any{"step": a.step, "pct": a.pct})
+	})
 	m.HandleFunc("/logo.webp", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "image/webp")
 		w.Write(logo)

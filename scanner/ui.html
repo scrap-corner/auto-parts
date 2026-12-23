@@ -3,7 +3,7 @@
 <body><header><img src="/logo.webp" alt="XProg Performance"><button id="lang"></button></header><main><section>
 <h1 id="title"></h1><p id="sub" class="mut"></p>
 <div id="err" class="err" role="alert" hidden></div>
-<div class="acts"><button class="go" id="scan" data-t="scan"></button><button id="demo" data-t="demo"></button><button id="clear" data-t="clear" hidden></button><button id="print" data-t="print" hidden></button></div>
+<div class="acts"><button id="scan" data-t="scan"></button><button class="go" id="full" data-t="full"></button><button id="demo" data-t="demo"></button><button id="clear" data-t="clear" hidden></button><button id="print" data-t="print" hidden></button></div>
 <div id="out" aria-live="polite"></div></section></main>
 <dialog id="dlg"><h2 style="margin-top:0" data-t="q"></h2><p><b data-t="q1"></b> <span data-t="q2"></span></p><ul><li data-t="l1"></li><li data-t="l2"></li><li data-t="l3"></li></ul><label for="ok"><input type="checkbox" id="ok"><span data-t="agree"></span></label><div class="acts"><button class="go" id="yes" data-t="yes" disabled></button><button id="no" data-t="no"></button></div></dialog>
 <script>
@@ -11,12 +11,12 @@ const $=i=>document.getElementById(i),token='{{TOKEN}}';let demo=false,lang='ar'
 try{if(localStorage.lang==='en')lang='en'}catch{}
 const T={
 other:['English','عربي'],ready:['جاهز للفحص','Ready to scan'],how:['ركّب RLink في منفذ السيارة، ووصله بالكمبيوتر، وشغّل الكهرباء (ON).','Plug RLink into the car, connect it to the computer and turn the ignition ON.'],
-scan:['افحص السيارة','Scan the car'],demo:['جرّب بسيارة وهمية','Try a demo car'],clear:['امسح الأعطال','Clear codes'],print:['اطبع التقرير','Print report'],
+full:['فحص كامل','Full scan'],scan:['فحص المكينة فقط','Engine only'],demo:['جرّب بسيارة وهمية','Try a demo car'],clear:['امسح أعطال المكينة','Clear engine codes'],print:['اطبع التقرير','Print report'],
 q:['مسح الأعطال؟','Clear the codes?'],q1:['المسح ما يصلّح العطل.','Clearing does not fix the fault.'],q2:['إذا السبب موجود، يرجع الكود.','If the cause is still there, the code comes back.'],
 l1:['التقرير الحالي ينحفظ قبل المسح.','The current report is saved first.'],l2:['تنمسح بيانات لحظة العطل، وتبدأ اختبارات السيارة من جديد.','Data recorded at the time of the fault is erased, and the car restarts its self-tests.'],l3:['الأعطال الدائمة ما تنمسح إلا بعد الإصلاح والقيادة.','Permanent codes only go away after repair and driving.'],
 agree:['المكينة مطفية والكهرباء ON، وصاحب السيارة موافق.','The engine is off, the ignition is ON, and the owner agrees.'],yes:['امسح الآن','Clear now'],no:['إلغاء','Cancel'],
 scanning:['جاري الفحص…','Scanning…'],clearing:['جاري المسح ثم إعادة الفحص…','Clearing, then scanning again…'],hold:['لا تفصل القطعة.','Do not unplug the device.'],failed:['ما اكتملت العملية','Not completed'],lost:['تعذر الاتصال بالبرنامج. أغلقه وشغّله من جديد.','The program is not responding. Close it and start it again.'],
-stored:['مسجل','Stored'],pending:['مبدئي، لم يتأكد','Pending, not confirmed'],permanent:['دائم','Permanent'],red:['أصلح الآن','Fix now'],yellow:['انتبه','Attention'],likely:['المحتمل: ','Likely: '],
+engine:['نقرأ كمبيوتر المكينة…','Reading the engine computer…'],search:['ندوّر على كمبيوترات السيارة…','Looking for the car\'s computers…'],read:['نقرأ الأعطال من كل كمبيوتر…','Reading faults from each computer…'],eng:['المكينة والانبعاثات','Engine and emissions'],clean:['ما فيه أعطال','No faults'],noread:['رد علينا، لكن ما قدرنا نقرأ أعطاله','Answered, but its faults could not be read'],sum:[(a,b)=>'لقينا '+b+' كمبيوتر، وقرينا أعطال '+a+' منها.',(a,b)=>'Computers found: '+b+'. Faults read from: '+a+'.'],nomod:['ما رد علينا أي كمبيوتر ثاني. ممكن السيارة فيها بوابة حماية أو تستخدم اتصال غير مدعوم.','No other computer answered. The car may have a security gateway or use an unsupported connection.'],limitf:['الفحص يغطي الكمبيوترات اللي ردت فقط، وما يغني عن فحص الفني.','This scan covers only the computers that answered and does not replace a technician.'],active:['موجود الآن','Active now'],stored:['مسجل','Stored'],pending:['مبدئي، لم يتأكد','Pending, not confirmed'],permanent:['دائم','Permanent'],red:['أصلح الآن','Fix now'],yellow:['انتبه','Attention'],likely:['المحتمل: ','Likely: '],
 found:[n=>'لقينا '+n+' كود',n=>n===1?'1 code found':n+' codes found'],none:['لا توجد أعطال مسجلة','No fault codes stored'],left:[n=>'تم المسح، وباقي '+n+' كود',n=>'Cleared, '+n+(n===1?' code remains':' codes remain')],gone:['تم المسح، وما بقي أي كود','Cleared, no codes remain'],isdemo:['سيارة وهمية، ','Demo car, '],
 vin:['رقم الشاصي','Chassis number (VIN)'],novin:['غير متوفر','Not available'],maker:['الشركة','Make'],mil:['لمبة المكينة','Check engine light'],on:['شغالة','On'],off:['مطفية','Off'],volts:['الكهرباء','Voltage'],v:[' فولت',' V'],temp:['حرارة المكينة','Coolant temperature'],c:[' درجة',' °C'],since:['المسافة منذ آخر مسح','Distance since last clear'],km:[' كم',' km'],
 ba:[(a,b)=>'قبل المسح: '+a+' كود. الآن: '+b+'.',(a,b)=>'Codes before: '+a+'. Now: '+b+'.'],tests:[n=>'اختبارات السيارة اللي ما اكتملت: '+n+'. هذا طبيعي بعد مسح الأعطال أو فصل البطارية. افحص مرة ثانية بعد القيادة.',n=>'Self-tests not finished: '+n+'. This is normal after clearing codes or disconnecting the battery. Scan again after driving.'],
@@ -28,12 +28,12 @@ async function call(path,body){let r;try{r=await fetch(path,{method:'POST',heade
 let view=()=>{$('title').textContent=t('ready');$('sub').textContent=t('how')};
 function draw(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);$('lang').textContent=t('other');view()}
 function set(f){view=f;f()}
-function busy(on,k){for(const b of['scan','demo','clear','print'])$(b).disabled=on;if(on){$('err').hidden=true;set(()=>{$('title').textContent=t(k);$('sub').textContent=t('hold')})}}
+function busy(on,k){for(const b of['scan','full','demo','clear','print'])$(b).disabled=on;if(on){$('err').hidden=true;set(()=>{$('title').textContent=t(k);$('sub').textContent=t('hold')})}}
 function fail(e){$('err').hidden=false;$('out').replaceChildren();$('clear').hidden=$('print').hidden=true;set(()=>{$('err').textContent=e[lang]||String(e);$('title').textContent=t('failed');$('sub').textContent=''})}
 // One entry per code; a code can be stored and permanent at once.
 const merge=l=>[...new Set(l.map(c=>c.code))].map(k=>{const m=l.filter(c=>c.code===k);return{...m[0],states:m.map(c=>t(c.state)).join(lang==='ar'?'، ':', ')}});
 function codes(list){const d=el('div');for(const c of list){const r=el('div','c');r.append(el('span','tag '+c.severity,t(c.severity)),' ',el('b','ltr',c.code),' ',el('span','mut',c.states),el('br'),el('b','',c.title[lang]),el('p','mut',t('likely')+c.hint[lang]));d.append(r)}return d}
-function show(r,before){const o=$('out');o.replaceChildren();const list=merge(r.codes),n=list.length;
+function show(r,before,mods){const o=$('out');o.replaceChildren();const list=merge(r.codes),n=list.length;
  $('title').textContent=before?(n?t('left',n):t('gone')):(n?t('found',n):t('none'));
  $('sub').textContent=(r.demo?t('isdemo'):'')+r.time;
  const f=el('div','facts');const add=(k,v,vin)=>{if(v==null||v==='')return;const d=el('div',vin?'vin':'',t(k)),b=el('b','');b.append(el('span',vin?'ltr':'',v));d.append(b);f.append(d)};
@@ -41,13 +41,18 @@ function show(r,before){const o=$('out');o.replaceChildren();const list=merge(r.
  if(before)o.append(el('p','',t('ba',merge(before.codes).length,n)));
  if(r.incomplete)o.append(el('p','',t('tests',r.incomplete)));
  if(r.codes.some(c=>c.state==='permanent'))o.append(el('p','',t('perm')));
+ if(mods){const all=new Set([...r.codes,...mods.flatMap(m=>m.codes)].map(c=>c.code)).size;$('title').textContent=all?t('found',all):t('none');o.append(el('p','',mods.length?t('sum',mods.filter(m=>m.read).length,mods.length):t('nomod')),el('h2','',t('eng')));if(!n)o.append(el('p','mut',t('clean')))}
  if(n)o.append(codes(list));
  if(r.unread.length)o.append(el('p','mut',t('unread')+r.unread.map(x=>t(x)).join(lang==='ar'?'، ':', ')+'.'));
- o.append(el('p','mut',t('limit')));
+ if(mods)for(const m of [...mods].sort((a,b)=>b.codes.length-a.codes.length||b.read-a.read)){const h=el('h2','',m.name[lang]+' ');h.append(el('span','ltr mut',m.id));o.append(h,m.codes.length?codes(merge(m.codes)):el('p','mut',t(m.read?'clean':'noread')))}
+ o.append(el('p','mut',t(mods?'limitf':'limit')));
  $('clear').hidden=!r.codes.some(c=>c.state!=='permanent');$('print').hidden=false}
 async function scan(d){demo=d;$('out').replaceChildren();$('clear').hidden=$('print').hidden=true;busy(true,'scanning');try{const r=await call('/api/scan',{demo});set(()=>show(r))}catch(e){fail(e)}busy(false)}
 $('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.lang=lang}catch{}draw()};
-$('scan').onclick=()=>scan(false);$('demo').onclick=()=>scan(true);$('print').onclick=()=>print();
+async function full(d){demo=d;$('out').replaceChildren();$('clear').hidden=$('print').hidden=true;busy(true,'engine');
+ const timer=setInterval(async()=>{try{const p=await(await fetch('/api/progress',{headers:{'X-Token':token}})).json();if(on&&p.step)set(()=>{$('title').textContent=t(p.step);$('sub').textContent=(p.pct?p.pct+'% ':'')+t('hold')})}catch{}},700);let on=true;
+ try{const r=await call('/api/full',{demo});on=false;set(()=>show(r.engine,null,r.modules))}catch(e){on=false;fail(e)}clearInterval(timer);busy(false)}
+$('scan').onclick=()=>scan(false);$('full').onclick=()=>full(false);$('demo').onclick=()=>full(true);$('print').onclick=()=>print();
 $('clear').onclick=()=>{$('ok').checked=false;$('yes').disabled=true;$('dlg').showModal()};$('ok').onchange=e=>$('yes').disabled=!e.target.checked;$('no').onclick=()=>$('dlg').close();
 $('yes').onclick=async()=>{$('dlg').close();busy(true,'clearing');try{const r=await call('/api/clear',{demo,confirm:true});set(()=>show(r.after,r.before))}catch(e){fail(e)}busy(false)};
 draw();
