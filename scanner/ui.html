@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XProg فحص السيارة</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:17px/1.7 "Segoe UI",Tahoma,sans-serif}header{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;max-width:1000px;margin:auto;padding:22px}header img{width:200px;height:auto}main{background:#fff;color:#111;min-height:75vh;padding:28px 22px}section{max-width:956px;margin:auto}h1{font-size:30px;line-height:1.3;margin:0 0 8px}h2{font-size:22px;margin:26px 0 8px}p{margin:6px 0}button{font:inherit;font-weight:700;min-height:48px;padding:0 22px;border-radius:10px;border:2px solid #111;background:#fff;color:#111;cursor:pointer}button.go{background:#d92a1a;border-color:#d92a1a;color:#fff}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ff8a7d;outline-offset:2px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.mut{color:#55555a;font-size:16px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0;padding:14px 0;border-block:1px solid #ddd}.facts b{display:block;font-size:20px}.facts .vin{grid-column:1/-1}.ltr{direction:ltr;unicode-bidi:isolate}.c{padding:12px 0;border-bottom:1px solid #ddd}.tag{border-radius:6px;padding:2px 10px;font-size:15px;font-weight:700}.red{background:#c62828;color:#fff}.yellow{background:#ffd34d}.green{background:#1d7a46;color:#fff}.err{background:#fdeceb;border-radius:10px;padding:14px 18px;margin:16px 0}dialog{border:0;border-radius:16px;max-width:520px;padding:24px;font:inherit}dialog::backdrop{background:#000a}label{display:flex;gap:10px;align-items:start;margin:14px 0}input{width:22px;height:22px;flex:none;margin-top:4px}li{margin:4px 0}[hidden]{display:none!important}@media print{header,.acts{display:none}main{padding:0}}</style></head>
+<body><header><img src="/logo.webp" alt="XProg Performance"><div>فحص وتصفير أعطال المكينة</div></header><main><section>
+<h1 id="title">جاهز للفحص</h1><p id="sub" class="mut">ركّب RLink في منفذ السيارة، ووصله بالكمبيوتر، وشغّل الكهرباء (ON).</p>
+<div id="err" class="err" role="alert" hidden></div>
+<div class="acts"><button class="go" id="scan">افحص السيارة</button><button id="demo">جرّب بسيارة وهمية</button><button id="clear" hidden>امسح الأعطال</button><button id="print" hidden>اطبع التقرير</button></div>
+<div id="out" aria-live="polite"></div></section></main>
+<dialog id="dlg"><h2 style="margin-top:0">مسح الأعطال؟</h2><p><b>المسح ما يصلّح العطل.</b> إذا السبب موجود، يرجع الكود.</p><ul><li>التقرير الحالي ينحفظ قبل المسح.</li><li>تنمسح بيانات لحظة العطل، وتبدأ اختبارات السيارة من جديد.</li><li>الأعطال الدائمة ما تنمسح إلا بعد الإصلاح والقيادة.</li></ul><label for="ok"><input type="checkbox" id="ok">المكينة مطفية والكهرباء ON، وصاحب السيارة موافق.</label><div class="acts"><button class="go" id="yes" disabled>امسح الآن</button><button id="no">إلغاء</button></div></dialog>
+<script>
+const $=i=>document.getElementById(i),token='{{TOKEN}}';let demo=false;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const state={stored:'مسجل',pending:'مبدئي، لم يتأكد',permanent:'دائم'};
+async function call(path,body){const r=await fetch(path,{method:'POST',headers:{'X-Token':token,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('تعذر الاتصال بالبرنامج. أغلقه وشغّله من جديد.');const j=await r.json();if(j.error)throw Error(j.error);return j}
+function busy(on,t){for(const b of['scan','demo','clear','print'])$(b).disabled=on;if(on){$('err').hidden=true;$('title').textContent=t;$('sub').textContent='لا تفصل القطعة.'}}
+function fail(e){$('err').textContent=e.message;$('err').hidden=false;$('title').textContent='ما اكتملت العملية';$('sub').textContent=''}
+// One entry per code; a code can be stored and permanent at once.
+const merge=l=>[...new Set(l.map(c=>c.code))].map(k=>{const m=l.filter(c=>c.code===k);return{...m[0],states:m.map(c=>state[c.state]).join('، ')}});
+function codes(list){const d=el('div');for(const c of list){const r=el('div','c');r.append(el('span','tag '+c.severity,c.severity==='red'?'أصلح الآن':'انتبه'),' ',el('b','ltr',c.code),' ',el('span','mut',c.states),el('br'),el('b','',c.title),el('p','mut','المحتمل: '+c.hint));d.append(r)}return d}
+function show(r,before){const o=$('out');o.replaceChildren();const list=merge(r.codes),n=list.length;
+ $('title').textContent=before?(n?'تم المسح، وباقي '+n+' كود':'تم المسح، وما بقي أي كود'):(n?'لقينا '+n+' كود':'لا توجد أعطال مسجلة');
+ $('sub').textContent=(r.demo?'سيارة وهمية، ':'')+r.time;
+ const f=el('div','facts');const add=(k,v,c)=>{if(v==null||v==='')return;const d=el('div','',k);d.append(el('b',c,v));if(c)d.className='vin';f.append(d)};
+ add('رقم الشاصي',r.vin||'غير متوفر',r.vin?'ltr':'');add('الشركة',r.maker);add('لمبة المكينة',r.mil?'شغالة':'مطفية');add('الكهرباء',r.volts==null?null:r.volts.toFixed(1)+' فولت');add('حرارة المكينة',r.coolant==null?null:r.coolant+' درجة');add('المسافة منذ آخر مسح',r.kmCleared==null?null:r.kmCleared+' كم');o.append(f);
+ if(before)o.append(el('p','','قبل المسح: '+merge(before.codes).length+' كود. الآن: '+n+'.'));
+ if(r.incomplete)o.append(el('p','','فيه '+r.incomplete+' اختبارات للسيارة ما اكتملت، وهذا طبيعي بعد مسح الأعطال أو فصل البطارية. افحص مرة ثانية بعد القيادة.'));
+ if(r.codes.some(c=>c.state==='permanent'))o.append(el('p','','الكود الدائم يختفي لوحده بعد إصلاح السبب والقيادة.'));
+ if(n)o.append(codes(list));
+ if(r.unread.length)o.append(el('p','mut','السيارة ما أرسلت قائمة: '+r.unread.map(x=>state[x]).join('، ')+'.'));
+ o.append(el('p','mut','الفحص للمكينة والانبعاثات فقط، ولا يشمل الفرامل والإيرباق والإطارات والتعليق.'));
+ $('clear').hidden=!r.codes.some(c=>c.state!=='permanent');$('print').hidden=false}
+async function scan(d){demo=d;$('out').replaceChildren();$('clear').hidden=$('print').hidden=true;busy(true,'جاري الفحص…');try{show(await call('/api/scan',{demo}))}catch(e){fail(e)}busy(false)}
+$('scan').onclick=()=>scan(false);$('demo').onclick=()=>scan(true);$('print').onclick=()=>print();
+$('clear').onclick=()=>{$('ok').checked=false;$('yes').disabled=true;$('dlg').showModal()};$('ok').onchange=e=>$('yes').disabled=!e.target.checked;$('no').onclick=()=>$('dlg').close();
+$('yes').onclick=async()=>{$('dlg').close();busy(true,'جاري المسح ثم إعادة الفحص…');try{const r=await call('/api/clear',{demo,confirm:true});show(r.after,r.before)}catch(e){fail(e)}busy(false)};
+</script></body></html>
