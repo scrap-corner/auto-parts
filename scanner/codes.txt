@@ -170,7 +170,7 @@ P0210 injector دائرة البخاخ 10 | Injector 10 circuit
 P0211 injector دائرة البخاخ 11 | Injector 11 circuit
 P0212 injector دائرة البخاخ 12 | Injector 12 circuit
 P0217 overheat ارتفاع حرارة المكينة | Engine overheating
-P0218 geartemp ارتفاع حرارة القير | Gearbox overheating
+P0218 geartemp ارتفاع حرارة الجير | Gearbox overheating
 P0219 engine دوران المكينة تعدى الحد | Engine speed over the limit
 P0220 throttle خلل في دائرة حساس بوابة الهواء B | Throttle position sensor B circuit fault
 P0221 throttle قراءة حساس بوابة الهواء B غير منطقية | Throttle position sensor B reading out of range
@@ -401,11 +401,11 @@ P0546 sensor إشارة حساس حرارة العادم 1 (بنك 1) مرتفع
 P0547 sensor خلل في دائرة حساس حرارة العادم 1 (بنك 2) | Exhaust temperature sensor 1 (bank 2) circuit fault
 P0548 sensor إشارة حساس حرارة العادم 1 (بنك 2) منخفضة | Exhaust temperature sensor 1 (bank 2) signal low
 P0549 sensor إشارة حساس حرارة العادم 1 (بنك 2) مرتفعة | Exhaust temperature sensor 1 (bank 2) signal high
-P0550 sensor خلل في دائرة حساس ضغط زيت الدركسون | Power steering pressure sensor circuit fault
-P0551 sensor قراءة حساس ضغط زيت الدركسون غير منطقية | Power steering pressure sensor reading out of range
-P0552 sensor إشارة حساس ضغط زيت الدركسون منخفضة | Power steering pressure sensor signal low
-P0553 sensor إشارة حساس ضغط زيت الدركسون مرتفعة | Power steering pressure sensor signal high
-P0554 sensor إشارة حساس ضغط زيت الدركسون متقطعة | Power steering pressure sensor signal intermittent
+P0550 sensor خلل في دائرة حساس ضغط زيت السكان | Power steering pressure sensor circuit fault
+P0551 sensor قراءة حساس ضغط زيت السكان غير منطقية | Power steering pressure sensor reading out of range
+P0552 sensor إشارة حساس ضغط زيت السكان منخفضة | Power steering pressure sensor signal low
+P0553 sensor إشارة حساس ضغط زيت السكان مرتفعة | Power steering pressure sensor signal high
+P0554 sensor إشارة حساس ضغط زيت السكان متقطعة | Power steering pressure sensor signal intermittent
 P0560 battery جهد كهرباء السيارة غير طبيعي | System voltage abnormal
 P0561 battery جهد كهرباء السيارة غير ثابت | System voltage unstable
 P0562 battery جهد الكهرباء منخفض | System voltage low
@@ -469,50 +469,50 @@ P0696 fan إشارة مروحة التبريد 3 مرتفعة | Cooling fan 3 si
 P0697 ref كهرباء الحساسات 5 فولت (C) | Sensor 5 V supply C
 P0698 ref إشارة كهرباء الحساسات 5 فولت (C) منخفضة | Sensor 5 V supply C signal low
 P0699 ref إشارة كهرباء الحساسات 5 فولت (C) مرتفعة | Sensor 5 V supply C signal high
-P0700 gearbox كمبيوتر القير سجل عطل | Transmission computer stored a fault
-P0701 gearbox أداء نظام القير غير طبيعي | Transmission control system performance
-P0702 gearbox خلل كهربائي في نظام القير | Transmission control system electrical
-P0703 brakeswitch دائرة سويتش الفرامل للقير | Transmission brake switch circuit
-P0705 gearrange خلل في دائرة حساس موضع القير | Gear position sensor circuit fault
-P0706 gearrange قراءة حساس موضع القير غير منطقية | Gear position sensor reading out of range
-P0707 gearrange إشارة حساس موضع القير منخفضة | Gear position sensor signal low
-P0708 gearrange إشارة حساس موضع القير مرتفعة | Gear position sensor signal high
-P0709 gearrange إشارة حساس موضع القير متقطعة | Gear position sensor signal intermittent
-P0710 geartemp خلل في دائرة حساس حرارة زيت القير | Gearbox fluid temperature sensor circuit fault
-P0711 geartemp قراءة حساس حرارة زيت القير غير منطقية | Gearbox fluid temperature sensor reading out of range
-P0712 geartemp إشارة حساس حرارة زيت القير منخفضة | Gearbox fluid temperature sensor signal low
-P0713 geartemp إشارة حساس حرارة زيت القير مرتفعة | Gearbox fluid temperature sensor signal high
-P0714 geartemp إشارة حساس حرارة زيت القير متقطعة | Gearbox fluid temperature sensor signal intermittent
-P0715 gearspeed خلل في دائرة حساس سرعة دخول القير | Gearbox input speed sensor circuit fault
-P0716 gearspeed قراءة غير منطقية من حساس سرعة دخول القير | Gearbox input speed sensor reading out of range
-P0717 gearspeed ما فيه إشارة من حساس سرعة دخول القير | Gearbox input speed sensor no signal
-P0718 gearspeed إشارة حساس سرعة دخول القير متقطعة | Gearbox input speed sensor signal intermittent
-P0720 gearspeed خلل في دائرة حساس سرعة خروج القير | Gearbox output speed sensor circuit fault
-P0721 gearspeed قراءة غير منطقية من حساس سرعة خروج القير | Gearbox output speed sensor reading out of range
-P0722 gearspeed ما فيه إشارة من حساس سرعة خروج القير | Gearbox output speed sensor no signal
-P0723 gearspeed إشارة حساس سرعة خروج القير متقطعة | Gearbox output speed sensor signal intermittent
-P0725 gearspeed خلل في دائرة إشارة دوران المكينة للقير | Engine speed signal to the gearbox circuit fault
-P0726 gearspeed أداء إشارة دوران المكينة للقير غير طبيعي | Engine speed signal to the gearbox performance
-P0727 gearspeed ما فيه إشارة من إشارة دوران المكينة للقير | Engine speed signal to the gearbox no signal
-P0728 gearspeed إشارة إشارة دوران المكينة للقير متقطعة | Engine speed signal to the gearbox signal intermittent
+P0700 gearbox كمبيوتر الجير سجل عطل | Transmission computer stored a fault
+P0701 gearbox أداء نظام الجير غير طبيعي | Transmission control system performance
+P0702 gearbox خلل كهربائي في نظام الجير | Transmission control system electrical
+P0703 brakeswitch دائرة سويتش الفرامل للجير | Transmission brake switch circuit
+P0705 gearrange خلل في دائرة حساس موضع الجير | Gear position sensor circuit fault
+P0706 gearrange قراءة حساس موضع الجير غير منطقية | Gear position sensor reading out of range
+P0707 gearrange إشارة حساس موضع الجير منخفضة | Gear position sensor signal low
+P0708 gearrange إشارة حساس موضع الجير مرتفعة | Gear position sensor signal high
+P0709 gearrange إشارة حساس موضع الجير متقطعة | Gear position sensor signal intermittent
+P0710 geartemp خلل في دائرة حساس حرارة زيت الجير | Gearbox fluid temperature sensor circuit fault
+P0711 geartemp قراءة حساس حرارة زيت الجير غير منطقية | Gearbox fluid temperature sensor reading out of range
+P0712 geartemp إشارة حساس حرارة زيت الجير منخفضة | Gearbox fluid temperature sensor signal low
+P0713 geartemp إشارة حساس حرارة زيت الجير مرتفعة | Gearbox fluid temperature sensor signal high
+P0714 geartemp إشارة حساس حرارة زيت الجير متقطعة | Gearbox fluid temperature sensor signal intermittent
+P0715 gearspeed خلل في دائرة حساس سرعة دخول الجير | Gearbox input speed sensor circuit fault
+P0716 gearspeed قراءة غير منطقية من حساس سرعة دخول الجير | Gearbox input speed sensor reading out of range
+P0717 gearspeed ما فيه إشارة من حساس سرعة دخول الجير | Gearbox input speed sensor no signal
+P0718 gearspeed إشارة حساس سرعة دخول الجير متقطعة | Gearbox input speed sensor signal intermittent
+P0720 gearspeed خلل في دائرة حساس سرعة خروج الجير | Gearbox output speed sensor circuit fault
+P0721 gearspeed قراءة غير منطقية من حساس سرعة خروج الجير | Gearbox output speed sensor reading out of range
+P0722 gearspeed ما فيه إشارة من حساس سرعة خروج الجير | Gearbox output speed sensor no signal
+P0723 gearspeed إشارة حساس سرعة خروج الجير متقطعة | Gearbox output speed sensor signal intermittent
+P0725 gearspeed خلل في دائرة إشارة دوران المكينة للجير | Engine speed signal to the gearbox circuit fault
+P0726 gearspeed أداء إشارة دوران المكينة للجير غير طبيعي | Engine speed signal to the gearbox performance
+P0727 gearspeed ما فيه إشارة من إشارة دوران المكينة للجير | Engine speed signal to the gearbox no signal
+P0728 gearspeed إشارة إشارة دوران المكينة للجير متقطعة | Engine speed signal to the gearbox signal intermittent
 P0729 gearratio نسبة السرعة 6 غير صحيحة | Gear 6 ratio wrong
-P0730 gearratio نسبة تعشيق القير غير صحيحة | Wrong gear ratio
+P0730 gearratio نسبة تعشيق الجير غير صحيحة | Wrong gear ratio
 P0731 gearratio نسبة السرعة 1 غير صحيحة | Gear 1 ratio wrong
 P0732 gearratio نسبة السرعة 2 غير صحيحة | Gear 2 ratio wrong
 P0733 gearratio نسبة السرعة 3 غير صحيحة | Gear 3 ratio wrong
 P0734 gearratio نسبة السرعة 4 غير صحيحة | Gear 4 ratio wrong
 P0735 gearratio نسبة السرعة 5 غير صحيحة | Gear 5 ratio wrong
 P0736 gearratio نسبة الريوس غير صحيحة | Reverse gear ratio wrong
-P0740 converter خلل في دائرة كلتش محول القير | Torque converter clutch circuit fault
-P0741 converter كلتش محول القير ما يشتغل أو عالق مطفي | Torque converter clutch stuck off or poor performance
-P0742 converter كلتش محول القير عالق شغال | Torque converter clutch stuck on
-P0743 converter كهرباء كلتش محول القير | Torque converter clutch electrical fault
-P0744 converter كلتش محول القير متقطع | Torque converter clutch intermittent
-P0745 solenoid خلل في دائرة بلف ضغط القير A | Pressure control valve A circuit fault
-P0746 solenoid بلف ضغط القير A ما يشتغل أو عالق مطفي | Pressure control valve A stuck off or poor performance
-P0747 solenoid بلف ضغط القير A عالق شغال | Pressure control valve A stuck on
-P0748 solenoid كهرباء بلف ضغط القير A | Pressure control valve A electrical fault
-P0749 solenoid بلف ضغط القير A متقطع | Pressure control valve A intermittent
+P0740 converter خلل في دائرة كلتش محول الجير | Torque converter clutch circuit fault
+P0741 converter كلتش محول الجير ما يشتغل أو عالق مطفي | Torque converter clutch stuck off or poor performance
+P0742 converter كلتش محول الجير عالق شغال | Torque converter clutch stuck on
+P0743 converter كهرباء كلتش محول الجير | Torque converter clutch electrical fault
+P0744 converter كلتش محول الجير متقطع | Torque converter clutch intermittent
+P0745 solenoid خلل في دائرة بلف ضغط الجير A | Pressure control valve A circuit fault
+P0746 solenoid بلف ضغط الجير A ما يشتغل أو عالق مطفي | Pressure control valve A stuck off or poor performance
+P0747 solenoid بلف ضغط الجير A عالق شغال | Pressure control valve A stuck on
+P0748 solenoid كهرباء بلف ضغط الجير A | Pressure control valve A electrical fault
+P0749 solenoid بلف ضغط الجير A متقطع | Pressure control valve A intermittent
 P0750 solenoid خلل في دائرة بلف التعشيق A | Shift valve A circuit fault
 P0751 solenoid بلف التعشيق A ما يشتغل أو عالق مطفي | Shift valve A stuck off or poor performance
 P0752 solenoid بلف التعشيق A عالق شغال | Shift valve A stuck on
@@ -538,50 +538,50 @@ P0771 solenoid بلف التعشيق E ما يشتغل أو عالق مطفي | 
 P0772 solenoid بلف التعشيق E عالق شغال | Shift valve E stuck on
 P0773 solenoid كهرباء بلف التعشيق E | Shift valve E electrical fault
 P0774 solenoid بلف التعشيق E متقطع | Shift valve E intermittent
-P0775 solenoid خلل في دائرة بلف ضغط القير B | Pressure control valve B circuit fault
-P0776 solenoid بلف ضغط القير B ما يشتغل أو عالق مطفي | Pressure control valve B stuck off or poor performance
-P0777 solenoid بلف ضغط القير B عالق شغال | Pressure control valve B stuck on
-P0778 solenoid كهرباء بلف ضغط القير B | Pressure control valve B electrical fault
-P0779 solenoid بلف ضغط القير B متقطع | Pressure control valve B intermittent
+P0775 solenoid خلل في دائرة بلف ضغط الجير B | Pressure control valve B circuit fault
+P0776 solenoid بلف ضغط الجير B ما يشتغل أو عالق مطفي | Pressure control valve B stuck off or poor performance
+P0777 solenoid بلف ضغط الجير B عالق شغال | Pressure control valve B stuck on
+P0778 solenoid كهرباء بلف ضغط الجير B | Pressure control valve B electrical fault
+P0779 solenoid بلف ضغط الجير B متقطع | Pressure control valve B intermittent
 P0780 gearratio خلل في التعشيق | Shift fault
 P0781 gearratio خلل في التعشيق 1-2 | 1-2 shift fault
 P0782 gearratio خلل في التعشيق 2-3 | 2-3 shift fault
 P0783 gearratio خلل في التعشيق 3-4 | 3-4 shift fault
 P0784 gearratio خلل في التعشيق 4-5 | 4-5 shift fault
-P0795 solenoid خلل في دائرة بلف ضغط القير C | Pressure control valve C circuit fault
-P0796 solenoid بلف ضغط القير C ما يشتغل أو عالق مطفي | Pressure control valve C stuck off or poor performance
-P0797 solenoid بلف ضغط القير C عالق شغال | Pressure control valve C stuck on
-P0798 solenoid كهرباء بلف ضغط القير C | Pressure control valve C electrical fault
-P0799 solenoid بلف ضغط القير C متقطع | Pressure control valve C intermittent
-P0840 gearbox خلل في دائرة حساس ضغط زيت القير A | Gearbox pressure sensor A circuit fault
-P0841 gearbox قراءة حساس ضغط زيت القير A غير منطقية | Gearbox pressure sensor A reading out of range
-P0842 gearbox إشارة حساس ضغط زيت القير A منخفضة | Gearbox pressure sensor A signal low
-P0843 gearbox إشارة حساس ضغط زيت القير A مرتفعة | Gearbox pressure sensor A signal high
-P0844 gearbox إشارة حساس ضغط زيت القير A متقطعة | Gearbox pressure sensor A signal intermittent
-P0845 gearbox خلل في دائرة حساس ضغط زيت القير B | Gearbox pressure sensor B circuit fault
-P0846 gearbox قراءة حساس ضغط زيت القير B غير منطقية | Gearbox pressure sensor B reading out of range
-P0847 gearbox إشارة حساس ضغط زيت القير B منخفضة | Gearbox pressure sensor B signal low
-P0848 gearbox إشارة حساس ضغط زيت القير B مرتفعة | Gearbox pressure sensor B signal high
-P0849 gearbox إشارة حساس ضغط زيت القير B متقطعة | Gearbox pressure sensor B signal intermittent
+P0795 solenoid خلل في دائرة بلف ضغط الجير C | Pressure control valve C circuit fault
+P0796 solenoid بلف ضغط الجير C ما يشتغل أو عالق مطفي | Pressure control valve C stuck off or poor performance
+P0797 solenoid بلف ضغط الجير C عالق شغال | Pressure control valve C stuck on
+P0798 solenoid كهرباء بلف ضغط الجير C | Pressure control valve C electrical fault
+P0799 solenoid بلف ضغط الجير C متقطع | Pressure control valve C intermittent
+P0840 gearbox خلل في دائرة حساس ضغط زيت الجير A | Gearbox pressure sensor A circuit fault
+P0841 gearbox قراءة حساس ضغط زيت الجير A غير منطقية | Gearbox pressure sensor A reading out of range
+P0842 gearbox إشارة حساس ضغط زيت الجير A منخفضة | Gearbox pressure sensor A signal low
+P0843 gearbox إشارة حساس ضغط زيت الجير A مرتفعة | Gearbox pressure sensor A signal high
+P0844 gearbox إشارة حساس ضغط زيت الجير A متقطعة | Gearbox pressure sensor A signal intermittent
+P0845 gearbox خلل في دائرة حساس ضغط زيت الجير B | Gearbox pressure sensor B circuit fault
+P0846 gearbox قراءة حساس ضغط زيت الجير B غير منطقية | Gearbox pressure sensor B reading out of range
+P0847 gearbox إشارة حساس ضغط زيت الجير B منخفضة | Gearbox pressure sensor B signal low
+P0848 gearbox إشارة حساس ضغط زيت الجير B مرتفعة | Gearbox pressure sensor B signal high
+P0849 gearbox إشارة حساس ضغط زيت الجير B متقطعة | Gearbox pressure sensor B signal intermittent
 P0850 gearrange دائرة سويتش P/N | Park/Neutral switch circuit
-P0867 gearbox ضغط زيت القير غير طبيعي | Gearbox fluid pressure fault
-P0868 gearbox ضغط زيت القير منخفض | Gearbox fluid pressure low
-P0869 gearbox ضغط زيت القير مرتفع | Gearbox fluid pressure high
-P0882 relay كهرباء كمبيوتر القير منخفضة | Gearbox computer supply voltage low
-P0883 relay كهرباء كمبيوتر القير مرتفعة | Gearbox computer supply voltage high
-P0894 gearratio قطعة داخل القير تزلق | Gearbox component slipping
-P0960 solenoid قطع في دائرة تحكم بلف ضغط القير A | Pressure control valve A control circuit open
-P0961 solenoid أداء تحكم بلف ضغط القير A غير طبيعي | Pressure control valve A control performance
-P0962 solenoid إشارة تحكم بلف ضغط القير A منخفضة | Pressure control valve A control signal low
-P0963 solenoid إشارة تحكم بلف ضغط القير A مرتفعة | Pressure control valve A control signal high
-P0964 solenoid قطع في دائرة تحكم بلف ضغط القير B | Pressure control valve B control circuit open
-P0965 solenoid أداء تحكم بلف ضغط القير B غير طبيعي | Pressure control valve B control performance
-P0966 solenoid إشارة تحكم بلف ضغط القير B منخفضة | Pressure control valve B control signal low
-P0967 solenoid إشارة تحكم بلف ضغط القير B مرتفعة | Pressure control valve B control signal high
-P0968 solenoid قطع في دائرة تحكم بلف ضغط القير C | Pressure control valve C control circuit open
-P0969 solenoid أداء تحكم بلف ضغط القير C غير طبيعي | Pressure control valve C control performance
-P0970 solenoid إشارة تحكم بلف ضغط القير C منخفضة | Pressure control valve C control signal low
-P0971 solenoid إشارة تحكم بلف ضغط القير C مرتفعة | Pressure control valve C control signal high
+P0867 gearbox ضغط زيت الجير غير طبيعي | Gearbox fluid pressure fault
+P0868 gearbox ضغط زيت الجير منخفض | Gearbox fluid pressure low
+P0869 gearbox ضغط زيت الجير مرتفع | Gearbox fluid pressure high
+P0882 relay كهرباء كمبيوتر الجير منخفضة | Gearbox computer supply voltage low
+P0883 relay كهرباء كمبيوتر الجير مرتفعة | Gearbox computer supply voltage high
+P0894 gearratio قطعة داخل الجير تزلق | Gearbox component slipping
+P0960 solenoid قطع في دائرة تحكم بلف ضغط الجير A | Pressure control valve A control circuit open
+P0961 solenoid أداء تحكم بلف ضغط الجير A غير طبيعي | Pressure control valve A control performance
+P0962 solenoid إشارة تحكم بلف ضغط الجير A منخفضة | Pressure control valve A control signal low
+P0963 solenoid إشارة تحكم بلف ضغط الجير A مرتفعة | Pressure control valve A control signal high
+P0964 solenoid قطع في دائرة تحكم بلف ضغط الجير B | Pressure control valve B control circuit open
+P0965 solenoid أداء تحكم بلف ضغط الجير B غير طبيعي | Pressure control valve B control performance
+P0966 solenoid إشارة تحكم بلف ضغط الجير B منخفضة | Pressure control valve B control signal low
+P0967 solenoid إشارة تحكم بلف ضغط الجير B مرتفعة | Pressure control valve B control signal high
+P0968 solenoid قطع في دائرة تحكم بلف ضغط الجير C | Pressure control valve C control circuit open
+P0969 solenoid أداء تحكم بلف ضغط الجير C غير طبيعي | Pressure control valve C control performance
+P0970 solenoid إشارة تحكم بلف ضغط الجير C منخفضة | Pressure control valve C control signal low
+P0971 solenoid إشارة تحكم بلف ضغط الجير C مرتفعة | Pressure control valve C control signal high
 P0973 solenoid إشارة تحكم بلف التعشيق A منخفضة | Shift valve A control signal low
 P0974 solenoid إشارة تحكم بلف التعشيق A مرتفعة | Shift valve A control signal high
 P0976 solenoid إشارة تحكم بلف التعشيق B منخفضة | Shift valve B control signal low
@@ -670,9 +670,9 @@ P2504 charging جهد الشحن مرتفع | Charging voltage high
 P2610 ecu مؤقت كمبيوتر المكينة الداخلي | Engine computer internal off timer
 P2646 vvt نظام رفع البلوف عالق مطفي (بنك 1) | Valve lift system stuck off (bank 1)
 P2647 vvt نظام رفع البلوف عالق شغال (بنك 1) | Valve lift system stuck on (bank 1)
-P2714 solenoid بلف ضغط القير D عالق مطفي | Pressure control valve D stuck off
-P2769 converter إشارة كلتش محول القير منخفضة | Torque converter clutch signal low
-P2770 converter إشارة كلتش محول القير مرتفعة | Torque converter clutch signal high
+P2714 solenoid بلف ضغط الجير D عالق مطفي | Pressure control valve D stuck off
+P2769 converter إشارة كلتش محول الجير منخفضة | Torque converter clutch signal low
+P2770 converter إشارة كلتش محول الجير مرتفعة | Torque converter clutch signal high
 P2A00 o2 قراءة حساس الأكسجين 1 غير منطقية (بنك 1) | Oxygen sensor 1 reading out of range (bank 1)
 P2A03 o2 قراءة حساس الأكسجين 1 غير منطقية (بنك 2) | Oxygen sensor 1 reading out of range (bank 2)
 U0001 comm خلل في شبكة CAN السريعة | High-speed CAN network fault
@@ -683,9 +683,9 @@ U0028 comm خلل في الشبكة A | Communication bus A fault
 U0073 comm شبكة الكمبيوترات توقفت | Computer network switched off
 U0074 comm الشبكة B توقفت | Communication bus B off
 U0100 comm انقطع الاتصال: المكينة | Lost communication with the engine
-U0101 comm انقطع الاتصال: القير | Lost communication with the transmission
+U0101 comm انقطع الاتصال: الجير | Lost communication with the transmission
 U0102 comm انقطع الاتصال: الدبل | Lost communication with the transfer case
-U0103 comm انقطع الاتصال: عصا القير | Lost communication with the gear shifter
+U0103 comm انقطع الاتصال: عصا الجير | Lost communication with the gear shifter
 U0104 comm انقطع الاتصال: مثبت السرعة | Lost communication with cruise control
 U0105 comm انقطع الاتصال: البخاخات | Lost communication with the injector computer
 U0106 comm انقطع الاتصال: شمعات التسخين | Lost communication with the glow plug computer
@@ -699,12 +699,12 @@ U0121 comm انقطع الاتصال: ABS | Lost communication with the ABS
 U0122 comm انقطع الاتصال: نظام الثبات | Lost communication with stability control
 U0123 comm انقطع الاتصال: حساس الانحراف | Lost communication with the yaw sensor
 U0124 comm انقطع الاتصال: حساس التسارع الجانبي | Lost communication with the lateral acceleration sensor
-U0126 comm انقطع الاتصال: حساس زاوية الدركسون | Lost communication with the steering angle sensor
+U0126 comm انقطع الاتصال: حساس زاوية السكان | Lost communication with the steering angle sensor
 U0127 comm انقطع الاتصال: ضغط الإطارات | Lost communication with tyre pressure monitoring
 U0128 comm انقطع الاتصال: فرامل الوقوف | Lost communication with the parking brake
 U0129 comm انقطع الاتصال: نظام الفرامل | Lost communication with the brake system
-U0130 comm انقطع الاتصال: تحكم الدركسون | Lost communication with steering effort control
-U0131 comm انقطع الاتصال: الدركسون الكهربائي | Lost communication with power steering
+U0130 comm انقطع الاتصال: تحكم السكان | Lost communication with steering effort control
+U0131 comm انقطع الاتصال: السكان الكهربائي | Lost communication with power steering
 U0132 comm انقطع الاتصال: التعليق | Lost communication with ride level control
 U0140 comm انقطع الاتصال: الهيكل | Lost communication with the body computer
 U0141 comm انقطع الاتصال: الهيكل A | Lost communication with body computer A
@@ -722,24 +722,24 @@ U0184 comm انقطع الاتصال: المسجل | Lost communication with the
 U0198 comm انقطع الاتصال: نظام الاتصال | Lost communication with telematics
 U0199 comm انقطع الاتصال: باب السايق | Lost communication with the driver door computer
 U0200 comm انقطع الاتصال: باب الراكب | Lost communication with the passenger door computer
-U0212 comm انقطع الاتصال: عمود الدركسون | Lost communication with steering column controls
+U0212 comm انقطع الاتصال: عمود السكان | Lost communication with steering column controls
 U0214 comm انقطع الاتصال: التشغيل عن بعد | Lost communication with remote functions
 U0235 comm انقطع الاتصال: رادار مثبت السرعة | Lost communication with the cruise control radar
 U0293 comm انقطع الاتصال: نظام الهايبرد | Lost communication with the hybrid system
 U0401 data معلومات غير صحيحة من: المكينة | Invalid data from the engine computer
-U0402 data معلومات غير صحيحة من: القير | Invalid data from the transmission
+U0402 data معلومات غير صحيحة من: الجير | Invalid data from the transmission
 U0403 data معلومات غير صحيحة من: الدبل | Invalid data from the transfer case
-U0404 data معلومات غير صحيحة من: عصا القير | Invalid data from the gear shifter
+U0404 data معلومات غير صحيحة من: عصا الجير | Invalid data from the gear shifter
 U0405 data معلومات غير صحيحة من: مثبت السرعة | Invalid data from cruise control
 U0415 data معلومات غير صحيحة من: ABS | Invalid data from the ABS
 U0416 data معلومات غير صحيحة من: نظام الثبات | Invalid data from stability control
 U0418 data معلومات غير صحيحة من: نظام الفرامل | Invalid data from the brake system
-U0420 data معلومات غير صحيحة من: الدركسون الكهربائي | Invalid data from power steering
+U0420 data معلومات غير صحيحة من: السكان الكهربائي | Invalid data from power steering
 U0422 data معلومات غير صحيحة من: الهيكل | Invalid data from the body computer
 U0423 data معلومات غير صحيحة من: الطبلون | Invalid data from the instrument cluster
 U0424 data معلومات غير صحيحة من: المكيف | Invalid data from air conditioning
 U0426 data معلومات غير صحيحة من: نظام حماية المفتاح | Invalid data from the immobiliser
-U0428 data معلومات غير صحيحة من: حساس زاوية الدركسون | Invalid data from the steering angle sensor
+U0428 data معلومات غير صحيحة من: حساس زاوية السكان | Invalid data from the steering angle sensor
 U0452 data معلومات غير صحيحة من: الإيرباق | Invalid data from the airbag computer
 bmw/00:A6CF sensor حساس جودة الهواء | Air quality sensor (AUC)
 bmw/00:A6E8 body القفل المركزي تكرر تشغيله زيادة | Central locking repeat lockout
@@ -772,7 +772,7 @@ bmw/72:9CAC brakeswitch سويتش لمبات الفرامل | Brake light switc
 bmw/72:9CC5 body سخان مراية السائق | Driver mirror heating
 bmw/72:9CC6 body سخان مراية الراكب | Passenger mirror heating
 bmw/72:A8AE light الكشاف الأمامي اليسار | Left fog light
-bmw/72:E594 comm إشارة زاوية الدركسون مفقودة | Steering angle message missing
+bmw/72:E594 comm إشارة زاوية السكان مفقودة | Steering angle message missing
 nissan:B2098 relay ريليه السويتش عالق شغال | Ignition relay stuck on
 nissan:B2099 relay ريليه السويتش عالق مطفي | Ignition relay stuck off
 nissan:B2190 immob هوائي نظام حماية المفتاح | Immobiliser antenna amplifier
@@ -785,7 +785,7 @@ nissan:B2555 brakeswitch دائرة سويتش لمبات الفرامل | Stop 
 nissan:B2556 switch زر التشغيل عالق | Push-button ignition switch stuck
 nissan:B2557 data إشارة سرعة السيارة لكمبيوتر الهيكل | Vehicle speed signal to the body computer
 nissan:B2560 starter ريليه تحكم السلف | Starter control relay
-nissan:B2602 gearrange إشارة موضع القير لكمبيوتر الهيكل | Gear position signal to the body computer
+nissan:B2602 gearrange إشارة موضع الجير لكمبيوتر الهيكل | Gear position signal to the body computer
 nissan:B2608 starter ريليه السلف | Starter relay
 nissan:C1101 wheel حساس سرعة العجلة الخلفية اليمين | Rear right wheel speed sensor
 nissan:C1102 wheel حساس سرعة العجلة الخلفية اليسار | Rear left wheel speed sensor
@@ -809,18 +809,18 @@ nissan:C1126 abs بلف دخول ABS | ABS inlet valve
 nissan:C1127 abs بلف خروج ABS | ABS outlet valve
 nissan:C1130 data إشارة المكينة لنظام ABS | Engine signal to the ABS
 nissan:C1140 abs ريليه مضخة ABS | ABS actuator relay
-nissan:C1143 steerangle حساس زاوية الدركسون | Steering angle sensor
-nissan:C1144 steerangle معايرة حساس زاوية الدركسون ناقصة | Steering angle sensor adjustment incomplete
+nissan:C1143 steerangle حساس زاوية السكان | Steering angle sensor
+nissan:C1144 steerangle معايرة حساس زاوية السكان ناقصة | Steering angle sensor adjustment incomplete
 nissan:C1145 abs حساس الانحراف والتسارع الجانبي | Yaw rate and side acceleration sensor
 nissan:C1146 abs حساس الانحراف والتسارع الجانبي | Yaw rate and side acceleration sensor
 nissan:C1155 abs مستوى زيت الفرامل منخفض أو سويتشه | Brake fluid level low or its switch
 nissan:C1170 abs وحدة تحكم ABS | ABS control unit
-nissan:C1601 battery كهرباء الدركسون الكهربائي | Power steering battery supply
-nissan:C1604 eps حساس عزم الدركسون | Steering torque sensor
-nissan:C1606 eps موتور الدركسون الكهربائي | Power steering motor
-nissan:C1607 eps ذاكرة كمبيوتر الدركسون | Power steering computer memory
-nissan:C1608 eps كمبيوتر الدركسون الكهربائي | Power steering control unit
-nissan:C1609 data إشارة سرعة السيارة للدركسون | Vehicle speed signal to the power steering
+nissan:C1601 battery كهرباء السكان الكهربائي | Power steering battery supply
+nissan:C1604 eps حساس عزم السكان | Steering torque sensor
+nissan:C1606 eps موتور السكان الكهربائي | Power steering motor
+nissan:C1607 eps ذاكرة كمبيوتر السكان | Power steering computer memory
+nissan:C1608 eps كمبيوتر السكان الكهربائي | Power steering control unit
+nissan:C1609 data إشارة سرعة السيارة للسكان | Vehicle speed signal to the power steering
 nissan:C1704 tyre ضغط الإطار الأمامي اليسار منخفض | Front left tyre pressure low
 nissan:C1705 tyre ضغط أحد الإطارات منخفض | Low tyre pressure
 nissan:C1706 tyre ضغط أحد الإطارات منخفض | Low tyre pressure
@@ -844,13 +844,13 @@ nissan:P1572 brakeswitch سويتش الفرامل لمثبت السرعة | Cru
 nissan:P1610 immob المكينة مقفلة بنظام الحماية | Engine locked by the immobiliser
 nissan:P1611 immob كمبيوتر المكينة ونظام الحماية ما يتعرفون على بعض | Engine computer and immobiliser do not recognise each other
 nissan:P1612 immob اتصال كمبيوتر المكينة مع نظام الحماية | Link between engine computer and immobiliser
-nissan:P1701 relay كهرباء كمبيوتر القير | Gearbox computer power supply
-nissan:P1715 gearspeed حساس سرعة دخول القير | Gearbox input speed sensor
-nissan:P1740 solenoid بلف كلتش محول القير | Lock-up select valve
-nissan:P1777 solenoid دائرة موتور الخطوات في القير CVT | CVT step motor circuit
-nissan:P1778 solenoid أداء موتور الخطوات في القير CVT | CVT step motor function
-nissan:P17F0 gearbox رجة القير CVT، يحتاج فحص القير | CVT judder, transmission needs inspection
-nissan:P17F1 gearbox رجة القير CVT، يحتاج فحص البلوف | CVT judder, control valve needs inspection
+nissan:P1701 relay كهرباء كمبيوتر الجير | Gearbox computer power supply
+nissan:P1715 gearspeed حساس سرعة دخول الجير | Gearbox input speed sensor
+nissan:P1740 solenoid بلف كلتش محول الجير | Lock-up select valve
+nissan:P1777 solenoid دائرة موتور الخطوات في الجير CVT | CVT step motor circuit
+nissan:P1778 solenoid أداء موتور الخطوات في الجير CVT | CVT step motor function
+nissan:P17F0 gearbox رجة الجير CVT، يحتاج فحص الجير | CVT judder, transmission needs inspection
+nissan:P17F1 gearbox رجة الجير CVT، يحتاج فحص البلوف | CVT judder, control valve needs inspection
 nissan:U1000 comm انقطاع في شبكة الكمبيوترات CAN | CAN communication interrupted
 nissan:U1001 comm انقطاع في شبكة الكمبيوترات CAN | CAN communication interrupted
 nissan:U1002 comm انقطاع في الاتصال بين الكمبيوترات | System communication interrupted
@@ -861,7 +861,7 @@ toyota:C0205 wheel حساس سرعة العجلة الأمامية اليسار 
 toyota:C0210 wheel حساس سرعة العجلة الخلفية اليمين | Rear right wheel speed sensor
 toyota:C0215 wheel حساس سرعة العجلة الخلفية اليسار | Rear left wheel speed sensor
 toyota:C1201 data نظام الثبات توقف بسبب عطل في المكينة | Stability control off because of an engine fault
-toyota:C1231 steerangle دائرة حساس زاوية الدركسون | Steering angle sensor circuit
+toyota:C1231 steerangle دائرة حساس زاوية السكان | Steering angle sensor circuit
 toyota:C1241 battery جهد كهرباء نظام الفرامل غير طبيعي | Brake system supply voltage abnormal
 toyota:P3000 hybridbattery نظام بطارية الهايبرد | Hybrid battery system
 toyota:P3190 fuelpressure قوة المكينة ضعيفة (هايبرد) | Poor engine power (hybrid)

@@ -12,15 +12,15 @@ type kind struct {
 
 var (
 	kEngine   = kind{Text{"المكينة", "Engine"}, false}
-	kTrans    = kind{Text{"القير", "Transmission"}, false}
+	kTrans    = kind{Text{"الجير", "Transmission"}, false}
 	kHybrid   = kind{Text{"نظام الهايبرد", "Hybrid system"}, false}
 	kBattery  = kind{Text{"بطارية الهايبرد", "Hybrid battery"}, false}
 	kMotor    = kind{Text{"المحرك الكهربائي", "Electric motor"}, false}
 	kABS      = kind{Text{"الفرامل ABS", "Brakes (ABS)"}, true}
 	kPark     = kind{Text{"فرامل الوقوف", "Parking brake"}, true}
 	kSRS      = kind{Text{"الإيرباق", "Airbag (SRS)"}, true}
-	kEPS      = kind{Text{"الدركسون الكهربائي", "Power steering"}, true}
-	kAngle    = kind{Text{"حساس زاوية الدركسون", "Steering angle sensor"}, false}
+	kEPS      = kind{Text{"السكان الكهربائي", "Power steering"}, true}
+	kAngle    = kind{Text{"حساس زاوية السكان", "Steering angle sensor"}, false}
 	kMeter    = kind{Text{"الطبلون", "Instrument cluster"}, false}
 	kAC       = kind{Text{"المكيف", "Air conditioning"}, false}
 	kRadar    = kind{Text{"الرادار الأمامي", "Front radar"}, false}
@@ -31,7 +31,7 @@ var (
 	kKey      = kind{Text{"المفتاح الذكي", "Smart key"}, false}
 	kRadio    = kind{Text{"الشاشة والمسجل", "Infotainment"}, false}
 	kSeat     = kind{Text{"الكرسي الكهربائي", "Power seat"}, false}
-	kColumn   = kind{Text{"أزرار وعمود الدركسون", "Steering column"}, false}
+	kColumn   = kind{Text{"أزرار وعمود السكان", "Steering column"}, false}
 	kTyres    = kind{Text{"ضغط الإطارات", "Tyre pressure"}, false}
 	kBlind    = kind{Text{"النقطة العمياء", "Blind spot monitor"}, false}
 	kSigns    = kind{Text{"قراءة لوحات الطريق", "Road sign assist"}, false}
@@ -59,7 +59,7 @@ var (
 	kLamps    = kind{Text{"الأنوار الأمامية", "Headlights"}, false}
 	kTrailer  = kind{Text{"وصلة المقطورة", "Trailer module"}, false}
 	kDamping  = kind{Text{"نظام التعليق", "Suspension"}, false}
-	kShifter  = kind{Text{"عصا القير الإلكترونية", "Electronic gear selector"}, false}
+	kShifter  = kind{Text{"عصا الجير الإلكترونية", "Electronic gear selector"}, false}
 	kAmp      = kind{Text{"مضخم الصوت", "Sound amplifier"}, false}
 	kHUD      = kind{Text{"شاشة العرض على الزجاج", "Head-up display"}, false}
 	kCharger  = kind{Text{"شاحن الهاتف اللاسلكي", "Wireless phone charger"}, false}

@@ -121,7 +121,7 @@
 - المروحة تالفة ; ريليه أو فيوز ; سلك أو كمبيوتر المراوح | Failed fan ; Relay or fuse ; Wiring or fan controller
 + شغل المكيف وشوف إذا المروحة تدور ; شيك الفيوز والريليه ; وصّل المروحة مباشرة للتجربة عند فني | Turn on the AC and see if the fan runs ; Check the fuse and relay ; Have a technician test the fan directly
 @speed soon
-? حساس سرعة السيارة. العداد أو القير أو مثبت السرعة ممكن يتأثر. | Vehicle speed sensor. The speedometer, gearbox or cruise control may be affected.
+? حساس سرعة السيارة. العداد أو الجير أو مثبت السرعة ممكن يتأثر. | Vehicle speed sensor. The speedometer, gearbox or cruise control may be affected.
 - الحساس تالف ; فيش أو سلك ; حساس عجلة إذا السيارة تاخذ السرعة من ABS | Failed sensor ; Wiring or connector ; A wheel sensor, if speed comes from the ABS
 + شوف إذا العداد يشتغل ; افحص أعطال ABS ; افحص الفيش | See if the speedometer works ; Check for ABS codes ; Check the connector
 @brakeswitch soon
@@ -158,7 +158,7 @@
 + شيك الفيوزات ; بدّل الريليه بواحد مثله للتجربة ; قس كهرباء الكمبيوتر | Check the fuses ; Try an identical relay ; Measure the computer's supply
 @starter soon
 ? دائرة السلف أو ريليه السلف. | The starter or its relay circuit.
-- ريليه السلف ; بطارية ضعيفة ; سويتش القير أو الكلتش | Starter relay ; Weak battery ; Gear or clutch switch
+- ريليه السلف ; بطارية ضعيفة ; سويتش الجير أو الكلتش | Starter relay ; Weak battery ; Gear or clutch switch
 + شيك البطارية ; شيك الريليه والفيوز ; جرّب التشغيل على N | Check the battery ; Check the relay and fuse ; Try starting in N
 @charging soon
 ? نظام شحن البطارية والدينمو. | Battery charging system and alternator.
@@ -169,33 +169,33 @@
 - بطارية المفتاح ; المفتاح غير مبرمج ; هوائي المفتاح | Key battery ; Key not programmed ; Key antenna
 + جرّب المفتاح الثاني ; بدّل بطارية المفتاح ; برمجة المفتاح عند فني | Try the other key ; Replace the key battery ; Have the key programmed
 @gearbox soon
-? كمبيوتر القير سجل عطل. الأكواد الثانية من القير تحدد السبب. | The gearbox computer stored a fault. Its other codes show the cause.
-- نقص أو احتراق زيت القير ; بلف أو حساس داخل القير ; فيش القير | Low or burnt fluid ; Valve or sensor in the gearbox ; Gearbox connector
-+ سوّ فحص كامل واقرأ أعطال القير ; شيك مستوى زيت القير ولونه ; افحص الفيش من الزيت | Run a full scan and read the gearbox codes ; Check the fluid level and colour ; Check the connector for oil
+? كمبيوتر الجير سجل عطل. الأكواد الثانية من الجير تحدد السبب. | The gearbox computer stored a fault. Its other codes show the cause.
+- نقص أو احتراق زيت الجير ; بلف أو حساس داخل الجير ; فيش الجير | Low or burnt fluid ; Valve or sensor in the gearbox ; Gearbox connector
++ سوّ فحص كامل واقرأ أعطال الجير ; شيك مستوى زيت الجير ولونه ; افحص الفيش من الزيت | Run a full scan and read the gearbox codes ; Check the fluid level and colour ; Check the connector for oil
 @gearrange soon
-? حساس موضع القير P R N D. ممكن السيارة ما تشتغل أو يطلع الوضع غلط. | The P R N D position sensor. The car may not start or may show the wrong gear.
-- الحساس تالف أو مو مضبوط ; كيبل القير ; فيش | Failed or badly adjusted sensor ; Shift cable ; Connector
+? حساس موضع الجير P R N D. ممكن السيارة ما تشتغل أو يطلع الوضع غلط. | The P R N D position sensor. The car may not start or may show the wrong gear.
+- الحساس تالف أو مو مضبوط ; كيبل الجير ; فيش | Failed or badly adjusted sensor ; Shift cable ; Connector
 + جرّب التشغيل على N ; اضبط الحساس والكيبل ; افحص الفيش | Try starting in N ; Adjust the sensor and cable ; Check the connector
 @gearspeed soon
-? حساس سرعة داخل القير. التعشيقات ممكن تصير قوية أو يثبت القير على سرعة واحدة. | A speed sensor in the gearbox. Shifts may be harsh or it may stay in one gear.
+? حساس سرعة داخل الجير. التعشيقات ممكن تصير قوية أو يثبت الجير على سرعة واحدة. | A speed sensor in the gearbox. Shifts may be harsh or it may stay in one gear.
 - الحساس تالف ; فيش أو سلك ; برادة حديد في الزيت | Failed sensor ; Wiring or connector ; Metal in the fluid
-+ افحص الفيش ; شيك زيت القير من البرادة ; بدّل الحساس | Check the connector ; Check the fluid for metal ; Replace the sensor
++ افحص الفيش ; شيك زيت الجير من البرادة ; بدّل الحساس | Check the connector ; Check the fluid for metal ; Replace the sensor
 @geartemp soon
-? حرارة زيت القير أو حساسها. الحرارة الزايدة تخرب القير. | Gearbox fluid temperature or its sensor. Heat ruins the gearbox.
-- زيت ناقص أو قديم ; مبرد القير مسدود ; الحساس | Low or old fluid ; Blocked cooler ; The sensor
-+ وقّف إذا طلع تحذير حرارة القير ; شيك الزيت ; شيك المبرد | Stop if a gearbox temperature warning shows ; Check the fluid ; Check the cooler
+? حرارة زيت الجير أو حساسها. الحرارة الزايدة تخرب الجير. | Gearbox fluid temperature or its sensor. Heat ruins the gearbox.
+- زيت ناقص أو قديم ; مبرد الجير مسدود ; الحساس | Low or old fluid ; Blocked cooler ; The sensor
++ وقّف إذا طلع تحذير حرارة الجير ; شيك الزيت ; شيك المبرد | Stop if a gearbox temperature warning shows ; Check the fluid ; Check the cooler
 @solenoid soon
-? بلف كهربائي يتحكم في التعشيق أو ضغط القير. | An electric valve that controls shifting or gearbox pressure.
+? بلف كهربائي يتحكم في التعشيق أو ضغط الجير. | An electric valve that controls shifting or gearbox pressure.
 - زيت قديم أو ناقص ; البلف عالق أو تالف ; فيش أو سلك | Old or low fluid ; Stuck or failed valve ; Wiring or connector
-+ شيك الزيت ; قس مقاومة البلف ; افحص فيش القير | Check the fluid ; Measure the valve resistance ; Check the gearbox connector
++ شيك الزيت ; قس مقاومة البلف ; افحص فيش الجير | Check the fluid ; Measure the valve resistance ; Check the gearbox connector
 @converter soon
-? كلتش محول القير ما يقفل صح. يزيد الصرف والحرارة وممكن تحس برجة. | The torque converter clutch is not locking properly. Expect heat, vibration and more fuel use.
-- زيت القير ; بلف المحول ; المحول نفسه | Gearbox fluid ; Converter valve ; The converter itself
+? كلتش محول الجير ما يقفل صح. يزيد الصرف والحرارة وممكن تحس برجة. | The torque converter clutch is not locking properly. Expect heat, vibration and more fuel use.
+- زيت الجير ; بلف المحول ; المحول نفسه | Gearbox fluid ; Converter valve ; The converter itself
 + شيك الزيت ; افحص البلف ; المحول آخر شي | Check the fluid ; Test the valve ; Leave the converter until last
 @gearratio stop
-? القير يزلق أو ما يعشق السرعة المطلوبة. الاستمرار يزيد الضرر. | The gearbox is slipping or not engaging the right gear. Carrying on makes it worse.
-- زيت ناقص أو محروق ; بلف تعشيق ; كلتشات القير | Low or burnt fluid ; Shift valve ; Gearbox clutches
-+ شيك مستوى الزيت ولونه ; اقرأ باقي أعطال القير ; فحص ضغط القير عند فني | Check the fluid level and colour ; Read the other gearbox codes ; Have the pressure tested
+? الجير يزلق أو ما يعشق السرعة المطلوبة. الاستمرار يزيد الضرر. | The gearbox is slipping or not engaging the right gear. Carrying on makes it worse.
+- زيت ناقص أو محروق ; بلف تعشيق ; كلتشات الجير | Low or burnt fluid ; Shift valve ; Gearbox clutches
++ شيك مستوى الزيت ولونه ; اقرأ باقي أعطال الجير ; فحص ضغط الجير عند فني | Check the fluid level and colour ; Read the other gearbox codes ; Have the pressure tested
 @hybridbattery soon
 ? بطارية الهايبرد ضعفت أو خلاياها غير متساوية. | The hybrid battery is weak or its cells are uneven.
 - عمر البطارية ; مروحة أو فلتر تبريد البطارية مسدود ; توصيلات متأكسدة | Battery age ; Blocked battery fan or filter ; Corroded connections
@@ -233,16 +233,16 @@
 - حساس عجلة ; نقص زيت الفرامل ; مضخة أو وحدة ABS ; بطارية ضعيفة | Wheel sensor ; Low brake fluid ; ABS pump or unit ; Weak battery
 + شيك زيت الفرامل وسماكة الفحمات ; إذا الدعسة تنزل أو لمبة الفرامل الحمرا شغالة، لا تسوق ; افحص حساسات العجلات | Check the brake fluid and pads ; Do not drive if the pedal sinks or the red brake light is on ; Check the wheel sensors
 @steerangle soon
-? حساس زاوية الدركسون. نظام الثبات يحتاجه. | Steering angle sensor. Stability control needs it.
-- يحتاج معايرة بعد وزن أو فصل بطارية ; الحساس تالف ; شريط الدركسون | Needs calibration after alignment or battery work ; Failed sensor ; Clock spring
-+ سوّ وزن العجلات ; سوّ معايرة للحساس ; افحص شريط الدركسون | Check the wheel alignment ; Calibrate the sensor ; Check the clock spring
+? حساس زاوية السكان. نظام الثبات يحتاجه. | Steering angle sensor. Stability control needs it.
+- يحتاج معايرة بعد وزن أو فصل بطارية ; الحساس تالف ; شريط السكان | Needs calibration after alignment or battery work ; Failed sensor ; Clock spring
++ سوّ وزن العجلات ; سوّ معايرة للحساس ; افحص شريط السكان | Check the wheel alignment ; Calibrate the sensor ; Check the clock spring
 @eps soon
-? الدركسون الكهربائي. الدركسون ممكن يصير ثقيل فجأة. | Electric power steering. The steering may suddenly go heavy.
-- بطارية ضعيفة ; حساس عزم الدركسون ; موتور أو وحدة الدركسون | Weak battery ; Steering torque sensor ; Steering motor or unit
-+ شيك البطارية والأرضي ; شيك الفيوز ; إذا الدركسون ثقيل لا تسوق | Check the battery and ground ; Check the fuse ; Do not drive if the steering is heavy
+? السكان الكهربائي. السكان ممكن يصير ثقيل فجأة. | Electric power steering. The steering may suddenly go heavy.
+- بطارية ضعيفة ; حساس عزم السكان ; موتور أو وحدة السكان | Weak battery ; Steering torque sensor ; Steering motor or unit
++ شيك البطارية والأرضي ; شيك الفيوز ; إذا السكان ثقيل لا تسوق | Check the battery and ground ; Check the fuse ; Do not drive if the steering is heavy
 @airbag soon
 ? نظام الإيرباق فيه عطل، وممكن ما يفتح وقت الحادث. | The airbag system has a fault and may not work in a crash.
-- فيش تحت الكرسي ; شريط الدركسون ; حساس صدمة أو كيس مفتوح | Connector under the seat ; Clock spring ; Crash sensor or deployed bag
+- فيش تحت الكرسي ; شريط السكان ; حساس صدمة أو كيس مفتوح | Connector under the seat ; Clock spring ; Crash sensor or deployed bag
 + لا تقيس دائرة الإيرباق بالملتيميتر ; شيك إذا الكرسي انفك قريب ; الشغل عليه لفني مختص بعد فصل البطارية | Never test airbag circuits with a multimeter ; Ask if a seat was removed recently ; Leave it to a trained technician with the battery disconnected
 @comm soon
 ? كمبيوتر في السيارة ما رد على باقي الكمبيوترات. | One of the car's computers did not answer the others.
@@ -257,9 +257,9 @@
 - حساس أو فيش ; سلك أو فيوز ; القطعة نفسها | Sensor or connector ; Wiring or fuse ; The part itself
 + شيك البطارية والفيوزات ; افحص الأسلاك والهوزات بالعين ; امسح الكود وشوف إذا رجع | Check the battery and fuses ; Look over the wiring and hoses ; Clear the code and see if it returns
 @chassis soon
-? عطل في الفرامل أو الدركسون أو التعليق. | A fault in the brakes, steering or suspension.
-- حساس عجلة أو دركسون ; فيش أو سلك ; وحدة التحكم | Wheel or steering sensor ; Wiring or connector ; Control unit
-+ جرّب الفرامل والدركسون بهدوء قبل السواقة ; شيك زيت الفرامل ; افحص الفيوزات والأسلاك | Test the brakes and steering gently before driving ; Check the brake fluid ; Check the fuses and wiring
+? عطل في الفرامل أو السكان أو التعليق. | A fault in the brakes, steering or suspension.
+- حساس عجلة أو سكان ; فيش أو سلك ; وحدة التحكم | Wheel or steering sensor ; Wiring or connector ; Control unit
++ جرّب الفرامل والسكان بهدوء قبل السواقة ; شيك زيت الفرامل ; افحص الفيوزات والأسلاك | Test the brakes and steering gently before driving ; Check the brake fluid ; Check the fuses and wiring
 @body watch
 ? عطل في كهرباء الهيكل مثل الأبواب أو الأنوار أو المكيف. | A fault in the body electrics such as doors, lights or air conditioning.
 - فيوز ; فيش أو سلك ; القطعة نفسها | Fuse ; Wiring or connector ; The part itself
@@ -270,8 +270,8 @@
 + افحص الفيش والسلك بالعين ; قارن قراءة الحساس بالقيمة الفعلية ; بدّل الحساس إذا الأسلاك سليمة | Look over the connector and wire ; Compare the reading with the real value ; Replace the sensor if the wiring is good
 @switch watch
 ? إشارة أحد الأزرار ما توصل صح. مثبت السرعة ممكن ما يشتغل. | A button signal is not arriving correctly. Cruise control may not work.
-- الزر تالف ; شريط الدركسون ; فيش أو سلك | Failed button ; Clock spring ; Wiring or connector
-+ جرّب كل زر وشوف إذا يستجيب ; افحص فيش الدركسون ; شيك شريط الدركسون | Try each button and see if it responds ; Check the steering wheel connector ; Check the clock spring
+- الزر تالف ; شريط السكان ; فيش أو سلك | Failed button ; Clock spring ; Wiring or connector
++ جرّب كل زر وشوف إذا يستجيب ; افحص فيش السكان ; شيك شريط السكان | Try each button and see if it responds ; Check the steering wheel connector ; Check the clock spring
 @tyre soon
 ? ضغط أحد الإطارات نازل. الإطار الناقص يسخن وممكن ينفجر على السرعة. | A tyre is under-inflated. It heats up and can burst at speed.
 - مسمار أو تهريب من الجنط أو البلف ; ضغط ناقص من زمان ; حساس الضغط | Nail, or a leak at the rim or valve ; Pressure not checked for a long time ; Pressure sensor

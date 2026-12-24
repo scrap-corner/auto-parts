@@ -134,11 +134,11 @@ func system(code string) (string, Text) {
 	case code[0] == 'B':
 		return "body", Text{"كهرباء الهيكل", "Body electrics"}
 	case code[0] == 'C':
-		return "chassis", Text{"الفرامل أو الدركسون أو التعليق", "Brakes, steering or suspension"}
+		return "chassis", Text{"الفرامل أو السكان أو التعليق", "Brakes, steering or suspension"}
 	case p >= "P0A" && p <= "P0F":
 		return "hybrid", Text{"نظام الهايبرد", "Hybrid system"}
 	case p >= "P07" && p <= "P09":
-		return "gearbox", Text{"القير", "Transmission"}
+		return "gearbox", Text{"الجير", "Transmission"}
 	case p == "P06":
 		return "ecu", Text{"كمبيوتر المكينة", "Engine computer"}
 	case p == "P03":

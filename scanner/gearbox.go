@@ -5,7 +5,7 @@ package main
 // A value is shown only if the car answers with the right length and a possible temperature.
 
 func gearboxTemp(tx uint32, req []byte, size int, calc func([]byte) float64) liveItem {
-	return liveItem{key: "gearoil", name: Text{"حرارة زيت القير", "Gearbox oil temperature"}, unit: uC, part: "gearbox",
+	return liveItem{key: "gearoil", name: Text{"حرارة زيت الجير", "Gearbox oil temperature"}, unit: uC, part: "gearbox",
 		size: size, slow: true, calc: calc, addr: Addr{tx, tx + 8, -1, -1, false}, req: req, lo: -35, hi: 170}
 }
 

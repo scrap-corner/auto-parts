@@ -102,12 +102,12 @@ text{font-family:Readex,Tahoma,sans-serif;font-weight:600}
 const $=i=>document.getElementById(i),video=location.hash==='#video';
 if(video)document.body.className='video';
 const L={
-ar:{h:['بنّد السيارة وافتح الباب','المنفذ تحت الدركسون','هذا شكل المنفذ','ركّب القطعة في المنفذ','شغّل الكهرباء فقط'],
-p:['حط القير على P وشد فرامل اليد. بعدها شوف تحت الطبلون.','تلقاه غالباً فوق الدواسات. في بعض السيارات يكون جهة الوسط، أو وراء غطاء صغير.','له جهة عريضة وجهة ضيقة، وفيه 16 فتحة صغيرة.','خل العريض مقابل العريض، وادفعها بشكل مستقيم لين تثبت. لا تدفعها بقوة.','المكينة تبقى طافية. اضغط الزر بدون ما تدوس الفرامل، أو لف المفتاح إلى ON.'],
-alt:'أو هنا',main:'غالباً هنا',wide:'الجهة العريضة',slim:'الجهة الضيقة',ok:'ثبتت',or:'أو',no:'لا تدوس',pay:'فهمت، أكمل للدفع',v:'ادفع وخذ القطعة من الدرج',sm:'3 ر.ع للفحص، والتأمين 30 ر.ع يرجع بعد ما ترجّع القطعة',next:'هنا تفتح شاشة الدفع',lang:'English',step:'خطوة'},
+ar:{h:['بنّد السيارة وافتح الباب','المنفذ تحت السكان','هذا شكل المنفذ','ركّب القطعة في المنفذ','شغّل الكهرباء فقط'],
+p:['حط الجير على P وشد فرامل اليد. بعدها شوف تحت الطبلون.','تلقاه غالباً فوق الدواسات. في بعض السيارات يكون جهة الوسط، أو وراء غطاء صغير.','له جهة عريضة وجهة ضيقة، وفيه 16 فتحة صغيرة.','خل العريض مقابل العريض، وادفعها بشكل مستقيم لين تثبت. لا تدفعها بقوة.','المكينة تبقى طافية. اضغط الزر بدون ما تدوس الفرامل، أو لف المفتاح إلى ON.'],
+alt:'أو هنا',main:'غالباً هنا',wide:'الجهة العريضة',slim:'الجهة الضيقة',ok:'ثبتت',or:'أو',no:'لا تدوس',pay:'فهمت، أكمل للدفع',v:'ادفع وخذ القطعة من الدرج',sm:'العادي 4.5 ر.ع، المحترف 6 ر.ع، والتأمين 30 ر.ع يرجع مع القطعة',next:'هنا تفتح شاشة الدفع',lang:'English',step:'خطوة'},
 en:{h:["Switch off and open the driver's door",'Port: under the steering wheel','This is what it looks like','Plug the reader in','Ignition on, engine off'],
 p:['Put the car in P and set the handbrake. Then look under the dashboard.','Usually above the pedals. It may be nearer the middle or behind a cover.','It has a wide side and a narrow side, with 16 small holes.','Match wide side to wide side and push straight until it sits firmly. Do not force it.','Press the start button without touching the brake. With a key, turn it to ON.'],
-alt:'or here',main:'usually here',wide:'Wide side',slim:'Narrow side',ok:'It is in',or:'or',no:'Do not press',pay:'Got it, go to payment',v:'Pay and take the reader',sm:'Scan OMR 3. Refundable reader deposit OMR 30.',next:'The payment screen opens here',lang:'العربية',step:'Step'}};
+alt:'or here',main:'usually here',wide:'Wide side',slim:'Narrow side',ok:'It is in',or:'or',no:'Do not press',pay:'Got it, go to payment',v:'Pay and take the reader',sm:'Basic OMR 4.5, Pro OMR 6. Refundable deposit OMR 30.',next:'The payment screen opens here',lang:'العربية',step:'Step'}};
 const len=[5,7.5,5.5,8,6],at=len.map((_,i)=>len.slice(0,i).reduce((a,b)=>a+b,0)),total=len.reduce((a,b)=>a+b);
 let lang='ar',cur=-1;
 const k=(t,a,b)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,x)=>a+(b-a)*x;

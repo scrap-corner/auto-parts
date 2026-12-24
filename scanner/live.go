@@ -112,7 +112,7 @@ func oxygen(has map[byte]bool) (items []liveItem, pids []byte) {
 	return items, pids
 }
 
-var gearRatio = liveItem{key: "ratio", name: Text{"نسبة القير", "Gear ratio"}, part: "gearbox", digits: 2, size: 4, calc: func(d []byte) float64 {
+var gearRatio = liveItem{key: "ratio", name: Text{"نسبة الجير", "Gear ratio"}, part: "gearbox", digits: 2, size: 4, calc: func(d []byte) float64 {
 	if d[0]&2 == 0 {
 		return math.NaN()
 	}
@@ -601,11 +601,11 @@ func (s *liveSession) judge() {
 		case s.find("gearoil").unsure:
 			mark("gearoil", "", "هذي القراءة من مصدر واحد. قارنها بجهاز ثاني قبل ما تعتمد عليها.", "This reading comes from one source. Compare it with another tool before relying on it.")
 		case v > 130:
-			mark("gearoil", "red", "زيت القير حار جداً. وقّف السيارة وخله يبرد.", "The gearbox oil is too hot. Stop and let it cool.")
+			mark("gearoil", "red", "زيت الجير حار جداً. وقّف السيارة وخله يبرد.", "The gearbox oil is too hot. Stop and let it cool.")
 		case v > 115:
-			mark("gearoil", "yellow", "زيت القير أحر من المعتاد. خفف الحمل وشيك مستوى الزيت والتبريد.", "The gearbox oil is hotter than usual. Ease off, and check its level and cooler.")
+			mark("gearoil", "yellow", "زيت الجير أحر من المعتاد. خفف الحمل وشيك مستوى الزيت والتبريد.", "The gearbox oil is hotter than usual. Ease off, and check its level and cooler.")
 		case v < 40:
-			mark("gearoil", "", "القير لسه بارد.", "The gearbox is still cold.")
+			mark("gearoil", "", "الجير لسه بارد.", "The gearbox is still cold.")
 		default:
 			mark("gearoil", "green", "", "")
 		}
