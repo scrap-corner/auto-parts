@@ -7,7 +7,9 @@ nissan 98820 srs
 nissan 284B1 284B2 body
 nissan 284B7 284B6 power
 nissan 284E7 284U7 assist
-nissan 284U1 284U2 284Z0 284T1 gateway
+# 28438 is a front radar on some cars and a rear sensor on others, so only checked numbers are named.
+nissan 284385FA 284385HK radar
+nissan 284U1 284U2 284Z0 284T1 284T2 gateway
 nissan 31036 gearbox
 nissan 23703 23710 engine
 nissan 284A1 around

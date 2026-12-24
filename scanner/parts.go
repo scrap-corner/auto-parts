@@ -63,6 +63,11 @@ func partFamily(brand string) string {
 // partName recognises a computer by the part number, or the short system name, it gives for itself.
 func partName(brand, reports string) (kind, bool) {
 	f := partFamily(brand)
+	if n := strings.ReplaceAll(reports, "-", ""); f == "nissan" && len(n) == 10 { // the last two only mark the version
+		if k, ok := partKinds[f+" "+n[:8]]; ok {
+			return k, true
+		}
+	}
 	if re := partCode[f]; re != nil {
 		for _, m := range re.FindAllStringSubmatch(reports, -1) {
 			if k, ok := partKinds[f+" "+strings.ReplaceAll(m[1], " ", "")]; ok {

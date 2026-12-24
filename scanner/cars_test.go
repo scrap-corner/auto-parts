@@ -345,6 +345,18 @@ func TestLockedList(t *testing.T) {
 	}
 }
 
+// The altima's 71D refuses to list its faults; the answer is kept so the cause can be seen.
+func TestRefusalShown(t *testing.T) {
+	v := altima()
+	m, err := readModule(v, v.ecus[8].Addr, "Nissan")
+	if err != nil || m.Read || !strings.Contains(m.Refusal, "7F 19 22") {
+		t.Fatalf("%+v %v", m, err)
+	}
+	if m, _ = readModule(v, v.ecus[5].Addr, "Nissan"); m.Refusal != "" {
+		t.Error("refusal shown on a computer that was read:", m.Refusal)
+	}
+}
+
 // clearing a virtual car empties every computer, and a cable pulled out on the way never reports success.
 func TestClearVirtualCars(t *testing.T) {
 	fast(t)
@@ -439,7 +451,7 @@ func TestRealPartNumbers(t *testing.T) {
 		{"Honda", "36802-TYF-E050", "Front radar"}, {"Honda", "8S102-TYA-A020", "Front radar or camera"}, {"Honda", "77959-TYF-G430", "Airbag (SRS)"},
 		{"Toyota", "8821FF410500", "Front radar"}, {"Toyota", "8646FV201000 8646G2601400", "Front camera"}, {"Toyota", "F1526K007500", "Brakes (ABS)"},
 		{"Hyundai", "YG MFC AT KOR LHD 1.00 1.01 95740-F6100 161129", "Front camera"}, {"Kia", "YG__ SCC FNCUP 1.01 1.01 96400-F6000", "Front radar"},
-		{"Mazda", "TC3M-3210X-A-00", "Power steering"}, {"Nissan", "476606WK9B", "Brakes (ABS)"}, {"Nissan", "284U29HF0A", "Central gateway"},
+		{"Mazda", "TC3M-3210X-A-00", "Power steering"}, {"Nissan", "284385FA6A", "Front radar"}, {"Nissan", "284386CA2B", ""}, {"Nissan", "284T26MM0A", "Central gateway"}, {"Nissan", "476606WK9B", "Brakes (ABS)"}, {"Nissan", "284U29HF0A", "Central gateway"},
 		{"Porsche", "95B907567J", "Front radar"}, {"Volkswagen", "95B959655G", "Airbag (SRS)"}, {"Ford", "RJ6T-14H102-BBC", "Front camera"},
 		{"Chrysler", "68728727AA", ""}, {"Subaru", "afs", ""}, {"Honda", "8821FF410500", ""}, {"", "0ABC1234", ""},
 	} {

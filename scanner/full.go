@@ -44,6 +44,7 @@ type Module struct {
 	Unknown bool   `json:"unknown,omitempty"` // Name is only an address
 	Reports string `json:"reports,omitempty"` // the name the computer gave for itself
 	Clear   string `json:"clear,omitempty"`
+	Refusal string `json:"refusal,omitempty"` // what it answered instead of a fault list
 
 	addr Addr
 	how  byte // first byte of the answer that listed the faults
@@ -340,10 +341,18 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 		if d == nil || len(d) >= 3 && d[0] == 0x7F && d[2] == 0x11 {
 			missing[q[0]] = true
 		}
+		if len(d) > 0 && d[0] == 0x7F && !m.Read {
+			if s := fmt.Sprintf("% X", d); !strings.Contains(m.Refusal, s) {
+				m.Refusal = strings.TrimSpace(m.Refusal + "  " + s)
+			}
+		}
 		if codes, ok := parseModule(d, from(brand, a, kind{name, critical})); ok {
 			m.Codes, m.Read, m.how, list = codes, true, d[0], d
 			break
 		}
+	}
+	if m.Read {
+		m.Refusal = ""
 	}
 	if extended { // back to normal
 		if _, err := b.Ask(a, []byte{0x10, 1}); err != nil {
