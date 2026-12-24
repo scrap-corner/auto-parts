@@ -296,3 +296,19 @@
 ? عطل في الأنوار. | A lighting fault.
 - لمبة محروقة ; فيش أو أرضي ; حساس ارتفاع الأنوار | Burnt bulb ; Connector or ground ; Headlight level sensor
 + جرّب كل الأنوار ; بدّل اللمبة ; افحص الفيش والأرضي | Try all the lights ; Replace the bulb ; Check the connector and ground
+@blindspot watch
+? رادارات صغيرة خلف الصدام الخلفي تنبهك إذا فيه سيارة في النقطة العمياء. السيارة تمشي عادي، لكن لا تعتمد على التنبيه. | Small radars behind the rear bumper warn of cars in the blind spot. The car drives normally, but do not rely on the warning.
+- طين أو ملصق على الصدام ; ضربة أو صبغ على الصدام الخلفي ; فيش الرادار فيه ماء أو صدأ ; الرادار تالف أو يحتاج معايرة | Dirt or a sticker on the bumper ; Knock or repaint on the rear bumper ; Water or corrosion in the radar connector ; Failed radar, or it needs calibration
++ نظف الصدام الخلفي من الجهتين ; شيك تثبيت الرادار وفيشه خلف الصدام ; بعد التبديل يحتاج معايرة | Clean both sides of the rear bumper ; Check the radar mounting and connector behind the bumper ; Calibrate after replacing it
+@parksensor watch
+? حساسات في الصدام تقيس المسافة وقت الوقوف. السيارة تمشي عادي، لكن انتبه وقت الرجوع. | Bumper sensors measure distance when parking. The car drives normally, but take care when reversing.
+- حساس متسخ أو مكسور ; سلك مقطوع خلف الصدام ; حساس مصبوغ بصبغ ثقيل | Dirty or broken sensor ; Broken wire behind the bumper ; Sensor covered with thick paint
++ نظف الحساسات ; اسمع صوت كل حساس، اللي ما يطق هو التالف غالباً ; شيك الفيش والأسلاك خلف الصدام | Clean the sensors ; Listen to each one: the silent sensor is usually the bad one ; Check connectors and wires behind the bumper
+@door watch
+? كمبيوتر الباب يتحكم بالجام والقفل والمراية أو باب الشنطة الكهربائي. | This computer runs the window, lock and mirror, or the powered tailgate.
+- سلك مقطوع عند مفصل الباب ; قفل أو موتور جام تالف ; ماء داخل الباب ; بطارية ضعيفة | Broken wire at the door hinge ; Failed lock or window motor ; Water inside the door ; Weak battery
++ شيك الأسلاك عند مفصل الباب ; جرب القفل والجام والمراية ; شيك الفيوزات والبطارية | Check the wiring at the hinge ; Try the lock, window and mirror ; Check fuses and battery
+@headlight soon
+? كمبيوتر الأنوار الأمامية يتحكم بالإضاءة وارتفاع النور. لا تسوق ليل إذا النور ضعيف أو طافي. | This computer controls the headlights and their height. Do not drive at night if they are weak or off.
+- لمبة أو وحدة LED تالفة ; حساس ارتفاع السيارة مكسور ; ماء داخل الشمعة ; فيش أو سلك | Failed bulb or LED unit ; Broken ride height sensor ; Water inside the lamp ; Wiring or connector
++ شغل كل الأنوار وشيكها ; شيك حساس الارتفاع عند المقصات ; شيك الفيوزات والفيش | Switch on every light and check it ; Check the height sensor at the suspension arm ; Check fuses and connectors

@@ -270,7 +270,7 @@ func TestQuestions(t *testing.T) {
 }
 
 func TestMakers(t *testing.T) {
-	for v, want := range map[string]string{"1C4": "chrysler", "2C3": "chrysler", "WBA": "bmw", "KNA": "hyundai", "JN1": "nissan", "1G1": "gm", "WVW": "vw", "WDD": "", "6T1": "toyota"} {
+	for v, want := range map[string]string{"1C4": "chrysler", "2C3": "chrysler", "WBA": "bmw", "KNA": "hyundai", "JN1": "nissan", "1G1": "gm", "WVW": "vw", "WDD": "mercedes", "6T1": "toyota"} {
 		if m := maker(v + "00000000000000"); m.EN == "" || family(m.EN) != want {
 			t.Error(v, m, family(m.EN))
 		}

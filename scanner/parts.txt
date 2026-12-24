@@ -1,0 +1,249 @@
+# What a computer's own part number, or the short name it reports, says about it.
+# Each line: maker family, one or more part groups (or =WORDS), then the name of a kind in modules.go.
+# "none" marks a word that means different things. Sources: opendbc (MIT), makers' and dealers' parts
+# catalogues, published diagnostic logs. Numbers that sources disagree on are left out.
+
+nissan 98820 srs
+nissan 284B1 284B2 body
+nissan 284B7 284B6 power
+nissan 284E7 284U7 assist
+nissan 284U1 284U2 284Z0 284T1 gateway
+nissan 31036 gearbox
+nissan 23703 23710 engine
+nissan 284A1 around
+nissan 28532 parksens
+nissan 47660 abs
+nissan 28500 28501 eps
+nissan 24810 meter
+nissan 27760 climate
+nissan 28185 25915 28231 28387 radio
+nissan 285E1 28595 key
+nissan 28590 28591 immo
+nissan 40720 tyres
+nissan 33084 41650 awd
+nissan 284K0 284K1 284N0 blind
+nissan 28565 98800 seat
+nissan 284G3 camera
+nissan 284P1 sound
+nissan 237F0 valves
+
+toyota 88162 blind
+toyota 88210 8821F radar
+toyota 88150 88151 881C0 assist
+toyota 8646C 8646F 8646G camera
+toyota 86790 parkcam
+toyota 86792 parkassist
+toyota 89340 parksens
+toyota 89990 key
+toyota 89780 89784 immo
+toyota 89170 srs
+toyota 89650 8965B eps
+toyota 89540 89541 44050 F1526 89630 abs
+toyota 47050 89680 booster
+toyota 89681 89981 hybrid
+toyota 89220 89221 body
+toyota 89222 door
+toyota 84040 driverdoor
+toyota 68910 tailgate
+toyota 89533 awd
+toyota 89660 89661 89663 8966A engine
+toyota 89769 89760 tyres
+toyota 89960 8596A 85967 headlights
+toyota 88650 climate
+toyota 83800 meter
+toyota 89111 gateway
+toyota 86100 radio
+toyota 86741 telematics
+toyota 89245 8924B angle
+toyota =BSM blind
+
+honda 36802 36803 8S302 radar
+honda 36936 blindleft
+honda 36931 blindright
+honda 36160 camera
+honda 36161 8S102 frontassist
+honda 38809 38800 body
+honda 38890 38897 gateway
+honda 38320 38329 key
+honda 39670 39680 parksens
+honda 79610 climate
+honda 39530 rearcam
+honda 74970 tailgate
+honda 48310 awd
+honda 57110 57111 57114 39770 abs
+honda 46114 39494 booster
+honda 39980 39990 eps
+honda 77960 77959 srs
+honda 39350 tyres
+honda 78100 meter
+honda 78209 hud
+honda 39100 39101 radio
+honda 54008 shifter
+honda 28101 28102 28103 gearbox
+honda 1K000 1B000 motor
+
+hyundai 99110 96400 radar
+hyundai 99210 99211 95740 95895 camera
+hyundai 99140 95811 blindleft
+hyundai 99150 blindright
+hyundai 99240 rearcam
+hyundai 99910 parkassist
+hyundai 99810 assist
+hyundai 99960 95770 around
+hyundai 95910 srs
+hyundai 95400 body
+hyundai 95480 key
+hyundai 95470 tailgate
+hyundai 95447 47800 awd
+hyundai 954A1 gearbox
+hyundai 95450 88196 seat
+hyundai 95700 95720 parksens
+hyundai 97250 climate
+hyundai 94003 meter
+hyundai 96160 96560 radio
+hyundai 96370 amplifier
+hyundai 96390 sound
+hyundai 95560 charger
+hyundai 95610 suspension
+hyundai 91950 91940 power
+hyundai 95800 tyres
+hyundai 59700 parkbrake
+hyundai 92170 92190 headlights
+hyundai 93480 angle
+hyundai 37513 hybridbattery
+hyundai 36600 hybrid
+hyundai 42950 42951 42910 shifter
+hyundai 58910 58920 58520 abs
+hyundai 56300 56310 56340 56370 57700 eps
+hyundai =SCC =RDR radar
+hyundai =MFC =LKA =LKAS =CMR camera
+hyundai =MDPS eps
+hyundai =IEB abs
+hyundai =ACU srs
+hyundai =IBU =IGPM body
+
+ford 14D049 9G768 9E731 radar
+ford 14C689 blind
+ford 14H102 14F397 19H406 camera
+ford 2D053 abs
+ford 14D003 eps
+ford 14B321 srs
+ford 10849 meter
+ford 15604 body
+ford 14B476 power
+ford 15K866 parksens
+ford 14G371 14G370 14G670 19C107 radio
+ford 14B533 14B531 14B534 door
+ford 14F642 14H474 gateway
+ford 14G087 14G229 telematics
+ford 19980 climate
+ford 14C708 seat
+ford 7E453 awd
+ford 14B673 tailgate
+ford 18B849 amplifier
+ford 19H332 trailer
+ford 13C788 headlights
+ford 3F791 column
+ford =IPMA camera
+ford =SOD =SODL =SODR blind
+ford =PAM parksens
+ford =RCM srs
+ford =APIM radio
+
+mazda 67XK2 frontassist
+mazda 437K2 abs
+mazda 3210X eps
+mazda 188K2 engine
+mazda 21PS1 gearbox
+mazda 67Y30 blind
+mazda 57K30 srs
+mazda 55430 55471 meter
+mazda 61190 climate
+mazda 675X0 body
+mazda 675U0 675DZ key
+mazda 67UU0 67UC1 parksens
+mazda 66UU0 around
+mazda 67RC0 parkcam
+mazda 669C0 radio
+mazda 626H0 tailgate
+mazda 189R0 awd
+mazda 67XA0 67XA1 radar
+mazda =BSM blind
+
+mitsubishi 8638A289 8638A195 8638A471 8638A147 blind
+mitsubishi 8651A220 parksens
+
+subaru 87611 blind
+subaru 87501 camera
+subaru 88281 body
+
+vw 907566 907568 907686 blind
+vw 907572 907567 907561 radar
+vw 980654 980653 camera
+vw 919298 parkassist
+vw 919294 919475 919283 parksens
+vw 980556 rearcam
+vw 907556 around
+vw 907530 907468 gateway
+vw 937084 959433 body
+vw 959593 959793 959701 driverdoor
+vw 959592 959792 959702 passengerdoor
+vw 959795 959703 door
+vw 959435 959434 key
+vw 953507 953549 953569 953501 column
+vw 907044 climate
+vw 920791 meter
+vw 035020 035842 radio
+vw 907383 trailer
+vw 959760 seat
+vw 907357 941329 headlights
+vw 907273 tyres
+vw 907554 525130 awd
+vw 959107 827383 tailgate
+vw 907801 parkbrake
+vw 907379 614517 abs
+vw 959655 srs
+vw 909143 909144 910143 907144 907145 eps
+vw 927156 927158 gearbox
+vw 907553 910553 907376 907777 suspension
+vw 035284 035285 telematics
+vw 035456 035465 amplifier
+vw 907547 980552 night
+vw =PDC parksens
+vw =SWA blind
+
+mercedes 431 abs
+mercedes =PDC parksens
+bmw =PDC parksens
+bmw =KAFAS camera
+bmw =TRSVC around
+
+any =ACC radar
+any =BSD =BSW =BLIS blind
+any =LKAS =LDW camera
+any =AVM =SVM =AROUNDVIEW around
+any =RVC rearcam
+any =SONAR parksens
+any =TPMS =RDKS tyres
+any =EPB parkbrake
+any =ABS =ESP =ESC abs
+any =EPS =PSCM eps
+any =SRS =AIRBAG =AIRBAGVW srs
+any =HVAC =CLIMATE =CLIMATRONIC climate
+any =BCM body
+any =GATEWAY =CGW gateway
+any =KESSY =PEPS key
+any =IMMO =IMMOBILIZER =IMMOBILISER immo
+any =CLUSTER =KOMBI meter
+any =AUDIO =RADIO =NAVI =NAVIGATION radio
+any =AMPLIFIER amplifier
+any =TELEMATICS telematics
+any =TAILGATE =LIFTGATE =PLG tailgate
+any =SUNROOF roof
+any =TRAILER =ANHAENGER trailer
+any =HEADLAMP =AFS =AFLS headlights
+any =HUD hud
+any =AWD =HALDEX awd
+any =TCM gearbox
+any =VESS =AVAS sound
+volvo =BCM none

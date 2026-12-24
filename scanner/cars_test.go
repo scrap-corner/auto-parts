@@ -217,6 +217,48 @@ func w205() *virtual {
 	return v
 }
 
+// kia, golf and the others below carry computers known by address, by part number or by neither.
+func kia() *virtual {
+	return car("KNAXPR0G0DEM00001", uds(0x7D0, 0x7D8, ""), uds(0x7B7, 0x7BF, "C1100009"), uds(0x7B1, 0x7B9, ""),
+		uds(0x7A2, 0x7AA, "", "F100", "\x00\x00DL3 PTG  1.00 1.01 95470-L2000   "), uds(0x7A6, 0x7AE, "", "F187", "99150-L3000"),
+		uds(0x7A8, 0x7B0, "", "F187", "95420-L2000"))
+}
+
+func golf() *virtual {
+	return car("WVWXPR0G0DEM00001", uds(0x757, 0x7C1, ""), uds(0x74E, 0x7B8, "C1100009"), uds(0x70A, 0x774, ""), uds(0x74A, 0x7B4, ""),
+		uds(0x769, 0x7D3, ""), uds(0x75B, 0x7C5, "", "F197", "MODULE X", "F187", "5Q0 907 556 B"), uds(0x75C, 0x7C6, "", "F197", "Airbag VW20"),
+		uds(0x75D, 0x7C7, "", "F187", "5Q0907951"))
+}
+
+func ford() *virtual {
+	return car("1FTXPR0G0DEM00001", uds(0x7C4, 0x7CC, "C1100009"), uds(0x7C6, 0x7CE, ""), uds(0x736, 0x73E, ""), uds(0x764, 0x76C, ""),
+		uds(0x751, 0x759, "", "F113", "ML3T-14B673-AB"))
+}
+
+func accord() *virtual {
+	return car("1HGXPR0G0DEM00001", uds(0x18DAB0F1, 0x18DAF1B0, ""), uds(0x18DA77F1, 0x18DAF177, "", "F181", "36936-TVA-A010\x00\x00"),
+		uds(0x18DA78F1, 0x18DAF178, "", "F181", "39670-TVA-A110\x00\x00"))
+}
+
+func camry() *virtual {
+	x := uds(0x750, 0x758, "", "F181", "\x01881624702100\x00\x00")
+	x.Ext, x.RxExt = 0x55, 0x55
+	return car("4T1XPR0G0DEM00001", uds(0x7D1, 0x7D9, ""), x)
+}
+
+// outlander answers on unrelated addresses, and its bus is not quiet.
+func outlander() *virtual {
+	v := car("JA4XPR0G0DEM00001", uds(0x620, 0x504, ""), uds(0x784, 0x785, ""), uds(0x7A8, 0x7B0, "", "F187", "8638A289"))
+	v.noise = []uint32{0x180, 0x6A1}
+	return v
+}
+
+// Makers without a table: a computer that states its system in plain letters still gets a name.
+func volvo() *virtual {
+	return car("YV1XPR0G0DEM00001", uds(0x7A8, 0x7B0, "", "F197", "ACC_RADAR"), uds(0x7A9, 0x7B1, "", "F197", "BCM"),
+		uds(0x7AA, 0x7B2, "", "F197", "TRAILER2"), uds(0x7AB, 0x7B3, "", "F197", "\x01q afs \x90"))
+}
+
 func TestVirtualCars(t *testing.T) {
 	fast(t)
 	for name, c := range map[string]struct {
@@ -235,6 +277,16 @@ func TestVirtualCars(t *testing.T) {
 		"bmw e90": {e90(), `6F1/00=Body computer[A6CF: Air quality sensor (AUC)] 6F1/12=Engine[2A82: Intake VANOS stiff or jammed; 480A: Diesel particulate filter blocked] ` +
 			`6F1/29=Brakes (ABS)[5DE0: Front brake pad wear sensor] 6F1/40=Body and key computer (CAS/FEM)[A0B2: CAS computer power supply] ` +
 			`6F1/60=Instrument cluster[] 6F1/72=Lights and body electronics (FRM/REM)[9CAC: Brake light switch; E594: Steering angle message missing]`},
+		"kia": {kia(), `7D0=Front radar[] 7B7=Blind spot monitor[U0110: Lost communication with the electric drive motor] 7B1=Parking assist[] ` +
+			`7A2=Tailgate[] 7A6=Blind spot monitor, right[] 7A8=Computer 7A8[]`},
+		"golf": {golf(), `757=Front radar[] 74E=Blind spot monitor[U0110: Lost communication with the electric drive motor] 70A=Parking sensors[] ` +
+			`74A=Driver door[] 769=Rear camera[] 75B=Parking cameras[] 75C=Airbag (SRS)[] 75D=Computer 75D[]`},
+		"ford": {ford(), `7C4=Blind spot monitor, left[U0110: Lost communication with the electric drive motor] 7C6=Blind spot monitor, right[] ` +
+			`736=Parking sensors[] 764=Front radar[] 751=Tailgate[]`},
+		"accord":    {accord(), `18DAB0F1=Front radar[] 18DA77F1=Blind spot monitor, left[] 18DA78F1=Parking sensors[]`},
+		"camry":     {camry(), `7D1=Brakes (ABS)[] 750/55=Blind spot monitor[]`},
+		"outlander": {outlander(), `620=Body computer[] 784=Brakes (ABS)[] 7A8=Blind spot monitor[]`},
+		"volvo":     {volvo(), `7A8=Front radar[] 7A9=Computer 7A9[] 7AA=Trailer module[] 7AB=Computer 7AB[]`},
 		"mercedes w205": {w205(), `7E0=Engine[P0100: Mass air flow sensor circuit fault] 7E1=Transmission[] ` +
 			`6A0=Brakes (ABS)[U0100: Lost communication with the engine] 6B0=Computer 6B0[] 6C0=Computer 6C0[P1FFF-FF: Manufacturer-specific code: Engine]`},
 	} {
@@ -297,7 +349,7 @@ func TestLockedList(t *testing.T) {
 func TestClearVirtualCars(t *testing.T) {
 	fast(t)
 	save := func(*FullReport) error { return nil }
-	for name, build := range map[string]func() *virtual{"altima": altima, "f30": f30, "e90": e90, "w205": w205} {
+	for name, build := range map[string]func() *virtual{"altima": altima, "f30": f30, "e90": e90, "w205": w205, "kia": kia, "golf": golf, "ford": ford, "outlander": outlander} {
 		ready := func() (*virtual, *FullReport) {
 			v := build()
 			r, err := drive(v)
@@ -377,6 +429,40 @@ func TestDamagedAnswers(t *testing.T) {
 		b, err := json.Marshal(r)
 		if err != nil || !bytes.Contains(b, []byte(`"modules"`)) {
 			t.Fatal(seed, err)
+		}
+	}
+}
+
+// These numbers were read from real cars and are listed by the opendbc project.
+func TestRealPartNumbers(t *testing.T) {
+	for _, c := range [][3]string{
+		{"Honda", "36802-TYF-E050", "Front radar"}, {"Honda", "8S102-TYA-A020", "Front radar or camera"}, {"Honda", "77959-TYF-G430", "Airbag (SRS)"},
+		{"Toyota", "8821FF410500", "Front radar"}, {"Toyota", "8646FV201000 8646G2601400", "Front camera"}, {"Toyota", "F1526K007500", "Brakes (ABS)"},
+		{"Hyundai", "YG MFC AT KOR LHD 1.00 1.01 95740-F6100 161129", "Front camera"}, {"Kia", "YG__ SCC FNCUP 1.01 1.01 96400-F6000", "Front radar"},
+		{"Mazda", "TC3M-3210X-A-00", "Power steering"}, {"Nissan", "476606WK9B", "Brakes (ABS)"}, {"Nissan", "284U29HF0A", "Central gateway"},
+		{"Porsche", "95B907567J", "Front radar"}, {"Volkswagen", "95B959655G", "Airbag (SRS)"}, {"Ford", "RJ6T-14H102-BBC", "Front camera"},
+		{"Chrysler", "68728727AA", ""}, {"Subaru", "afs", ""}, {"Honda", "8821FF410500", ""}, {"", "0ABC1234", ""},
+	} {
+		if k, _ := partName(c[0], c[1]); k.EN != c[2] {
+			t.Errorf("%s %s: %q, want %q", c[0], c[1], k.EN, c[2])
+		}
+	}
+}
+
+func TestEveryKindIsComplete(t *testing.T) {
+	seen := map[string]string{}
+	for w, k := range kinds {
+		if w == "none" {
+			continue
+		}
+		if k.AR == "" || k.EN == "" || seen[k.EN] != "" || seen[k.AR] != "" {
+			t.Error(w, k, seen[k.EN], seen[k.AR])
+		}
+		seen[k.EN], seen[k.AR] = w, w
+	}
+	for n, g := range moduleGuide {
+		if guides[g].meaning.AR == "" || guides[g].meaning.EN == "" {
+			t.Error(n, "has no guide", g)
 		}
 	}
 }

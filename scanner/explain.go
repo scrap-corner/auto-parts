@@ -114,7 +114,10 @@ type source struct {
 var moduleGuide = map[string]string{
 	kTrans.EN: "gearbox", kHybrid.EN: "hybrid", kBattery.EN: "hybridbattery", kMotor.EN: "hybrid", kABS.EN: "abs",
 	kPark.EN: "abs", kBooster.EN: "abs", kSRS.EN: "airbag", kEPS.EN: "eps", kAngle.EN: "steerangle", kKey.EN: "immob",
-	kImmo.EN: "immob", kCamera.EN: "camera", kRadar.EN: "assist", kAssist.EN: "assist", kBlind.EN: "assist", kTyres.EN: "tyresensor",
+	kImmo.EN: "immob", kCamera.EN: "camera", kRadar.EN: "assist", kFront.EN: "assist", kAssist.EN: "assist",
+	kBlind.EN: "blindspot", kBlindL.EN: "blindspot", kBlindR.EN: "blindspot", kSonar.EN: "parksensor", kParking.EN: "parksensor",
+	kAround.EN: "camera", kParkCam.EN: "camera", kRearCam.EN: "camera", kDoor.EN: "door", kDoorD.EN: "door", kDoorP.EN: "door",
+	kDoors.EN: "door", kLamps.EN: "headlight", kDamping.EN: "chassis", kTyres.EN: "tyresensor",
 	"Stability management (ICM)": "abs", "Active anti-roll bars (ARS)": "chassis",
 }
 

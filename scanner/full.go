@@ -216,6 +216,12 @@ func questions(wide bool, brand string, quiet bool) (qs []question) {
 		add(0x700, 0x7FF)
 		if quiet {
 			add(0x600, 0x6FF)
+			break
+		}
+		for id := uint32(0x600); id < 0x700; id++ { // on a busy bus, only the ones known for this maker
+			if _, ok := brandModules[family(brand)][place{id, -1}]; ok {
+				add(id, id)
+			}
 		}
 	}
 	return qs
@@ -347,11 +353,11 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 	if known {
 		return m, nil
 	}
-	var err error
-	if m.Reports, err = ownName(b, m, brand); err != nil {
+	k, ok, err := ownName(b, &m, brand)
+	if err != nil {
 		return m, err
 	}
-	if k, ok := partName(brand, m.Reports); ok {
+	if ok {
 		m.Name, m.Unknown = k.Text, false
 		if m.Read { // the name decides how serious the faults are and how they are explained
 			m.Codes, _ = parseModule(list, from(brand, a, k))
@@ -360,38 +366,39 @@ func readModule(b Bus, a Addr, brand string) (Module, error) {
 	return m, nil
 }
 
-// ownName asks a computer what it is called: system name, then part, hardware and software numbers.
-func ownName(b Bus, m Module, brand string) (string, error) {
-	qs := [][]byte{{0x22, 0xF1, 0x97}, {0x22, 0xF1, 0x87}, {0x22, 0xF1, 0x91}, {0x22, 0xF1, 0x88}}
-	if strings.HasPrefix(brand, "Mercedes") { // its part number sits here on many cars
-		qs = append(qs, []byte{0x22, 0xF1, 0x11})
-	}
-	if m.how == 0x58 {
-		qs = [][]byte{{0x1A, 0x97}, {0x1A, 0x87}}
-	}
-	for _, q := range qs {
+// ownName asks a computer what it is called, until an answer says what the computer does.
+// Without one it keeps the first readable answer.
+func ownName(b Bus, m *Module, brand string) (kind, bool, error) {
+	for _, q := range partQuestions(brand, m.how == 0x58) {
 		d, err := b.Ask(m.addr, q)
 		if err != nil {
-			return "", err
+			return kind{}, false, err
 		}
 		trace("%s > % X < % X", m.ID, q, d)
 		if len(d) == 0 {
-			return "", nil
+			break
 		}
 		if d[0] != q[0]+0x40 || len(d) <= len(q) {
 			continue
 		}
-		s := strings.TrimSpace(strings.Map(func(r rune) rune {
+		s := strings.Join(strings.Fields(strings.Map(func(r rune) rune {
 			if r < 32 || r > 126 {
 				return ' '
 			}
 			return r
-		}, string(d[len(q):])))
-		if len(s) >= 3 && len(s) <= 40 && strings.Trim(s, "0 ") != "" { // a blank number is all zeros
-			return s, nil
+		}, string(d[len(q):]))), " ")
+		if len(s) < 3 || len(s) > 64 || strings.Trim(s, "0 ") == "" { // a blank number is all zeros
+			continue
+		}
+		k, ok := partName(brand, s)
+		if ok || m.Reports == "" {
+			m.Reports = s
+		}
+		if ok {
+			return k, true, nil
 		}
 	}
-	return "", nil
+	return kind{}, false, nil
 }
 
 // scanEngine reads the engine, and still succeeds on cars whose engine computer keeps its

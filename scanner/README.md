@@ -13,6 +13,8 @@
 ## الحدود
 - السيارات القديمة (K-line وJ1850 VPW) فحص مكينة فقط. فورد القديمة (J1850 PWM) غير مدعومة.
 - «فحص كامل» يدوّر على كل الكمبيوترات اللي ترد على منفذ OBD ويقرأ أعطالها.
+- اسم الكمبيوتر يطلع من عنوانه، أو من رقم القطعة، أو من الاسم اللي يقوله عن نفسه. إذا المصادر مختلفة عليه، يظهر رقمه بدون اسم.
+- الأسماء من قوائم وكتالوجات منشورة، مش من أدلة الشركات، وأغلب الشركات لم تُجرب بعد على سيارة حقيقية.
 - بعد الفحص الكامل، المسح يشمل كل كمبيوتر فيه أعطال. بدون برمجة. الكمبيوتر اللي يرفض المسح يظهر اسمه.
 - دودج وجيب وكرايسلر 2018 وأحدث تمنع المسح بدون جهاز مصرح. مرسيدس الجديدة ومثلها ممكن ما ترد إلا على فحص المكينة.
 - السيارات الكهربائية خارج النطاق.
@@ -48,6 +50,11 @@ Every code has a built-in explanation: meaning, likely causes and what to check 
 in `guides.txt` and `codes.txt`. Manufacturer-specific codes get a general explanation of the system.
 Some Nissan and BMW codes are named exactly; those come from search results for bulletins, service manuals and forums and were
 not checked against the original manuals. BMW codes are shown in BMW's own hex form. No Mercedes address list was found, so
-most Mercedes computers show only their address and part number. `cars_test.go` scans virtual Nissan, BMW and Mercedes cars.
+most Mercedes computers show only their address and part number.
+
+A computer is named in three ways: by its address (`modules.go`), by the part number it reports, or by a plain system name it
+reports, such as ACC or TPMS (`parts.txt`). The last one works for every maker. Numbers that sources disagree on are left out, and
+such a computer shows its address and own number instead. The names come from public lists and parts catalogues, not from the
+makers' service manuals. `cars_test.go` scans virtual cars of eleven kinds; most makes have not been tried on a real car.
 
 Module addresses come from the opendbc project (MIT licence) and from lists published by car owners.
