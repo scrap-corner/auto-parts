@@ -22,6 +22,13 @@
 - فحص المكينة والفحص الكامل اشتغلوا بجهاز RLink على سيارة حقيقية. مسح باقي الكمبيوترات لم يُختبر بعد على سيارة حقيقية.
 - كل فحص ينحفظ معه سجل الاتصال، حتى لو فشل، عشان نعرف السبب.
 
+## اللايف داتا
+- زر «لايف داتا» يعرض قراءات المكينة والقير وهي شغالة، مع رسم وأقل وأعلى رقم. قراءة فقط، ما يغير شي في السيارة.
+- قراءات المكينة تستخدم نظام OBD القياسي، فتشتغل على كل الشركات. كل سيارة تعطي اللي تدعمه.
+- القير: نسبة القير إذا السيارة تعطيها، والدوران مقابل السرعة، وحرارة الزيت في تويوتا وفورد ومازدا وGM وهوندا.
+- حرارة القير في نيسان وفولكس واجن وBMW ومرسيدس وسوبارو من مصدر واحد، فتظهر مع ملاحظة وبدون لون. هيونداي وكيا وكرايسلر وميتسوبيشي: المصادر مختلفة، فما نعرضها.
+- لم تُجرب بعد على سيارة حقيقية. الملخص ينحفظ في `XProg-Reports`.
+
 ## شرح الأعطال
 كل كود له شرح داخل البرنامج: المعنى والأسباب المحتملة ومن وين تبدأ الفحص. يشتغل بدون إنترنت. الشروحات في `guides.txt` و`codes.txt`.
 الكود الخاص بالشركة ياخذ شرح عام للنظام، ومعناه الدقيق في دليل الشركة.
@@ -45,6 +52,10 @@ Reads and clears fault codes from the car's computers through a J2534 device suc
 The full scan finds every computer that answers on the OBD port and reads its faults. After
 it, clearing covers every computer that reported faults. Older K-line and J1850 VPW cars get an engine scan only. No programming. The engine scan
 worked with an RLink on a real Toyota, and the full scan ran on a real car. Clearing the other computers has not been tried on a real car yet.
+
+Live data shows engine and gearbox values while the engine runs. It only reads. Engine values use the standard OBD list, so they
+work for every maker, as far as each car supports them. Gearbox temperature has no standard number; `gearbox.go` holds what
+published lists give. Values from one source carry a warning and no colour. None of this has been tried on a real car yet.
 
 Every code has a built-in explanation: meaning, likely causes and what to check first. It works offline. The texts are
 in `guides.txt` and `codes.txt`. Manufacturer-specific codes get a general explanation of the system.

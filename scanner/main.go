@@ -35,6 +35,9 @@ type app struct {
 	last   *FullReport
 	settle time.Duration
 
+	liveMu sync.Mutex // guards live
+	live   *liveSession
+
 	stepMu sync.Mutex
 	step   string // what a full scan is doing now
 	pct    int
@@ -100,7 +103,7 @@ type request struct {
 // car wraps work that talks to the car: one job at a time, with its conversation logged.
 func (a *app) car(path string, do func(request) (any, error)) func(request) (any, error) {
 	return func(q request) (any, error) {
-		a.mu.Lock()
+		a.take()
 		defer a.mu.Unlock()
 		traceLog = nil
 		out, err := do(q)
@@ -191,6 +194,9 @@ func (a *app) routes(host string) http.Handler {
 	m.HandleFunc("/api/scan", a.api(a.car("/api/scan", a.scan)))
 	m.HandleFunc("/api/full", a.api(a.car("/api/full", a.full)))
 	m.HandleFunc("/api/clear", a.api(a.car("/api/clear", a.clear)))
+	m.HandleFunc("/api/live/start", a.api(a.liveStart))
+	m.HandleFunc("/api/live/data", a.api(a.liveData))
+	m.HandleFunc("/api/live/stop", a.api(a.liveStop))
 	m.HandleFunc("/api/progress", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("X-Token") != a.token {
 			http.Error(w, "forbidden", http.StatusForbidden)
