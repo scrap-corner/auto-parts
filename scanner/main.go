@@ -3,7 +3,7 @@ package main
 
 import (
 	"crypto/rand"
-	_ "embed"
+	"embed"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -22,6 +22,9 @@ import (
 
 //go:embed ui.html
 var page string
+
+//go:embed fonts/*.woff2
+var fonts embed.FS
 
 //go:embed logo.webp
 var logo []byte
@@ -205,6 +208,10 @@ func (a *app) routes(host string) http.Handler {
 		a.stepMu.Lock()
 		defer a.stepMu.Unlock()
 		json.NewEncoder(w).Encode(map[string]any{"step": a.step, "pct": a.pct})
+	})
+	m.HandleFunc("/fonts/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "font/woff2")
+		http.ServeFileFS(w, r, fonts, r.URL.Path)
 	})
 	m.HandleFunc("/logo.webp", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "image/webp")
