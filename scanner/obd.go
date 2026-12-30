@@ -47,6 +47,7 @@ type Report struct {
 	Time       string   `json:"time"`
 	Adapter    string   `json:"adapter"`
 	VIN        string   `json:"vin"`
+	VINTyped   bool     `json:"vinTyped,omitempty"` // a person entered it, because the car did not send it
 	Maker      Text     `json:"maker"`
 	MIL        bool     `json:"mil"`
 	Codes      []Code   `json:"codes"`
@@ -125,11 +126,43 @@ func validVIN(b []byte) string {
 	return ""
 }
 
+// errNeedVIN makes the page ask for the number, or for another try.
+var errNeedVIN = say("السيارة ما أرسلت رقم الشاصي.", "The car did not send its chassis number.")
+
+// typedVIN cleans a number that a person entered. The letters I, O and Q are never used.
+func typedVIN(s string) (string, error) {
+	v := validVIN([]byte(strings.ToUpper(strings.Join(strings.Fields(s), ""))))
+	if v == "" || strings.ContainsAny(v, "IOQ") {
+		return "", say("رقم الشاصي 17 خانة، أرقام وحروف إنجليزية، وما فيه الحروف I و O و Q.", "A chassis number has 17 letters and digits, and never I, O or Q.")
+	}
+	return v, nil
+}
+
+// identify reads the chassis number. The typed one is used only when the car sends none.
+func (r *Report) identify(l Link, typed string) (err error) {
+	r.VIN, err = readVIN(l)
+	if r.VIN == "" && typed != "" {
+		r.VIN, r.VINTyped = typed, true
+	}
+	r.Maker = maker(r.VIN)
+	return err
+}
+
+// readVIN asks twice, because some cars miss the first question.
 func readVIN(l Link) (string, error) {
+	v, err := askVIN(l)
+	if v == "" && err == nil {
+		v, err = askVIN(l)
+	}
+	return v, err
+}
+
+func askVIN(l Link) (string, error) {
 	rs, err := l.Request([]byte{9, 2})
 	if err != nil {
 		return "", err
 	}
+	trace("vin > 09 02 < %X", rs)
 	for _, r := range positive(rs, 9, 2) {
 		if len(r.Data) > 1 {
 			if v := validVIN(r.Data[1:]); v != "" {
@@ -141,6 +174,7 @@ func readVIN(l Link) (string, error) {
 	if rs, err = l.Request([]byte{0x22, 0xF1, 0x90}); err != nil {
 		return "", err
 	}
+	trace("vin > 22 F1 90 < %X", rs)
 	for _, r := range positive(rs, 0x22, 0xF1) {
 		if len(r.Data) > 1 && r.Data[0] == 0x90 {
 			if v := validVIN(r.Data[1:]); v != "" {
@@ -204,7 +238,8 @@ func readRPM(l Link) (*int, error) {
 
 var errNoList = say("السيارة اتصلت، لكنها ما أرسلت قائمة الأعطال. حاول مرة ثانية.", "The car connected but did not send its fault list. Try again.")
 
-func scan(l Link) (*Report, error) {
+// scan reads the engine computer. typed is a chassis number entered by hand, or empty.
+func scan(l Link, typed string) (*Report, error) {
 	rep := &Report{Time: time.Now().Format("2006-01-02 15:04"), Adapter: l.Name(), Codes: []Code{}, Unread: []string{}}
 	st, err := pid(l, 1, 4)
 	if err != nil {
@@ -228,10 +263,9 @@ func scan(l Link) (*Report, error) {
 			}
 		}
 	}
-	if rep.VIN, err = readVIN(l); err != nil {
+	if err = rep.identify(l, typed); err != nil {
 		return nil, err
 	}
-	rep.Maker = maker(rep.VIN)
 	for _, m := range []struct {
 		svc   byte
 		state string

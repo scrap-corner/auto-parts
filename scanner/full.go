@@ -412,13 +412,11 @@ func ownName(b Bus, m *Module, brand string) (kind, bool, error) {
 
 // scanEngine reads the engine, and still succeeds on cars whose engine computer keeps its
 // standard data to itself, because the other computers can be read anyway.
-func scanEngine(l Link, b Bus) (*Report, error) {
-	eng, err := scan(l)
+func scanEngine(l Link, b Bus, typed string) (*Report, error) {
+	eng, err := scan(l, typed)
 	if err == errNoCar && b != nil && b.CAN() {
 		eng = &Report{Time: time.Now().Format("2006-01-02 15:04"), Adapter: l.Name(), Codes: []Code{}, Unread: []string{}, NoEngine: true}
-		if eng.VIN, err = readVIN(l); err == nil {
-			eng.Maker = maker(eng.VIN)
-		}
+		err = eng.identify(l, typed)
 	}
 	if err == errNoList && b != nil && b.CAN() {
 		eng.NoEngine = true
@@ -430,13 +428,15 @@ func scanEngine(l Link, b Bus) (*Report, error) {
 	return eng, nil
 }
 
-func fullScan(l Link, progress func(string, int)) (*FullReport, error) {
+// fullScan asks for the chassis number before the long search, because the maker decides where to
+// look. noVIN goes on without it.
+func fullScan(l Link, typed string, noVIN bool, progress func(string, int)) (*FullReport, error) {
 	b, ok := l.(Bus)
 	if !ok {
 		return nil, errNoFull
 	}
 	progress("engine", 0)
-	eng, err := scanEngine(l, b)
+	eng, err := scanEngine(l, b, typed)
 	if err != nil {
 		return nil, err
 	}
@@ -445,6 +445,9 @@ func fullScan(l Link, progress func(string, int)) (*FullReport, error) {
 	}
 	if err := stopped(l); err != nil {
 		return nil, err
+	}
+	if eng.VIN == "" && !noVIN {
+		return nil, errNeedVIN
 	}
 	rep := &FullReport{Engine: eng, Modules: []Module{}}
 	if !b.CAN() {

@@ -10,6 +10,10 @@
 
 التقارير تنحفظ في مجلد `XProg-Reports` داخل مجلد المستخدم، وفيها رقم الشاصي.
 
+## إذا رقم الشاصي ما انقرأ
+البرنامج يحاول مرتين بنفسه. إذا ما وصل الرقم يعطيك ثلاثة خيارات: أعد الاتصال بالسيارة، أو ادخل الرقم يدوياً، أو كمّل بدونه.
+الرقم المدخل يدوياً ينكتب في التقرير أنه يدوي. وإذا السيارة أرسلت رقم مختلف وقت المسح، البرنامج يوقف وما يمسح.
+
 ## الحدود
 - السيارات القديمة (K-line وJ1850 VPW) فحص مكينة فقط. فورد القديمة (J1850 PWM) غير مدعومة.
 - «فحص كامل» يدوّر على كل الكمبيوترات اللي ترد على منفذ OBD ويقرأ أعطالها.
@@ -52,6 +56,9 @@ Reads and clears fault codes from the car's computers through a J2534 device suc
 The full scan finds every computer that answers on the OBD port and reads its faults. After
 it, clearing covers every computer that reported faults. Older K-line and J1850 VPW cars get an engine scan only. No programming. The engine scan
 worked with an RLink on a real Toyota, and the full scan ran on a real car. Clearing the other computers has not been tried on a real car yet.
+
+If the car does not send its chassis number, the program offers to reconnect, to enter the number by hand, or to go on without it.
+A number entered by hand is marked in the report. If the car sends a different one when clearing, nothing is cleared.
 
 Live data shows engine and gearbox values while the engine runs. It only reads. Engine values use the standard OBD list, so they
 work for every maker, as far as each car supports them. Gearbox temperature has no standard number; `gearbox.go` holds what

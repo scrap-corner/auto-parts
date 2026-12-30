@@ -63,7 +63,7 @@ func (a *app) full(q request) (any, error) {
 		return nil, err
 	}
 	defer l.Close()
-	rep, err := fullScan(l, a.progress)
+	rep, err := fullScan(l, q.VIN, q.NoVIN, a.progress)
 	if err != nil {
 		return nil, err
 	}
@@ -101,6 +101,9 @@ func (a *app) write(kind string, demo bool, v any) error {
 type request struct {
 	Demo    bool `json:"demo"`
 	Confirm bool `json:"confirm"`
+
+	VIN   string `json:"vin"`   // entered by hand, for a car that does not send its own
+	NoVIN bool   `json:"noVin"` // go on without a chassis number
 }
 
 // car wraps work that talks to the car: one job at a time, with its conversation logged.
@@ -129,7 +132,17 @@ func (a *app) api(do func(request) (any, error)) http.HandlerFunc {
 			http.Error(w, "bad request", http.StatusBadRequest)
 			return
 		}
-		out, err := do(q)
+		var out any
+		var err error
+		if q.VIN != "" {
+			q.VIN, err = typedVIN(q.VIN)
+		}
+		if err == nil {
+			out, err = do(q)
+		}
+		if err == errNeedVIN {
+			out, err = map[string]bool{"needVIN": true}, nil
+		}
 		if err != nil {
 			var t Text
 			if !errors.As(err, &t) {
@@ -152,9 +165,12 @@ func (a *app) scan(q request) (any, error) {
 		return nil, err
 	}
 	defer l.Close()
-	rep, err := scan(l)
+	rep, err := scan(l, q.VIN)
 	if err != nil {
 		return nil, err
+	}
+	if rep.VIN == "" && !q.NoVIN {
+		return nil, errNeedVIN
 	}
 	rep.Demo = q.Demo
 	if err := a.write("scan", q.Demo, rep); err != nil {
@@ -194,6 +210,7 @@ func (a *app) clear(q request) (any, error) {
 
 func (a *app) routes(host string) http.Handler {
 	m := http.NewServeMux()
+	m.HandleFunc("/api/vin", a.api(func(q request) (any, error) { return map[string]any{"vin": q.VIN, "maker": maker(q.VIN)}, nil }))
 	m.HandleFunc("/api/scan", a.api(a.car("/api/scan", a.scan)))
 	m.HandleFunc("/api/full", a.api(a.car("/api/full", a.full)))
 	m.HandleFunc("/api/clear", a.api(a.car("/api/clear", a.clear)))

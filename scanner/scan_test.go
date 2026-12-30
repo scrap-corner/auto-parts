@@ -32,7 +32,7 @@ func TestDecode(t *testing.T) {
 }
 
 func TestScan(t *testing.T) {
-	r, err := scan(newSim())
+	r, err := scan(newSim(), "")
 	if err != nil || r.VIN == "" || !r.MIL || len(r.Codes) != 4 || *r.KmCleared != 4210 || *r.Coolant != 88 || r.Incomplete != 0 {
 		t.Fatalf("%+v %v", r, err)
 	}
@@ -43,7 +43,7 @@ func TestScan(t *testing.T) {
 
 func TestClear(t *testing.T) {
 	s := newSim()
-	seen, _ := scan(s)
+	seen, _ := scan(s, "")
 	saved := false
 	before, after, err := clearAll(s, &FullReport{Engine: seen}, func(*FullReport) error { saved = !has(s.sent, 4); return nil }, 0)
 	if err != nil || !saved || len(before.Engine.Codes) != 4 {
@@ -67,7 +67,7 @@ func TestClearRefused(t *testing.T) {
 		"car rejects":    {func(s *simCar) { s.reject = true }, ok, true},
 	} {
 		s := newSim()
-		seen, _ := scan(s)
+		seen, _ := scan(s, "")
 		c.change(s)
 		_, after, err := clearAll(s, &FullReport{Engine: seen}, c.save, 0)
 		if err == nil || after != nil || has(s.sent, 4) != c.sent || len(s.stored) != 2 {
@@ -210,7 +210,7 @@ func TestDiscover(t *testing.T) {
 func TestFullScan(t *testing.T) {
 	t.Parallel()
 	s := newSim()
-	r, err := fullScan(s, func(string, int) {})
+	r, err := fullScan(s, "", false, func(string, int) {})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -228,7 +228,7 @@ func TestFullScan(t *testing.T) {
 		t.Error(len(r.Modules), read, n)
 	}
 	s.speed = 5
-	if _, err := fullScan(s, func(string, int) {}); err != errMoving {
+	if _, err := fullScan(s, "", false, func(string, int) {}); err != errMoving {
 		t.Error(err)
 	}
 }
@@ -280,7 +280,7 @@ func TestMakers(t *testing.T) {
 func TestClearEveryComputer(t *testing.T) {
 	t.Parallel()
 	s := newSim()
-	seen, err := fullScan(s, func(string, int) {})
+	seen, err := fullScan(s, "", false, func(string, int) {})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -33,7 +33,7 @@ func liveCar(change func(v *virtual)) *virtual {
 // watch runs live data for a short time and returns what the page would show.
 func watch(t *testing.T, v Link) (map[string]reading, error) {
 	t.Helper()
-	s, err := newLive(v)
+	s, err := newLive(v, "", false)
 	if err != nil {
 		return nil, err
 	}
@@ -186,7 +186,7 @@ func TestGearboxItems(t *testing.T) {
 
 func TestLiveCableOut(t *testing.T) {
 	probe := liveCar(nil)
-	if _, err := newLive(probe); err != nil {
+	if _, err := newLive(probe, "", false); err != nil {
 		t.Fatal(err)
 	}
 	for n := 1; n < probe.calls+30; n++ {
@@ -200,7 +200,7 @@ func TestLiveCableOut(t *testing.T) {
 
 func TestLiveCarGoesQuiet(t *testing.T) {
 	v := liveCar(nil)
-	s, err := newLive(v)
+	s, err := newLive(v, "", false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -209,7 +209,7 @@ func TestLiveCarGoesQuiet(t *testing.T) {
 		t.Fatal(err)
 	}
 	v.wide = false
-	if _, err := newLive(&virtual{simCar: &simCar{}}); err != errNoLive {
+	if _, err := newLive(&virtual{simCar: &simCar{}}, "", false); err != errNoLive {
 		t.Fatal("a car without live data:", err)
 	}
 }

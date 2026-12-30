@@ -172,7 +172,7 @@ func car(vin string, ecus ...ecu) *virtual {
 	return &virtual{simCar: s, ecus: ecus}
 }
 
-func drive(v *virtual) (*FullReport, error) { return fullScan(v, func(string, int) {}) }
+func drive(v *virtual) (*FullReport, error) { return fullScan(v, "", false, func(string, int) {}) }
 
 // altima is the car in the workshop: these part numbers were read from it on a real scan.
 func altima() *virtual {

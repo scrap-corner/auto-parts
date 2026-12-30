@@ -138,6 +138,7 @@ type reading struct {
 
 type liveView struct {
 	VIN     string    `json:"vin"`
+	Typed   bool      `json:"vinTyped,omitempty"`
 	Maker   Text      `json:"maker"`
 	Demo    bool      `json:"demo"`
 	Seconds int       `json:"seconds"`
@@ -205,7 +206,7 @@ func supported(ask func(p []byte) ([]byte, error)) (map[byte]bool, error) {
 	return has, nil
 }
 
-func newLive(l Link) (*liveSession, error) {
+func newLive(l Link, typed string, noVIN bool) (*liveSession, error) {
 	s := &liveSession{link: l, stop: make(chan struct{}), done: make(chan struct{}), start: time.Now(), seen: time.Now(), mix: map[string]float64{}}
 	rs, err := l.Request([]byte{1, 0})
 	if err != nil {
@@ -226,11 +227,14 @@ func newLive(l Link) (*liveSession, error) {
 	if engine == nil {
 		return nil, errNoLive
 	}
-	vin, err := readVIN(l)
-	if err != nil {
+	var id Report
+	if err := id.identify(l, typed); err != nil {
 		return nil, err
 	}
-	s.view.VIN, s.view.Maker = vin, maker(vin)
+	if id.VIN == "" && !noVIN {
+		return nil, errNeedVIN
+	}
+	s.view.VIN, s.view.Typed, s.view.Maker = id.VIN, id.VINTyped, id.Maker
 
 	// One computer answers a direct question much faster than a question to all of them.
 	b, ok := l.(Bus)
@@ -639,7 +643,7 @@ func (a *app) liveStart(q request) (any, error) {
 	l, err := a.link(q.Demo)
 	var s *liveSession
 	if err == nil {
-		if s, err = newLive(l); err != nil {
+		if s, err = newLive(l, q.VIN, q.NoVIN); err != nil {
 			l.Close()
 		}
 	}

@@ -25,6 +25,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding-top
 [data-s=report] #car{max-height:max(58vh,430px)}
 [dir=ltr] #blade{transform:scaleX(-1)}
 [data-s=fail] #car{width:min(100%,120vh);max-height:38vh}[data-s=fail] #stage{flex:1}
+[data-s=ask] #car,[data-s=ask] #stage .acts{display:none}[data-s=ask] #stage{padding-bottom:34px}[data-s=ask] #blade{clip-path:polygon(0 0,13% 0,0 90%,0 90%)}
+[data-s=ask] main{background:#141314;color:#fff}[data-s=ask] main .mut{color:#c9c4bf}
+.ask{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px 72px;align-items:start}.ask h2,.ask label{display:block;margin:0 0 4px;font-size:27px;font-weight:700;line-height:1.35}.ask .b{margin:22px 8px 0}.skip{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:44px;padding-top:26px;border-top:1px solid #3a3839}.skip .b{margin-inline:8px}.skip #home{margin-inline-start:auto}
+#vin{display:block;width:100%;height:78px;margin:18px 0 8px;padding:0 24px;border:0;border-radius:6px;background:linear-gradient(#efece8,#c3beb8);color:#111;font:700 clamp(21px,3vw,34px) Changa,sans-serif;letter-spacing:.06em;text-align:left;box-shadow:inset 0 1px #fff,inset 0 -2px #8d8782}.num17{font-size:19px;font-weight:600;min-height:1.65em}
+.keys{direction:ltr;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;margin-top:14px}.keys button{min-height:58px;padding:0;border:0;background:#2b2a2b;color:#fff;font:600 23px Changa,sans-serif;touch-action:manipulation}.keys button:active{background:var(--r)}.keys .wide{grid-column:1/-1;font-size:19px}
 /* buttons */
 .acts{display:flex;flex-wrap:wrap;gap:12px 20px;padding-block:20px 30px;padding-inline:10px}
 .b{position:relative;isolation:isolate;border:0;background:none;color:#fff;font:600 20px/1.2 Changa,"Segoe UI",sans-serif;min-height:60px;padding:0 30px;cursor:pointer}
@@ -68,9 +73,10 @@ dialog{border:0;padding:0;max-width:620px;width:calc(100% - 32px);background:var
 label{display:flex;gap:14px;align-items:start;margin:16px 0;font-weight:500}input{width:28px;height:28px;flex:none;margin:1px 0 0;accent-color:var(--r)}li{margin:4px 0}
 /* car */
 .mk{cursor:pointer}.sweep{stroke:#ff4a36;stroke-width:5}[data-wait] .scanrun{animation:run 2.6s ease-in-out infinite alternate}@keyframes run{from{transform:translateX(0)}to{transform:translateX(930px)}}
+@media(max-width:900px),(orientation:portrait){.ask{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.card{grid-column:span 6}.card.gauge{grid-column:span 6}.gauge .num{font-size:44px;margin-top:-84px}.sys{grid-template-columns:1fr}}
 @media(orientation:portrait){[data-s=home] #blade{clip-path:polygon(0 0,38% 0,0 66%,0 66%)}}
-@media(max-width:600px){:root{--g:18px}body{font-size:17px}header img{width:132px}.b{padding:0 22px;min-height:54px;font-size:18px}[data-s=home] #full{width:100%;order:-1}[data-s=home] #scan,[data-s=home] #live{flex:1;padding:0 8px;white-space:nowrap}.card.gauge,.c,details>div{grid-column:1/-1}.c,details>div{grid-template-columns:minmax(0,1fr)}.c .code small{display:inline;margin-inline-start:8px}#facts{gap:12px 26px}#facts .vin b{font-size:19px}#head{align-items:start}.card{padding:12px}.card .num{font-size:32px}.gauge .num{font-size:52px;margin-top:-104px}}
+@media(max-width:600px){.keys{grid-template-columns:repeat(7,minmax(0,1fr))}#vin{padding:0 12px;letter-spacing:.02em;height:64px}:root{--g:18px}body{font-size:17px}header img{width:132px}.b{padding:0 22px;min-height:54px;font-size:18px}[data-s=home] #full{width:100%;order:-1}[data-s=home] #scan,[data-s=home] #live{flex:1;padding:0 8px;white-space:nowrap}.card.gauge,.c,details>div{grid-column:1/-1}.c,details>div{grid-template-columns:minmax(0,1fr)}.c .code small{display:inline;margin-inline-start:8px}#facts{gap:12px 26px}#facts .vin b{font-size:19px}#head{align-items:start}.card{padding:12px}.card .num{font-size:32px}.gauge .num{font-size:52px;margin-top:-104px}}
 @media(orientation:portrait) and (min-width:900px){[data-s=home] h1{font-size:96px}[data-s=home] #sub{font-size:28px}[data-s=home] .b{font-size:28px;min-height:96px}[data-s=home] #full{width:100%;min-height:140px;font-size:48px}[data-s=home] .acts{padding-bottom:70px}[data-s=home] #scan,[data-s=home] #live{flex:1}#car{margin-block:30px!important}header img{width:250px}#lang{min-height:72px;font-size:26px;padding-inline:32px}#head{padding-top:40px}#head>div{max-width:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{html,body,main,#stage{background:#fff!important;color:#000!important}body{display:block;font-size:12pt}header,.acts,#car,#blade,summary::before{display:none!important}#facts,#facts b,#sub,#facts .vin{color:#000!important;background:none;box-shadow:none}.sys{display:block;margin-top:12px;padding-block:14px}.nm{break-inside:avoid;margin-bottom:8px}.nm::after{content:"";display:block;height:300px;margin-bottom:-300px}.c{break-inside:avoid}.first{background:none;color:#000;border:2px solid #000}*{print-color-adjust:exact}h1{font-size:26pt}.live,.card{color:#000;background:#fff!important}.card{border:1px solid #999}.card *{color:#000!important}.gauge svg{display:none}.gauge .num{margin:0}}
@@ -88,6 +94,10 @@ label{display:flex;gap:14px;align-items:start;margin:16px 0;font-weight:500}inpu
 const $=i=>document.getElementById(i),token='{{TOKEN}}';let demo=false,lang='ar';
 try{if(localStorage.lang==='en')lang='en'}catch{}
 const T={
+novinyet:['ما وصلنا رقم الشاصي','No chassis number received'],novinhow:['السيارة ما أرسلت رقمها. نعرف منه الشركة وأسماء الكمبيوترات.','The car did not send its number. It tells us the make and the names of its computers.'],novinagain:['حاولنا مرة ثانية وما وصل الرقم. ادخله بنفسك، أو كمّل بدونه.','We tried again and no number came. Enter it yourself, or go on without it.'],
+again:['أعد الاتصال بالسيارة','Reconnect to the car'],againhow:['ثبّت القطعة في المنفذ، وتأكد أن الكهرباء ON، وبعدها اضغط الزر.','Seat the device firmly in the port, check that the ignition is ON, then press the button.'],
+byhand:['ادخل رقم الشاصي يدوياً','Enter the chassis number yourself'],where:['تحصله في ملكية السيارة، أو أسفل الزجاج الأمامي جهة السايق. ','Find it on the registration card, or at the bottom of the windscreen on the driver\'s side. '],goon:['كمّل بهذا الرقم','Continue with this number'],home:['رجوع للبداية','Back to start'],skip:['كمّل بدون الرقم','Continue without it'],count:[n=>n+' من 17 خانة',n=>n+' of 17 characters'],nomaker:['ما عرفنا الشركة من هذا الرقم. راجعه مرة ثانية قبل ما تكمل.','We do not recognise the make from this number. Check it again before you continue.'],back:['امسح خانة','Delete last'],
+skipfull:['بدون الرقم ممكن ما نلقى بعض الكمبيوترات، أو تطلع بدون اسم.','Without it, some computers may not be found or may have no name.'],skipscan:['بدون الرقم يكون شرح أكواد الشركة عام.','Without it, maker-specific codes get a general explanation.'],skiplive:['بدون الرقم ما نقدر نقرأ حرارة الجير.','Without it, the gearbox temperature cannot be read.'],typed:['رقم الشاصي (مدخل يدوياً)','Chassis number (entered by hand)'],bytyped:[' (مدخل يدوياً)',' (entered by hand)'],
 healthy:['كمبيوترات سليمة','Computers with no faults'],place:['مكان الكمبيوتر على الرسمة تقريبي.','Positions on the drawing are approximate.'],carlabel:['رسمة السيارة من فوق وأماكن الكمبيوترات','The car from above, with its computers'],nfault:[n=>n===1?'عطل واحد':n===2?'عطلين':n<11?n+' أعطال':n+' عطل',n=>n+(n===1?' fault':' faults')],
 live:['لايف داتا','Live data'],stop:['وقّف وشوف الملخص','Stop and show summary'],opening:['نفتح البيانات المباشرة…','Starting live data…'],stopping:['نوقّف القراءة…','Stopping…'],livenow:['البيانات المباشرة','Live data'],livedone:['ملخص البيانات المباشرة','Live data summary'],
 safe:['خلّ الجير على P وفرامل الوقوف مشدودة، وشغّل المكينة في مكان مفتوح. إذا جربت السيارة في الشارع، واحد ثاني يشوف الشاشة مش السايق.','Stay in P with the parking brake on, and run the engine in the open air. On a road test, someone other than the driver must watch the screen.'],
@@ -146,7 +156,7 @@ function marks(r,mods){car('open');const g=$('mks'),mk=(n,a,x)=>{const e=documen
   if(wide){const k=rows[1].includes(a),y=k?462:-50;b.append(mk('text',{x:a.lx,y,'text-anchor':'middle','font-size':23,'font-weight':600,fill:'#fff'},a.name[lang]),mk('text',{x:a.lx,y:y+25,'text-anchor':'middle','font-size':18,fill:'#c9c4bf'},t('nfault',a.codes.size)))}g.append(b)}}
 const screen=s=>{document.body.dataset.s=s;if(s!=='busy')$('pct').hidden=true;if(s!=='report')$('facts').replaceChildren()};
 // view redraws the current screen, so switching language keeps the result.
-let view=()=>{screen('home');car('shell');$('title').textContent=t('ready');$('sub').textContent=t('how')};
+let view=home;function home(){screen('home');car('shell');$('title').textContent=t('ready');$('sub').textContent=t('how')};
 // A new size redraws the car only, so open explanations stay open.
 let last=[innerWidth,tall()],remark=()=>{};addEventListener('resize',()=>{const s=document.body.dataset.s,n=[innerWidth,tall()];if(n+''===last+'')return;last=n;if(s==='home'||s==='fail')car('shell');if(s==='report')remark()});
 function draw(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);$('lang').textContent=t('other');view()}
@@ -165,7 +175,7 @@ function show(r,before,mods,old){screen('report');remark=()=>marks(r,mods);remar
  $('title').textContent=before?(n?t('left',n):t('gone')):(n?t('found',n):t('none'));
  $('sub').textContent=(r.demo?t('isdemo'):'')+r.time;
  const f=$('facts');f.replaceChildren();const add=(k,v,vin)=>{if(v==null||v==='')return;const d=el('div',vin?'vin':'',t(k)),b=el('b','');b.append(el('span',vin?'ltr':'',v));d.append(b);f.append(d)};
- add('vin',r.vin||t('novin'),1);add('maker',r.maker[lang]);add('mil',r.noEngine?null:t(r.mil?'on':'off'));add('volts',r.volts==null?null:r.volts.toFixed(1)+t('v'));add('temp',r.coolant==null?null:r.coolant+t('c'));add('since',r.kmCleared==null?null:r.kmCleared+t('km'));
+ add(r.vinTyped?'typed':'vin',r.vin||t('novin'),1);add('maker',r.maker[lang]);add('mil',r.noEngine?null:t(r.mil?'on':'off'));add('volts',r.volts==null?null:r.volts.toFixed(1)+t('v'));add('temp',r.coolant==null?null:r.coolant+t('c'));add('since',r.kmCleared==null?null:r.kmCleared+t('km'));
  const count=(e,ms)=>new Set([...e.codes,...(ms||[]).flatMap(m=>m.codes)].map(c=>c.code)).size,all=count(r,mods);
  if(before)o.append(el('p','say',t('ba',count(before,old),all)));
  const every=[...new Set([...r.codes,...(mods||[]).flatMap(m=>m.codes)].map(c=>c.code.slice(0,5)))];
@@ -183,11 +193,26 @@ function show(r,before,mods,old){screen('report');remark=()=>marks(r,mods);remar
   if(fine.length){const s=sys(t('healthy'),''),g=el('div','ok');for(const m of fine){const p=el('p');p.append(el('span','',m.name[lang]),el('span','ltr',m.reports||(m.unknown?'':m.id)));if(m.clear==='done')p.title=t('done');g.append(p)}s.append(g)}}
  o.append(el('p','mut end',t(mods?'limitf':'limit')));
  const can=[...r.codes,...(mods||[]).flatMap(m=>m.codes)].some(c=>c.state!=='permanent');$('clear').hidden=$('print').hidden=false;$('clear').disabled=!can;$('clear').textContent=t(!can?'noclear':mods&&mods.length?'clearall':'clear')}
-async function scan(d){demo=d;$('out').replaceChildren();hide();busy(true,'scanning');try{const r=await call('/api/scan',{demo});set(()=>show(r))}catch(e){fail(e)}done()}
+// ask is shown when the car keeps its chassis number to itself. again runs the same job once more.
+let vin='',tries=0;
+const NOKEY=/[^0-9A-HJ-NPR-Z]/g,tidy=s=>s.toUpperCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[OQ]/g,'0').replace(/I/g,'1').replace(NOKEY,'').slice(0,17);
+function ask(kind,again){tries++;hide();set(()=>{screen('ask');$('title').textContent=t('novinyet');$('sub').textContent=t(tries>1?'novinagain':'novinhow');
+ const o=$('out'),a=el('section'),f=el('form'),l=el('label','',t('byhand')),i=el('input'),n=el('p','num17'),go=el('button','b go',t('goon')),re=el('button','b'+(tries>1?'':' go'),t('again')),s=el('section','skip'),no=el('button','b',t('skip')),bk=el('button','b',t('home'));
+ a.append(el('h2','',t('again')),el('p','mut',t('againhow')),re);re.onclick=()=>again({});
+ l.htmlFor=i.id='vin';i.autocomplete='off';i.spellcheck=false;i.dir='ltr';i.setAttribute('aria-describedby','vinsay');n.id='vinsay';n.setAttribute('role','status');re.id='again';no.id='novin';go.id='usevin';
+ const put=async v=>{vin=i.value=tidy(v);go.disabled=vin.length<17;n.textContent=t('count',vin.length);if(vin.length<17)return;const at=vin;try{const m=(await call('/api/vin',{vin})).maker[lang];if(at===vin)n.textContent=m||t('nomaker')}catch{}};
+ const type=c=>{const p=i.selectionStart;if(vin.length>16&&p===i.selectionEnd)return;i.setRangeText(c,p,i.selectionEnd,'end');const e=i.selectionStart;put(i.value);i.setSelectionRange(e,e)};
+ i.oninput=()=>{const e=i.selectionStart,k=i.value.length;put(i.value);const x=Math.max(0,e-(k-vin.length));i.setSelectionRange(x,x)};
+ // With the Arabic keyboard layout on, the key still gives its Latin letter.
+ i.onkeydown=e=>{const c=/^Key([A-Z])$/.exec(e.code);if(c&&!/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();type(tidy(c[1]))}};
+ f.onsubmit=e=>{e.preventDefault();if(vin.length===17)again({vin})};f.append(l,el('p','mut',t('where')),i,n);
+ if(matchMedia('(pointer:coarse)').matches){i.inputMode='none';const k=el('div','keys');for(const c of'1234567890ABCDEFGHJKLMNPRSTUVWXYZ'){const b=el('button','',c);b.type='button';b.onclick=()=>type(c);k.append(b)}const b=el('button','wide',t('back'));b.type='button';b.onclick=()=>{put(vin.slice(0,-1));i.setSelectionRange(vin.length,vin.length)};k.append(b);f.append(k)}
+ f.append(go);bk.id='home';bk.onclick=()=>{o.replaceChildren();set(home)};s.append(no,el('p','mut',t('skip'+kind)),bk);no.onclick=()=>again({noVin:true});const w=el('div','ask');w.append(a,f);o.replaceChildren(w,s);put(vin)})}
+async function scan(d,id){if(!id)tries=0;demo=d;$('out').replaceChildren();hide();busy(true,'scanning');try{const r=await call('/api/scan',{demo,...id});if(r.needVIN)ask('scan',id=>scan(d,id));else set(()=>show(r))}catch(e){fail(e)}done()}
 $('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.lang=lang}catch{}draw()};
-async function full(d){demo=d;$('out').replaceChildren();hide();busy(true,'engine');
+async function full(d,id){if(!id)tries=0;demo=d;$('out').replaceChildren();hide();busy(true,'engine');
  const timer=setInterval(async()=>{try{const p=await(await fetch('/api/progress',{headers:{'X-Token':token}})).json();if(on&&p.step)set(()=>{screen('busy');car('scan',p.pct||-1);$('title').textContent=t(p.step);$('sub').textContent=t('hold');$('pct').hidden=!p.pct;$('pct').textContent=p.pct+'%'})}catch{}},700);let on=true;
- try{const r=await call('/api/full',{demo});on=false;set(()=>show(r.engine,null,r.modules))}catch(e){on=false;fail(e)}clearInterval(timer);done()}
+ try{const r=await call('/api/full',{demo,...id});on=false;if(r.needVIN)ask('full',id=>full(d,id));else set(()=>show(r.engine,null,r.modules))}catch(e){on=false;fail(e)}clearInterval(timer);done()}
 // Live data: cards are built once, then only their numbers change.
 let live=null,part='engine',trail={},cards={},timer2=0;
 const shown=()=>live.items.filter(i=>i.part===part||i.part==='both');
@@ -207,12 +232,13 @@ function liveCards(){const o=$('out');o.replaceChildren();cards={};
 function liveFill(){for(const i of shown()){const x=cards[i.key];if(!x)continue;x.v.textContent=num(i,i.value);if(x.dl)x.dl.turn(i.value);x.tag.hidden=!i.level;x.tag.className='tag '+(i.level||'');x.tag.textContent=i.level?t(i.level):'';x.c.classList.toggle('isred',i.level==='red');
   x.note.textContent=i.note?i.note[lang]:'';x.note.hidden=!i.note;x.mm.replaceChildren();if(i.min!=null)x.mm.append(t('lo'),el('span','ltr',num(i,i.min)),lang==='ar'?'، ':', ',t('hi'),el('span','ltr',num(i,i.max)));
   const p=trail[i.key]||[],a=p.filter(y=>y!=null),lo=Math.min(...a),hi=Math.max(...a),r=hi-lo||1;x.l.setAttribute('points',a.length>1?p.map((y,k)=>y==null?'':k*120/Math.max(29,p.length-1)+','+(hi===lo?20:37-(y-lo)/r*34)).filter(Boolean).join(' '):'')}}
-function liveView(){screen('live');$('title').textContent=t(live.ended?'livedone':'livenow');$('sub').textContent=live.ended?(live.demo?t('isdemo'):'')+live.maker[lang]+' '+live.vin:t('safe');if(live.error){$('err').textContent=live.error[lang];$('err').hidden=false}liveCards()}
+function liveView(){screen('live');$('title').textContent=t(live.ended?'livedone':'livenow');$('sub').textContent=live.ended?(live.demo?t('isdemo'):'')+live.maker[lang]+' '+live.vin+(live.vinTyped?t('bytyped'):''):t('safe');if(live.error){$('err').textContent=live.error[lang];$('err').hidden=false}liveCards()}
 function liveButtons(on){for(const b of['scan','full','live'])$(b).hidden=on;$('stop').hidden=!on;$('stop').disabled=false;$('out').setAttribute('aria-live',on?'off':'polite')}
 function liveTake(r){live=r;for(const i of r.items){const p=trail[i.key]=trail[i.key]||[];p.push(i.value);if(p.length>120)p.shift()}}
 function liveEnd(r){clearTimeout(timer2);live=r;liveButtons(false);busy(false);$('print').hidden=false;set(liveView)}
 async function livePoll(){try{const r=await call('/api/live/data',{demo});if($('stop').hidden||$('stop').disabled)return;if(r.ended)return liveEnd(r);liveTake(r);liveFill();timer2=setTimeout(livePoll,400)}catch(e){if($('stop').hidden)return;liveButtons(false);busy(false);fail(e)}}
-$('live').onclick=async()=>{demo=false;$('out').replaceChildren();hide();busy(true,'opening');trail={};part='engine';try{liveTake(await call('/api/live/start',{demo}));busy(false);liveButtons(true);set(liveView);livePoll()}catch(e){fail(e);done()}};
+async function goLive(d,id){if(!id)tries=0;demo=d;$('out').replaceChildren();hide();busy(true,'opening');trail={};part='engine';try{const r=await call('/api/live/start',{demo,...id});if(r.needVIN){ask('live',id=>goLive(d,id));return done()}liveTake(r);busy(false);liveButtons(true);set(liveView);livePoll()}catch(e){fail(e);done()}}
+$('live').onclick=()=>goLive(false);
 $('stop').onclick=async()=>{$('stop').disabled=true;clearTimeout(timer2);$('title').textContent=t('stopping');try{liveEnd(await call('/api/live/stop',{demo}))}catch(e){liveButtons(false);busy(false);fail(e)}};
 $('scan').onclick=()=>scan(false);$('full').onclick=()=>full(false);$('print').onclick=()=>print();
 $('clear').onclick=()=>{$('ok').checked=false;$('yes').disabled=true;$('dlg').showModal()};$('ok').onchange=e=>$('yes').disabled=!e.target.checked;$('no').onclick=()=>$('dlg').close();

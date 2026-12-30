@@ -94,11 +94,15 @@ func clearModule(b Bus, m Module) (string, error) {
 // that reported some. save must succeed with a fresh report before anything is erased.
 func clearAll(l Link, seen *FullReport, save func(*FullReport) error, settle time.Duration) (before, after *FullReport, err error) {
 	b, _ := l.(Bus)
+	typed := ""
+	if seen.Engine.VINTyped {
+		typed = seen.Engine.VIN
+	}
 	look := func() (*Report, error) {
 		if len(seen.Modules) == 0 {
-			return scan(l)
+			return scan(l, typed)
 		}
-		return scanEngine(l, b)
+		return scanEngine(l, b, typed)
 	}
 	eng, err := look()
 	if err != nil {
