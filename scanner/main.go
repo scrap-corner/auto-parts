@@ -41,6 +41,11 @@ type app struct {
 	liveMu sync.Mutex // guards live
 	live   *liveSession
 
+	shareMu sync.Mutex // guards shares and phones
+	shares  map[string]*share
+	phones  net.Listener  // serves reports to phones on the same Wi-Fi
+	lan     func() string // this computer's address there
+
 	stepMu sync.Mutex
 	step   string // what a full scan is doing now
 	pct    int
@@ -104,6 +109,10 @@ type request struct {
 
 	VIN   string `json:"vin"`   // entered by hand, for a car that does not send its own
 	NoVIN bool   `json:"noVin"` // go on without a chassis number
+
+	Lang string `json:"lang"` // for the report on the phone
+	Live bool   `json:"live"` // share the live data summary
+	ID   string `json:"id"`
 }
 
 // car wraps work that talks to the car: one job at a time, with its conversation logged.
@@ -210,6 +219,8 @@ func (a *app) clear(q request) (any, error) {
 
 func (a *app) routes(host string) http.Handler {
 	m := http.NewServeMux()
+	m.HandleFunc("/api/share", a.api(a.share))
+	m.HandleFunc("/api/share/seen", a.api(a.shareSeen))
 	m.HandleFunc("/api/vin", a.api(func(q request) (any, error) { return map[string]any{"vin": q.VIN, "maker": maker(q.VIN)}, nil }))
 	m.HandleFunc("/api/scan", a.api(a.car("/api/scan", a.scan)))
 	m.HandleFunc("/api/full", a.api(a.car("/api/full", a.full)))
@@ -265,7 +276,7 @@ func main() {
 		os.Remove(filepath.Join(conf, "XProgScan", "ai-key.txt"))
 		os.Remove(filepath.Join(conf, "XProgScan"))
 	}
-	a := &app{token: hex.EncodeToString(b), dir: filepath.Join(home, "XProg-Reports"), open: openCar, sim: newSim(), settle: 2 * time.Second}
+	a := &app{token: hex.EncodeToString(b), dir: filepath.Join(home, "XProg-Reports"), open: openCar, lan: lanAddress, sim: newSim(), settle: 2 * time.Second}
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil { // port taken: any free one will do
 		ln, err = net.Listen("tcp", "127.0.0.1:0")

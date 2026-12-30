@@ -10,6 +10,12 @@
 
 التقارير تنحفظ في مجلد `XProg-Reports` داخل مجلد المستخدم، وفيها رقم الشاصي.
 
+## التقرير على تلفون العميل
+اضغط «التقرير بالباركود» والعميل يصوره بكاميرا تلفونه، فينفتح التقرير عنده ويقدر يحفظه.
+- الكمبيوتر والتلفون لازم يكونوا على نفس الواي فاي. ينفع نقطة اتصال التلفون.
+- أول مرة يسأل Windows عن السماح للبرنامج في الشبكة: اضغط «السماح».
+- الرابط سري ويشتغل نص ساعة، وما يفتح غير هذا التقرير.
+
 ## إذا رقم الشاصي ما انقرأ
 البرنامج يحاول مرتين بنفسه. إذا ما وصل الرقم يعطيك ثلاثة خيارات: أعد الاتصال بالسيارة، أو ادخل الرقم يدوياً، أو كمّل بدونه.
 الرقم المدخل يدوياً ينكتب في التقرير أنه يدوي. وإذا السيارة أرسلت رقم مختلف وقت المسح، البرنامج يوقف وما يمسح.
@@ -56,6 +62,9 @@ Reads and clears fault codes from the car's computers through a J2534 device suc
 The full scan finds every computer that answers on the OBD port and reads its faults. After
 it, clearing covers every computer that reported faults. Older K-line and J1850 VPW cars get an engine scan only. No programming. The engine scan
 worked with an RLink on a real Toyota, and the full scan ran on a real car. Clearing the other computers has not been tried on a real car yet.
+
+The report goes to the customer's phone by QR code. The computer and the phone must be on the same Wi-Fi, and Windows asks
+once to allow the program on the network. The link is secret, opens only that report and works for half an hour.
 
 If the car does not send its chassis number, the program offers to reconnect, to enter the number by hand, or to go on without it.
 A number entered by hand is marked in the report. If the car sends a different one when clearing, nothing is cleared.
